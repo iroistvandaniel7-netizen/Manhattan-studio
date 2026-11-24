@@ -48,7 +48,7 @@ const layers = [
   L('GTA 6 kép', P.gta, ''),
   L('Sötétítés', P.dark, ''),
   L('Festékfröccs', `left:${P.spray[0]}px;top:${P.spray[1]}px;width:${W}px;height:${P.spray[2]}px`, spray(W, P.spray[2], 420)),
-  L('Cím 1', `${P.h1}${T}font-size:${P.h1s}px;color:#fff`, 'Hamarosan érkezik a', { runs: [['HAMAROSAN ÉRKEZIK A', '#ffffff']], size: P.h1s, center: P.hc }, [9, '#041029']),
+  L('Cím 1', `${P.h1}${T}font-size:${P.h1s}px;color:#fff`, 'Megérkezett a', { runs: [['MEGÉRKEZETT A', '#ffffff']], size: P.h1s, center: P.hc }, [9, '#041029']),
   L('Cím 2', `${P.h2}${T}font-size:${P.h2s}px;color:#fff`, `<span style="color:${CY}">GTA 6</span>!`, { runs: [['GTA 6', CY], ['!', '#ffffff']], size: P.h2s, center: P.hc }, [14, '#041029']),
   L('Ecsetcsík', `left:${P.band[0]}px;top:${P.band[1]}px;width:${P.band[2]}px;height:${P.band[3]}px;transform:rotate(-2.5deg)`, brush(P.band[2], P.band[3], CY)),
   L('Ecsetcsík szöveg', `left:${P.band[0]}px;top:${P.band[1]}px;width:${P.band[2]}px;height:${P.band[3]}px;transform:rotate(-2.5deg);${T}font-size:${P.band[4]}px;line-height:${P.band[3]}px;text-align:center;color:#fff`, `Ne hagyd, hogy <span style="color:${NAVY};text-shadow:none">akadozzon</span> a konzolod!`, { runs: [['NE HAGYD, HOGY ', '#ffffff'], ['AKADOZZON', NAVY], [' A KONZOLOD!', '#ffffff']], size: P.band[4], center: true, rotate: -2.5 }, [5, '#041029']),
