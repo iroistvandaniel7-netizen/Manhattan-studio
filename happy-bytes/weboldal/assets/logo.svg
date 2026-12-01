@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Happy Bytes">
+  <defs>
+    <mask id="bite">
+      <rect width="64" height="64" fill="#fff"/>
+      <circle cx="54" cy="12" r="9" fill="#000"/>
+      <circle cx="58" cy="24" r="6" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#bite)">
+    <circle cx="32" cy="32" r="28" fill="#ff4f9a"/>
+    <path d="M4 30c6 0 6 8 12 8s6-8 12-8 6 8 12 8 6-8 12-8 6 8 8 8v-6C60 18 48 4 32 4S4 16 4 30z" fill="#4a1d33"/>
+    <circle cx="20" cy="44" r="2" fill="#fff"/><circle cx="32" cy="50" r="2" fill="#ffd3e6"/>
+    <circle cx="44" cy="44" r="2" fill="#fff"/><circle cx="26" cy="20" r="1.6" fill="#ffd3e6"/>
+    <circle cx="38" cy="16" r="1.6" fill="#fff"/>
+  </g>
+</svg>

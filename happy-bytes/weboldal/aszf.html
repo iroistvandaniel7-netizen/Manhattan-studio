@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ÁSZF – Happy Bytes</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo"><img src="assets/logo.svg" alt="" width="40" height="40"><span>Happy<b>Bytes</b></span></a>
+    <a href="index.html" class="btn btn--ghost btn--sm">← Vissza a webshopba</a>
+  </div>
+</header>
+
+<main class="legal">
+  <div class="container container--narrow">
+    <span class="eyebrow">ÁSZF</span>
+    <h1>Általános <span class="hl-strong">szerződési</span> feltételek</h1>
+    <p class="lead">Hatályos: <span class="todo">[ÉÉÉÉ.HH.NN]</span></p>
+    <div class="note"><p><b>Sablon.</b> A <span class="todo">sárgával jelölt</span> részeket ki kell tölteni, élesítés előtt jogásszal átnézetni.</p></div>
+
+    <h2>1. A szolgáltató adatai</h2>
+    <p>Név: <span class="todo">[Cégnév]</span> · Székhely: <span class="todo">[cím]</span> · Adószám: <span class="todo">[…]</span> · Cégjegyzékszám: <span class="todo">[…]</span> · E-mail: <span class="todo">[…]</span> · Telefon: <span class="todo">[…]</span></p>
+
+    <h2>2. A rendelés menete</h2>
+    <p>A webshopban kiválasztott termékeket a kosárba téve, majd a rendelési űrlapot kitöltve adhatod le a rendelést. A rendelés <b>visszaigazolásunkkal</b> válik szerződéssé, amit legkésőbb 24 órán belül e-mailben küldünk.</p>
+
+    <h2>3. Egyedi torták</h2>
+    <ul>
+      <li>Egyedi tortát legalább <b>3 nappal</b>, esküvői tortát legalább <b>2 héttel</b> az átvétel előtt kell megrendelni.</li>
+      <li>A tortatervezőben látható ár <b>becsült ár</b>; a végleges árat a visszaigazolásban rögzítjük.</li>
+      <li>Az előnézeti kép illusztráció, a kézműves torta megjelenése ettől eltérhet.</li>
+      <li>Egyedi tortáknál <span class="todo">[50%]</span> előleget kérünk.</li>
+    </ul>
+
+    <h2>4. Árak, fizetés</h2>
+    <p>Az árak <span class="todo">[bruttó, ÁFA-t tartalmazó]</span> árak. Fizetés átvételkor készpénzzel vagy bankkártyával, illetve előre utalással lehetséges.</p>
+
+    <h2>5. Átvétel és szállítás</h2>
+    <p>Személyes átvétel az üzletben: <span class="todo">[cím]</span>. Házhoz szállítás <span class="todo">[terület]</span> területén, díja <span data-delivery-fee></span>, <span data-free-from></span> rendelési érték felett ingyenes.</p>
+
+    <h2>6. Elállás, lemondás</h2>
+    <p>A gyorsan romló élelmiszerek és a vásárló kérése szerint egyedileg elkészített termékek esetén a 14 napos elállási jog a jogszabály alapján <b>nem illeti meg</b> a fogyasztót <span class="todo">[pl. 45/2014. (II. 26.) Korm. rendelet 29. § (1) c) és d)]</span>. Ennek ellenére a napi kínálatból rendelt termékeket átvétel előtt 24 órával, egyedi tortát 72 órával díjmentesen lemondhatod.</p>
+
+    <h2>7. Allergének</h2>
+    <p>Termékeink glutént, tejet, tojást, diófélét, mogyorót, szóját és szezámot tartalmazhatnak, illetve nyomokban tartalmazhatnak. Diétás igényedet a rendelésnél jelezd.</p>
+
+    <h2>8. Panaszkezelés</h2>
+    <p>Panaszodat a <span class="todo">[e-mail]</span> címen jelezheted. Békéltető testület: <span class="todo">[illetékes testület neve, címe]</span>. Online vitarendezési platform: ec.europa.eu/consumers/odr.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <p class="footer__copy">© <span id="year"></span> Happy Bytes · <a href="aszf.html">ÁSZF</a> · <a href="adatvedelem.html">Adatkezelés</a> · <button type="button" class="linkbtn" data-cookie-settings>Süti beállítások</button></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="cookie" id="cookieBanner" hidden role="dialog" aria-labelledby="cookieTitle">
+  <div class="cookie__main"><span class="cookie__icon">🍪</span><div>
+    <h3 id="cookieTitle">Nálunk a <span class="hl-strong">sütik</span> is finomak</h3>
+    <p class="body">Az oldal működéséhez <mark>szükséges sütiket</mark> használunk. Hozzájárulásoddal statisztikai és marketing sütiket is. <a href="adatvedelem.html#sutik">Részletek</a></p>
+  </div></div>
+  <div class="cookie__prefs" id="cookiePrefs" hidden>
+    <label class="toggle"><input type="checkbox" checked disabled><span></span><b>Szükséges</b><small>Kosár, süti beállítások mentése. Mindig aktív.</small></label>
+    <label class="toggle"><input type="checkbox" id="ckStats"><span></span><b>Statisztika</b><small>Látogatottság mérése.</small></label>
+    <label class="toggle"><input type="checkbox" id="ckMarketing"><span></span><b>Marketing</b><small>Személyre szabott hirdetések.</small></label>
+  </div>
+  <div class="cookie__btns">
+    <button class="btn btn--ghost btn--sm" id="cookieSettings">Beállítások</button>
+    <button class="btn btn--ghost btn--sm" id="cookieReject">Csak a szükségesek</button>
+    <button class="btn btn--ghost btn--sm" id="cookieSave" hidden>Mentés</button>
+    <button class="btn btn--primary btn--sm" id="cookieAccept">Mindet elfogadom</button>
+  </div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+</body>
+</html>
