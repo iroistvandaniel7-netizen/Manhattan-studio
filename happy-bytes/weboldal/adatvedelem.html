@@ -11,13 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<header class="header">
-  <div class="container header__inner">
-    <a href="index.html" class="logo"><img src="assets/logo.svg" alt="" width="40" height="40"><span>Happy<b>Bytes</b></span></a>
-    <a href="index.html" class="btn btn--ghost btn--sm">← Vissza a webshopba</a>
-  </div>
-</header>
+<body data-page="legal">
 
 <main class="legal">
   <div class="container container--narrow">
@@ -69,7 +63,7 @@
       <tr><td><span class="todo">[_ga, _ga_*]</span></td><td>statisztika</td><td>látogatottság mérése</td><td><span class="todo">[2 év]</span></td></tr>
       <tr><td><span class="todo">[_fbp]</span></td><td>marketing</td><td>hirdetések mérése és célzása</td><td><span class="todo">[3 hónap]</span></td></tr>
     </table></div>
-    <p>A weboldal a betűtípust (Google Fonts) és a termékképeket (Unsplash) külső szerverről tölti be, ilyenkor az IP-címed eljut a szolgáltatóhoz. <span class="todo">[Élesítéskor ajánlott ezeket saját tárhelyre tenni.]</span></p>
+    <p>A weboldal a betűtípust (Google Fonts) külső szerverről tölti be, ilyenkor az IP-címed eljut a Google-höz. <span class="todo">[Élesítéskor ajánlott a betűtípust is saját tárhelyre tenni.]</span></p>
 
     <h2>5. Jogaid</h2>
     <ul>
@@ -90,28 +84,6 @@
   </div>
 </main>
 
-<footer class="footer">
-  <p class="footer__copy">© <span id="year"></span> Happy Bytes · <a href="aszf.html">ÁSZF</a> · <a href="adatvedelem.html">Adatkezelés</a> · <button type="button" class="linkbtn" data-cookie-settings>Süti beállítások</button></p>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="cookie" id="cookieBanner" hidden role="dialog" aria-labelledby="cookieTitle">
-  <div class="cookie__main"><span class="cookie__icon">🍪</span><div>
-    <h3 id="cookieTitle">Nálunk a <span class="hl-strong">sütik</span> is finomak</h3>
-    <p class="body">Az oldal működéséhez <mark>szükséges sütiket</mark> használunk. Hozzájárulásoddal statisztikai és marketing sütiket is.</p>
-  </div></div>
-  <div class="cookie__prefs" id="cookiePrefs" hidden>
-    <label class="toggle"><input type="checkbox" checked disabled><span></span><b>Szükséges</b><small>Kosár, süti beállítások mentése. Mindig aktív.</small></label>
-    <label class="toggle"><input type="checkbox" id="ckStats"><span></span><b>Statisztika</b><small>Látogatottság mérése.</small></label>
-    <label class="toggle"><input type="checkbox" id="ckMarketing"><span></span><b>Marketing</b><small>Személyre szabott hirdetések.</small></label>
-  </div>
-  <div class="cookie__btns">
-    <button class="btn btn--ghost btn--sm" id="cookieSettings">Beállítások</button>
-    <button class="btn btn--ghost btn--sm" id="cookieReject">Csak a szükségesek</button>
-    <button class="btn btn--ghost btn--sm" id="cookieSave" hidden>Mentés</button>
-    <button class="btn btn--primary btn--sm" id="cookieAccept">Mindet elfogadom</button>
-  </div>
-</div>
 <script src="js/data.js"></script>
 <script src="js/common.js"></script>
 </body>

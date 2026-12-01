@@ -92,7 +92,7 @@ function calc() {
     + state.decorations.reduce((s, d) => s + find(B.decorations, d).price, 0)
     + state.diets.reduce((s, d) => s + find(B.diets, d).price, 0) * mult
     + (state.text ? B.inscriptionPrice : 0);
-  return Math.round(p * 10) / 10;
+  return Math.round(p / 100) * 100;
 }
 
 function summaryRows() {
@@ -224,7 +224,7 @@ function go(i) {
 function addCakeToCart() {
   readForm();
   const details = summaryRows().filter(([, v]) => v !== "–").map(([k, v]) => `${k}: ${v}`).join(" · ");
-  Cart.add({ key: "cake-" + Date.now(), id: "egyedi-torta", custom: true, name: `Egyedi torta (${state.tiers} emelet, ≈${servings()} szelet)`, price: calc(), img: null, details });
+  Cart.add({ key: "cake-" + Date.now(), id: "egyedi-torta", custom: true, name: `Egyedi torta (${state.tiers} emelet, ≈${servings()} szelet)`, price: calc(), img: null, icon: "🎂", details });
   toast("Az egyedi tortád a kosárban! 🎂");
   if (window.openCart) window.openCart();
 }

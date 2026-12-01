@@ -3,122 +3,128 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Happy Bytes – cukrászda & webshop</title>
-  <meta name="description" content="Happy Bytes cukrászda: kézzel készült torták, sütemények, macaronok és cupcake-ek. Tervezd meg a saját tortádat online!">
+  <title>Happy Bytes</title>
+  <meta name="description" content="Happy Bytes cukrászda: torták, desszertek, kézműves csokoládék, macaronok és workshopok. Rendelj online vagy tervezd meg a saját tortádat!">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-
-<!-- ============ FELSŐ SÁV ============ -->
-<div class="topbar">
-  <p><span class="hl">Ingyenes szállítás</span> <span data-free-from></span> felett · Egyedi tortát <span class="hl">3 nappal</span> előre rendelj</p>
-</div>
-
-<!-- ============ FEJLÉC ============ -->
-<header class="header" id="top">
-  <div class="container header__inner">
-    <a href="#top" class="logo" aria-label="Happy Bytes – kezdőlap">
-      <img src="assets/logo.svg" alt="" width="40" height="40">
-      <span>Happy<b>Bytes</b></span>
-    </a>
-    <nav class="nav" id="nav" aria-label="Fő menü">
-      <a href="#kategoriak">Kategóriák</a>
-      <a href="#tortatervezo">Tortatervező</a>
-      <a href="#webshop">Webshop</a>
-      <a href="#rolunk">Rólunk</a>
-      <a href="#gyik">GYIK</a>
-      <a href="#kapcsolat">Kapcsolat</a>
-    </nav>
-    <div class="header__actions">
-      <button class="cart-btn" id="cartOpen" aria-label="Kosár megnyitása">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-      <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
-    </div>
-  </div>
-</header>
+<body data-page="home">
+<!-- A fejlécet és a láblécet a js/common.js rajzolja ki minden oldalon. -->
 
 <main>
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="sprinkles" aria-hidden="true"></div>
-  <div class="container hero__grid">
-    <div class="hero__text">
-      <span class="eyebrow">Kézműves cukrászda · webshop</span>
-      <h1>Édes pillanatok,<br><span class="hl-strong">harapásnyi</span> boldogság</h1>
-      <p class="lead">Torták, sütik és macaronok – minden reggel frissen, szeretettel.</p>
-      <p class="body">Válogass a <mark>napi kínálatból</mark>, vagy tervezd meg a <mark>saját tortádat</mark> pár kattintással: emeletek, tészta, krém, csokoládé és díszítés – ahogy te szeretnéd.</p>
-      <div class="hero__cta">
-        <a href="#tortatervezo" class="btn btn--primary">Tortát tervezek</a>
-        <a href="#webshop" class="btn btn--ghost">Irány a webshop</a>
+<!-- ============ 1. HERO VETÍTÉS ============ -->
+<section class="hero" aria-label="Kiemelt ajánlatok">
+  <div class="hero__track" id="heroTrack" tabindex="0">
+    <article class="slide">
+      <img src="assets/img/hero-torta.jpg" alt="Rózsaszín csorgatott torta" data-fallback="Torta">
+      <div class="container slide__text">
+        <span class="eyebrow">Tortatervező</span>
+        <h1>Tervezd meg a <span class="hl-strong">saját</span> tortádat</h1>
+        <p class="lead">Emeletek, tészta, krém, csokoládé és díszítés: te döntesz.</p>
+        <div class="slide__cta"><a href="#tortatervezo" class="btn btn--primary">Tortát tervezek</a><a href="#kat-tortak" class="btn btn--ghost">Kész torták</a></div>
       </div>
-      <ul class="hero__stats">
-        <li><b>4.9★</b><span>vásárlói értékelés</span></li>
-        <li><b>30+</b><span>féle finomság</span></li>
-        <li><b>100%</b><span>kézzel készül</span></li>
-      </ul>
-    </div>
-    <div class="hero__visual">
-      <figure class="hero__img hero__img--main"><img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=900&q=70" alt="Csorgatott csokoládés emeletes torta" data-fallback="Torta"></figure>
-      <figure class="hero__img hero__img--small"><img src="https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=500&q=70" alt="Színes macaronok" data-fallback="Macaron"></figure>
-      <div class="hero__badge"><span>Friss</span><b>ma</b><span>reggel</span></div>
-    </div>
+    </article>
+    <article class="slide">
+      <img src="assets/img/hero-bonbon.jpg" alt="Kézműves bonbonok" data-fallback="Bonbon">
+      <div class="container slide__text">
+        <span class="eyebrow">Termékeink</span>
+        <h2>Csokoládék, bonbonok, <span class="hl-strong">desszert</span> különlegességek</h2>
+        <p class="lead">Kézzel töltött bonbonok és táblás csokoládék, ajándékdobozban is.</p>
+        <div class="slide__cta"><a href="#kat-csoki" class="btn btn--primary">Csokoládék</a><a href="#kat-all" class="btn btn--ghost">Összes termék</a></div>
+      </div>
+    </article>
+    <article class="slide">
+      <img src="assets/img/hero-pult.jpg" alt="Happy Bytes cukrászpult" data-fallback="Cukrászda">
+      <div class="container slide__text">
+        <span class="eyebrow">Szakmai együttműködések</span>
+        <h2>Az ízek eleganciája, <span class="hl-strong">harapásnyi</span> boldogság</h2>
+        <p class="lead">Kávézóknak, éttermeknek és rendezvényszervezőknek is szállítunk.</p>
+        <div class="slide__cta"><a href="#kapcsolat" class="btn btn--primary">Partneri megkeresés</a></div>
+      </div>
+    </article>
   </div>
-  <svg class="drip" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v20c-30 0-30 30-60 30s-30-30-60-30-40 40-80 40-40-40-80-40-30 20-60 20-30-20-60-20-50 35-100 35-50-35-100-35-30 25-60 25-30-25-60-25-40 30-80 30-40-30-80-30-30 15-60 15-30-15-60-15-50 40-100 40-50-40-100-40-30 20-60 20-30-20-60-20-40 30-80 30S80 20 40 20 0 40 0 40z"/></svg>
+  <button class="hero__arrow hero__arrow--prev" id="heroPrev" aria-label="Előző">‹</button>
+  <button class="hero__arrow hero__arrow--next" id="heroNext" aria-label="Következő">›</button>
+  <div class="hero__dots" id="heroDots"></div>
 </section>
 
-<!-- ============ ELŐNYÖK ============ -->
-<section class="usp">
-  <div class="container usp__grid">
-    <div class="usp__item"><span class="usp__icon">🧈</span><h3>Valódi alapanyagok</h3><p>Vaj, tojás, <mark>belga csokoládé</mark> – margarin és tartósítószer nélkül.</p></div>
-    <div class="usp__item"><span class="usp__icon">🎨</span><h3>Egyedi torták</h3><p>Tervezd meg online, mi <mark>pontosan úgy</mark> készítjük el.</p></div>
-    <div class="usp__item"><span class="usp__icon">🚚</span><h3>Házhoz szállítás</h3><p>Hűtött autóval, <mark>időpontra</mark> visszük ki.</p></div>
-    <div class="usp__item"><span class="usp__icon">🌾</span><h3>Diétás változatok</h3><p><mark>Gluténmentes</mark>, laktózmentes és cukormentes opciók.</p></div>
-  </div>
-</section>
-
-<!-- ============ KATEGÓRIÁK ============ -->
-<section class="section" id="kategoriak">
+<!-- ============ 2. SZOLGÁLTATÁSAINK ============ -->
+<section class="section section--tight">
   <div class="container">
     <div class="section__head">
-      <span class="eyebrow">Kínálatunk</span>
-      <h2>Mire <span class="hl-strong">vágysz</span> ma?</h2>
-      <p class="lead">Kattints egy kategóriára, és már mutatjuk is.</p>
+      <span class="eyebrow">Szolgáltatásaink</span>
+      <h2>Nem csak <span class="hl-strong">sütünk</span></h2>
     </div>
-    <div class="cat-grid" id="catGrid"></div>
+    <div class="services">
+      <a class="service" href="szolgaltatasok.html#workshop">
+        <img src="assets/img/workshop.jpg" alt="Workshop a cukrászműhelyben" data-fallback="Workshop">
+        <div><h3>Workshopok</h3><p>Tanuld meg tőlünk a <mark>macaront</mark> és a tortadíszítést.</p><span class="more">Tovább →</span></div>
+      </a>
+      <a class="service" href="szolgaltatasok.html#eskuvo">
+        <img src="assets/img/eskuvo.jpg" alt="Esküvői desszertasztal" data-fallback="Esküvő">
+        <div><h3>Esküvő</h3><p>Desszertasztal és torta <mark>csomagban</mark>, 30 főtől.</p><span class="more">Tovább →</span></div>
+      </a>
+      <a class="service" href="szolgaltatasok.html#rendezvenyek">
+        <img src="assets/img/rendezveny.jpg" alt="Lufik egy születésnapi bulin" data-fallback="Rendezvények">
+        <div><h3>Rendezvények</h3><p>Szülinap, céges buli, <mark>babaváró</mark>: mi visszük a desszertet.</p><span class="more">Tovább →</span></div>
+      </a>
+    </div>
   </div>
 </section>
 
-<!-- ============ TORTATERVEZŐ ============ -->
-<section class="section section--alt" id="tortatervezo">
+<!-- ============ 3. TERMÉKEINK ============ -->
+<section class="section section--alt" id="webshop">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Termékeink</span>
+      <h2>Szeretettel készült <span class="hl-strong">édességek</span></h2>
+      <p class="lead">Válassz kategóriát!</p>
+    </div>
+    <div class="chips chips--center" id="shopFilters" role="tablist" aria-label="Kategória"></div>
+    <div class="shop-tools">
+      <span class="shop-count" id="shopCount"></span>
+      <div class="shop-tools__right">
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="shopSearch" placeholder="Keresés a termékek között…" aria-label="Termék keresése">
+        </label>
+        <select id="shopSort" aria-label="Rendezés">
+          <option value="default">Rendezés: ajánlott</option>
+          <option value="price-asc">Rendezés: olcsó › drága</option>
+          <option value="price-desc">Rendezés: drága › olcsó</option>
+          <option value="name">Rendezés: név szerint</option>
+        </select>
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <p class="empty" id="shopEmpty" hidden>Erre nincs találat. Próbálj mást, vagy <a href="#tortatervezo">tervezz tortát</a>!</p>
+    <p class="note-line">A bonbonok elkészítése több napot vesz igénybe, ezért ezeket <mark>előrendelésre</mark> fogadjuk. Köszönjük a türelmet!</p>
+  </div>
+</section>
+
+<!-- ============ 4. TORTATERVEZŐ ============ -->
+<section class="section" id="tortatervezo">
   <div class="sprinkles" aria-hidden="true"></div>
   <div class="container">
     <div class="section__head">
       <span class="eyebrow">Tortatervező</span>
       <h2>Rakd össze a <span class="hl-strong">saját</span> tortádat</h2>
-      <p class="lead">Lépésről lépésre – az előnézet és az ár azonnal frissül.</p>
+      <p class="lead">Lépésről lépésre. Az előnézet és az ár azonnal frissül.</p>
       <p class="body">Válaszd ki az <mark>emeletek számát</mark>, a <mark>tésztát</mark>, a <mark>krémet</mark>, a <mark>csokoládét</mark> és a díszítést. A végén kosárba teszed, mi pedig visszaigazoljuk a részleteket.</p>
     </div>
-
     <div class="builder">
       <div class="builder__steps">
         <ol class="builder__progress" id="builderProgress"></ol>
         <form id="builderForm" class="builder__form" novalidate></form>
       </div>
-
       <aside class="builder__preview">
         <div class="preview-card">
           <div class="preview-stage" id="cakePreview" aria-label="A torta előnézete"></div>
           <ul class="summary" id="builderSummary"></ul>
-          <div class="summary__total">
-            <span>Becsült ár</span>
-            <b id="builderPrice">–</b>
-          </div>
+          <div class="summary__total"><span>Becsült ár</span><b id="builderPrice">–</b></div>
           <p class="summary__servings" id="builderServings"></p>
           <button type="button" class="btn btn--primary btn--block" id="builderAdd">Kosárba teszem a tortát</button>
           <p class="fine">A végleges árat a rendelés visszaigazolásakor erősítjük meg.</p>
@@ -128,249 +134,96 @@
   </div>
 </section>
 
-<!-- ============ WEBSHOP ============ -->
-<section class="section" id="webshop">
+<!-- ============ 5. PILLANTS BE A MŰHELYBE ============ -->
+<section class="peek">
+  <img src="assets/img/workshop.jpg" alt="" data-fallback="Workshop">
+  <div class="container peek__text">
+    <span class="eyebrow">Workshopok</span>
+    <h2>Pillants be a <span class="hl-strong">műhelyünkbe!</span></h2>
+    <p class="lead">Kis csoportos és privát workshopok kezdőknek és haladóknak.</p>
+    <div class="slide__cta"><a href="#kat-workshop" class="btn btn--primary">Workshop időpontok</a><a href="szolgaltatasok.html#workshop" class="btn btn--ghost">Céges csapatépítő</a></div>
+  </div>
+</section>
+
+<!-- ============ 6. KÜLDETÉSÜNK ============ -->
+<section class="section mission">
+  <div class="container mission__inner">
+    <img src="assets/img/macaron-pink.jpg" alt="Rózsaszín macaron torony" data-fallback="Macaron">
+    <div>
+      <span class="eyebrow">Küldetésünk</span>
+      <blockquote>„A desszertkészítés a <span class="hl-strong">szenvedélyünk</span>. Azért sütünk, hogy minden falat egy kis ünnep legyen.”</blockquote>
+      <p class="lead">[Tulajdonos neve]</p>
+      <p class="body">Cukrász, a Happy Bytes alapítója</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. VENDÉGEINK VISSZAJELZÉSEI ============ -->
+<section class="section section--alt">
   <div class="container">
     <div class="section__head">
-      <span class="eyebrow">Webshop</span>
-      <h2>Friss a <span class="hl-strong">pultból</span></h2>
-      <p class="lead">Rendeld meg online, vedd át az üzletben vagy kérd házhoz.</p>
+      <span class="eyebrow">Vendégeink</span>
+      <h2>Vendégeink <span class="hl-strong">visszajelzései</span></h2>
     </div>
-
-    <div class="shop-tools">
-      <div class="chips" id="shopFilters" role="tablist" aria-label="Kategória szűrő"></div>
-      <div class="shop-tools__right">
-        <label class="search">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="shopSearch" placeholder="Keresés… pl. macaron" aria-label="Termék keresése">
-        </label>
-        <select id="shopSort" aria-label="Rendezés">
-          <option value="default">Ajánlott</option>
-          <option value="price-asc">Ár szerint ↑</option>
-          <option value="price-desc">Ár szerint ↓</option>
-          <option value="name">Név szerint</option>
-        </select>
+    <div class="reviews-wrap">
+      <div class="rating">
+        <b>KIVÁLÓ</b>
+        <span class="stars" aria-label="5-ből 5 csillag">★★★★★</span>
+        <small>Minta értékelések. Ide kerülnek a valódi Google vélemények.</small>
+      </div>
+      <div class="reviews">
+        <blockquote><span class="stars">★★★★★</span><p>„A lányom szülinapi tortáját a tortatervezővel raktuk össze, és <mark>pontosan olyan lett</mark>, mint az előnézet.”</p><cite>Minta vásárló 1 · Google</cite></blockquote>
+        <blockquote><span class="stars">★★★★★</span><p>„A pisztáciás csoki és a macaronok <mark>függőséget okoznak</mark>. Minden héten jövünk.”</p><cite>Minta vásárló 2 · Google</cite></blockquote>
+        <blockquote><span class="stars">★★★★★</span><p>„Gluténmentes tortát kértem, és <mark>senki nem vette észre</mark> a különbséget.”</p><cite>Minta vásárló 3 · Google</cite></blockquote>
       </div>
     </div>
-
-    <div class="product-grid" id="productGrid"></div>
-    <p class="empty" id="shopEmpty" hidden>Erre nincs találat – próbálj mást, vagy <a href="#tortatervezo">tervezz tortát</a>! 🍰</p>
   </div>
 </section>
 
-<!-- ============ HOGYAN RENDELJ ============ -->
-<section class="section section--alt">
-  <div class="container">
-    <div class="section__head">
-      <span class="eyebrow">Így működik</span>
-      <h2>Rendelés <span class="hl-strong">4 lépésben</span></h2>
-    </div>
-    <ol class="steps">
-      <li><span>1</span><h3>Válassz</h3><p>Böngészd a <mark>webshopot</mark>, vagy tervezz saját tortát.</p></li>
-      <li><span>2</span><h3>Rendeld meg</h3><p>Add meg az <mark>átvétel napját</mark> és módját.</p></li>
-      <li><span>3</span><h3>Visszaigazolunk</h3><p>24 órán belül <mark>e-mailben</mark> megerősítjük.</p></li>
-      <li><span>4</span><h3>Élvezd!</h3><p>Átveheted az üzletben, vagy <mark>házhoz visszük</mark>.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ RÓLUNK ============ -->
-<section class="section" id="rolunk">
-  <div class="container about">
-    <div class="about__img">
-      <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=70" alt="Cukrász munka közben" data-fallback="Rólunk">
-      <img class="about__img2" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=500&q=70" alt="Születésnapi torta" data-fallback="Torta">
-    </div>
-    <div class="about__text">
-      <span class="eyebrow">Rólunk</span>
-      <h2>Egy kis cukrászda, <span class="hl-strong">nagy</span> szívvel</h2>
-      <p class="lead">A Happy Bytes azért született, hogy minden falat egy kis ünnep legyen.</p>
-      <p class="body">Kis családi műhelyben dolgozunk, ahol minden tortát és süteményt <mark>kézzel</mark> készítünk, <mark>friss</mark> és <mark>szezonális</mark> alapanyagokból. Hiszünk abban, hogy egy jó desszert nem csak finom – <mark>emléket</mark> is teremt.</p>
-      <p class="body">Születésnap, esküvő, céges rendezvény vagy csak egy kedd délután – nálunk mindenre van egy <mark>édes válasz</mark>.</p>
-      <a href="#kapcsolat" class="btn btn--ghost">Írj nekünk</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ VÉLEMÉNYEK ============ -->
-<section class="section section--alt">
-  <div class="container">
-    <div class="section__head">
-      <span class="eyebrow">Vélemények</span>
-      <h2>Ezt mondják <span class="hl-strong">rólunk</span></h2>
-      <p class="lead">Mintavélemények – a valódi értékelésekkel cseréld le.</p>
-    </div>
-    <div class="reviews">
-      <blockquote><p>„A lányom szülinapi tortáját a tortatervezővel raktuk össze – pontosan olyan lett, mint az előnézet. <mark>Mindenki imádta!</mark>”</p><cite>— Minta vásárló 1 ★★★★★</cite></blockquote>
-      <blockquote><p>„A pisztáciás macaron <mark>függőséget okoz</mark>. Minden héten rendelek egy dobozzal.”</p><cite>— Minta vásárló 2 ★★★★★</cite></blockquote>
-      <blockquote><p>„Gluténmentes tortát kértem, és <mark>senki nem vette észre</mark> a különbséget. Köszönöm!”</p><cite>— Minta vásárló 3 ★★★★★</cite></blockquote>
-    </div>
-  </div>
-</section>
-
-<!-- ============ GYIK ============ -->
-<section class="section" id="gyik">
-  <div class="container container--narrow">
-    <div class="section__head">
-      <span class="eyebrow">GYIK</span>
-      <h2>Gyakori <span class="hl-strong">kérdések</span></h2>
-    </div>
-    <div class="faq">
-      <details><summary>Mennyivel előbb kell rendelni egyedi tortát?</summary><p>Egyedi tortát legalább <mark>3 nappal</mark> előre kérünk, esküvői tortát <mark>2–4 héttel</mark> előre érdemes egyeztetni.</p></details>
-      <details><summary>Hány szelet lesz a tortából?</summary><p>Ø16 cm ≈ 8 szelet, Ø20 cm ≈ 12, Ø24 cm ≈ 18, Ø28 cm ≈ 26 szelet. Minden további emelet kb. <mark>60%-kal</mark> több szeletet ad – a tortatervező ki is számolja.</p></details>
-      <details><summary>Van gluténmentes, laktózmentes vagy cukormentes változat?</summary><p>Igen, a tortatervezőben ki tudod választani. Allergén-információért kérdezz minket bátran – <mark>minden termékünk</mark> mellé adunk tájékoztatót.</p></details>
-      <details><summary>Hogyan fizethetek?</summary><p>Átvételkor <mark>készpénzzel vagy kártyával</mark>, illetve előre utalással. Egyedi tortáknál 50% előleget kérünk.</p></details>
-      <details><summary>Szállítotok házhoz?</summary><p>Igen, hűtött autóval. A szállítás díja <span data-delivery-fee></span>, <span data-free-from></span> felett <mark>ingyenes</mark>.</p></details>
-      <details><summary>Le tudom mondani a rendelést?</summary><p>A napi kínálatból rendelt termékeket átvétel előtt 24 órával, egyedi tortát 72 órával díjmentesen lemondhatod. Részletek az <a href="aszf.html">ÁSZF-ben</a>.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HÍRLEVÉL ============ -->
-<section class="newsletter">
-  <div class="container newsletter__inner">
+<!-- ============ 8. ASZTALFOGLALÁS SÁV ============ -->
+<section class="band">
+  <div class="container band__inner">
     <div>
-      <h2>Kérsz egy <span class="hl-strong">édes</span> hírlevelet?</h2>
-      <p class="body">Új ízek, szezonális torták és <mark>-10% kupon</mark> az első rendelésedre.</p>
+      <h2>Egy hely, ahol a desszertek <span class="hl-strong">életre kelnek</span></h2>
+      <p class="lead">Ízek, textúrák és élmények, amelyekre emlékezni fogsz.</p>
     </div>
-    <form class="newsletter__form" id="newsletterForm">
-      <input type="email" required placeholder="E-mail címed" aria-label="E-mail cím">
-      <button class="btn btn--primary" type="submit">Feliratkozom</button>
-      <label class="check"><input type="checkbox" required> <span>Elfogadom az <a href="adatvedelem.html">adatkezelési tájékoztatót</a>.</span></label>
-    </form>
+    <a class="btn btn--primary" data-phone-btn href="#kapcsolat">Asztalfoglalás</a>
   </div>
 </section>
 
-<!-- ============ KAPCSOLAT ============ -->
+<!-- ============ 9. KAPCSOLAT + NYITVATARTÁS ============ -->
 <section class="section" id="kapcsolat">
   <div class="container contact">
     <div>
       <span class="eyebrow">Kapcsolat</span>
-      <h2>Gyere be egy <span class="hl-strong">kávéra</span></h2>
-      <p class="lead">Vagy írj, hívj – szívesen segítünk.</p>
+      <h2>Szívesen <span class="hl-strong">válaszolunk!</span></h2>
+      <p class="lead">Rendelnél, asztalt foglalnál vagy workshopra jelentkeznél? Írj nekünk!</p>
       <ul class="contact__list">
-        <li><b>Cím</b><span data-address></span></li>
-        <li><b>Telefon</b><a data-phone></a></li>
+        <li><b>Rendelés leadás</b><a data-phone></a></li>
+        <li><b>Címünk</b><span data-address></span></li>
         <li><b>E-mail</b><a data-email></a></li>
       </ul>
       <h3 class="contact__h">Nyitvatartás</h3>
       <ul class="hours">
-        <li><span>Hétfő</span><span>zárva</span></li>
-        <li><span>Kedd – Péntek</span><span>9:00 – 18:00</span></li>
-        <li><span>Szombat</span><span>9:00 – 14:00</span></li>
-        <li><span>Vasárnap</span><span>10:00 – 13:00</span></li>
+        <li><span>Hétfő – Péntek</span><span>09:30 – 17:30</span></li>
+        <li><span>Szombat – Vasárnap</span><span>08:30 – 17:30</span></li>
       </ul>
+      <p class="body">Ünnepi nyitvatartásért kövesd be a <mark>Facebook oldalunkat</mark>!</p>
     </div>
-    <form class="contact__form" id="contactForm">
-      <h3>Üzenj nekünk</h3>
-      <label>Név<input name="nev" required></label>
-      <label>E-mail<input type="email" name="email" required></label>
-      <label>Üzenet<textarea name="uzenet" rows="5" required placeholder="Pl. esküvői tortát szeretnék kb. 80 főre…"></textarea></label>
-      <label class="check"><input type="checkbox" required> <span>Elolvastam és elfogadom az <a href="adatvedelem.html">adatkezelési tájékoztatót</a>.</span></label>
-      <button class="btn btn--primary" type="submit">Küldés</button>
-    </form>
+    <div class="contact__form-wrap">
+      <form class="contact__form" id="contactForm">
+        <h3>Üzenj nekünk</h3>
+        <label>Név<input id="cfName" name="nev" required></label>
+        <label>E-mail<input id="cfEmail" type="email" name="email" required></label>
+        <label>Üzenet<textarea id="cfMsg" name="uzenet" rows="5" required placeholder="Pl. esküvői desszertasztalt szeretnék kb. 80 főre…"></textarea></label>
+        <label class="check"><input id="cfAccept" type="checkbox" required> <span>Elolvastam és elfogadom az <a href="adatvedelem.html">adatkezelési tájékoztatót</a>.</span></label>
+        <button class="btn btn--primary" type="submit">Küldés</button>
+      </form>
+      <div class="contact__form" id="contactDone" hidden></div>
+    </div>
   </div>
 </section>
 </main>
-
-<!-- ============ LÁBLÉC ============ -->
-<footer class="footer">
-  <div class="container footer__grid">
-    <div>
-      <a href="#top" class="logo"><img src="assets/logo.svg" alt="" width="36" height="36"><span>Happy<b>Bytes</b></span></a>
-      <p class="body">Kézműves cukrászda és webshop. Minden falat egy kis <mark>ünnep</mark>.</p>
-    </div>
-    <div>
-      <h4>Vásárlás</h4>
-      <a href="#webshop">Webshop</a><a href="#tortatervezo">Tortatervező</a><a href="#gyik">Szállítás & fizetés</a>
-    </div>
-    <div>
-      <h4>Jogi</h4>
-      <a href="aszf.html">ÁSZF</a><a href="adatvedelem.html">Adatkezelési tájékoztató</a><a href="adatvedelem.html#sutik">Süti (cookie) szabályzat</a><button type="button" class="linkbtn" data-cookie-settings>Süti beállítások</button>
-    </div>
-    <div>
-      <h4>Kövess minket</h4>
-      <a href="#" rel="noopener">Instagram</a><a href="#" rel="noopener">Facebook</a><a href="#" rel="noopener">TikTok</a>
-    </div>
-  </div>
-  <p class="footer__copy">© <span id="year"></span> Happy Bytes · Minden jog fenntartva.</p>
-</footer>
-
-<!-- ============ KOSÁR ============ -->
-<div class="overlay" id="overlay" hidden></div>
-<aside class="drawer" id="cart" aria-label="Kosár" aria-hidden="true">
-  <div class="drawer__head">
-    <h3>Kosarad</h3>
-    <button class="icon-btn" id="cartClose" aria-label="Bezárás">✕</button>
-  </div>
-  <div class="drawer__body" id="cartItems"></div>
-  <div class="drawer__foot">
-    <div class="free-bar"><div class="free-bar__fill" id="freeBar"></div></div>
-    <p class="fine" id="freeText"></p>
-    <div class="row"><span>Részösszeg</span><b id="cartSubtotal">0</b></div>
-    <button class="btn btn--primary btn--block" id="checkoutOpen">Tovább a rendeléshez</button>
-  </div>
-</aside>
-
-<!-- ============ PÉNZTÁR ============ -->
-<div class="modal" id="checkout" hidden role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-  <div class="modal__box">
-    <button class="icon-btn modal__close" data-close aria-label="Bezárás">✕</button>
-    <h2 id="checkoutTitle">Rendelés <span class="hl-strong">leadása</span></h2>
-    <form id="checkoutForm" class="checkout">
-      <div class="grid2">
-        <label>Teljes név<input name="nev" required autocomplete="name"></label>
-        <label>Telefonszám<input name="telefon" required autocomplete="tel"></label>
-      </div>
-      <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
-      <fieldset class="radio-row">
-        <legend>Átvétel módja</legend>
-        <label class="pill"><input type="radio" name="atvetel" value="Személyes átvétel" checked><span>Személyesen az üzletben</span></label>
-        <label class="pill"><input type="radio" name="atvetel" value="Házhoz szállítás"><span>Házhoz szállítás</span></label>
-      </fieldset>
-      <label id="addressField" hidden>Szállítási cím<input name="cim" autocomplete="street-address"></label>
-      <div class="grid2">
-        <label>Átvétel napja<input type="date" name="datum" id="pickupDate" required></label>
-        <label>Időpont<select name="ido"><option>9:00 – 11:00</option><option>11:00 – 13:00</option><option>13:00 – 15:00</option><option>15:00 – 18:00</option></select></label>
-      </div>
-      <fieldset class="radio-row">
-        <legend>Fizetés</legend>
-        <label class="pill"><input type="radio" name="fizetes" value="Átvételkor" checked><span>Átvételkor</span></label>
-        <label class="pill"><input type="radio" name="fizetes" value="Előre utalás"><span>Előre utalással</span></label>
-      </fieldset>
-      <label>Megjegyzés<textarea name="megjegyzes" rows="3" placeholder="Allergia, felirat, kérés…"></textarea></label>
-      <div class="checkout__sum" id="checkoutSum"></div>
-      <label class="check"><input type="checkbox" required> <span>Elfogadom az <a href="aszf.html" target="_blank">ÁSZF-et</a> és az <a href="adatvedelem.html" target="_blank">adatkezelési tájékoztatót</a>.</span></label>
-      <button class="btn btn--primary btn--block" type="submit">Rendelés elküldése</button>
-      <p class="fine">A gomb megnyitja a levelezőprogramodat a kitöltött rendeléssel – csak el kell küldened.</p>
-    </form>
-  </div>
-</div>
-
-<!-- ============ TOAST ============ -->
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<!-- ============ SÜTI SÁV ============ -->
-<div class="cookie" id="cookieBanner" hidden role="dialog" aria-labelledby="cookieTitle">
-  <div class="cookie__main">
-    <span class="cookie__icon">🍪</span>
-    <div>
-      <h3 id="cookieTitle">Nálunk a <span class="hl-strong">sütik</span> is finomak</h3>
-      <p class="body">Az oldal működéséhez <mark>szükséges sütiket</mark> használunk. Hozzájárulásoddal statisztikai és marketing sütiket is, hogy jobbá tegyük az élményt. Részletek az <a href="adatvedelem.html#sutik">adatkezelési tájékoztatóban</a>.</p>
-    </div>
-  </div>
-  <div class="cookie__prefs" id="cookiePrefs" hidden>
-    <label class="toggle"><input type="checkbox" checked disabled><span></span><b>Szükséges</b><small>Kosár, süti beállítások mentése. Mindig aktív.</small></label>
-    <label class="toggle"><input type="checkbox" id="ckStats"><span></span><b>Statisztika</b><small>Látogatottság mérése (pl. Google Analytics).</small></label>
-    <label class="toggle"><input type="checkbox" id="ckMarketing"><span></span><b>Marketing</b><small>Személyre szabott hirdetések (pl. Meta Pixel).</small></label>
-  </div>
-  <div class="cookie__btns">
-    <button class="btn btn--ghost btn--sm" id="cookieSettings">Beállítások</button>
-    <button class="btn btn--ghost btn--sm" id="cookieReject">Csak a szükségesek</button>
-    <button class="btn btn--ghost btn--sm" id="cookieSave" hidden>Mentés</button>
-    <button class="btn btn--primary btn--sm" id="cookieAccept">Mindet elfogadom</button>
-  </div>
-</div>
 
 <script src="js/data.js"></script>
 <script src="js/common.js"></script>
