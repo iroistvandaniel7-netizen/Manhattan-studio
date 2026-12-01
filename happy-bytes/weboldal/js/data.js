@@ -22,17 +22,17 @@ const IMG = (name) => `assets/img/${name}.jpg`;
 
 /* Kategóriák – a jakabfidavid.com szerkezetét követve */
 const CATEGORIES = [
-  { id: "tortak",     name: "Torták",                 icon: "🎂" },
-  { id: "desszertek", name: "Desszertek",             icon: "🍰" },
-  { id: "csoki",      name: "Csokoládék és bonbonok", icon: "🍫" },
-  { id: "macaron",    name: "Macaronok",              icon: "🌸" },
-  { id: "cupcake",    name: "Cupcake & muffin",       icon: "🧁" },
-  { id: "keksz",      name: "Kekszek & fánkok",       icon: "🍩" },
-  { id: "bejgli",     name: "Bejglik",                icon: "🎄" },
-  { id: "pogacsa",    name: "Pogácsák & sós",         icon: "🥐" },
-  { id: "workshop",   name: "Workshopok",             icon: "👩‍🍳" },
-  { id: "utalvany",   name: "Ajándékutalványok",      icon: "🎁" },
-  { id: "kiegeszito", name: "Kiegészítők",            icon: "🎀" }
+  { id: "tortak",     name: "Torták" },
+  { id: "desszertek", name: "Desszertek" },
+  { id: "csoki",      name: "Csokoládék és bonbonok" },
+  { id: "macaron",    name: "Macaronok" },
+  { id: "cupcake",    name: "Cupcake & muffin" },
+  { id: "keksz",      name: "Kekszek & fánkok" },
+  { id: "bejgli",     name: "Bejglik" },
+  { id: "pogacsa",    name: "Pogácsák & sós" },
+  { id: "workshop",   name: "Workshopok" },
+  { id: "utalvany",   name: "Ajándékutalványok" },
+  { id: "kiegeszito", name: "Kiegészítők" }
 ];
 
 /* Torta méretek (mint a mintaoldalon: 16 / 18 / 22 / 24 cm) */

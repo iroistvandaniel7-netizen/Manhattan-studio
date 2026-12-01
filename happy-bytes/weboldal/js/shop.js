@@ -1,16 +1,17 @@
 /* ============================================================
    HAPPY BYTES – „Termékeink”: kategória fülek, keresés, rendezés
    ============================================================ */
-const Shop = { cat: "all", q: "", sort: "default", qty: {} };
+const Shop = { cat: "all", q: "", sort: "default", qty: {}, showAll: false };
+const PREVIEW_COUNT = 8;
 
 function renderFilters() {
-  const all = [{ id: "all", name: "Összes", icon: "✨" }, ...CATEGORIES];
+  const all = [{ id: "all", name: "Összes" }, ...CATEGORIES];
   $("#shopFilters").innerHTML = all.map((c) =>
-    `<button class="chip${c.id === Shop.cat ? " active" : ""}" role="tab" aria-selected="${c.id === Shop.cat}" data-filter="${c.id}">${c.icon} ${c.name}</button>`).join("");
+    `<button class="chip${c.id === Shop.cat ? " active" : ""}" role="tab" aria-selected="${c.id === Shop.cat}" data-filter="${c.id}">${c.name}</button>`).join("");
 }
 function setCat(id) {
   if (id !== "all" && !CATEGORIES.some((c) => c.id === id)) id = "all";
-  Shop.cat = id; renderFilters(); renderProducts();
+  Shop.cat = id; Shop.showAll = false; renderFilters(); renderProducts();
 }
 
 function renderProducts() {
@@ -23,11 +24,15 @@ function renderProducts() {
   if (Shop.sort === "name") list.sort((a, b) => a.name.localeCompare(b.name, "hu"));
   $("#shopEmpty").hidden = list.length > 0;
   $("#shopCount").textContent = `${list.length} termék`;
+  const total = list.length, limited = Shop.cat === "all" && !q && !Shop.showAll && total > PREVIEW_COUNT;
+  if (limited) list = list.slice(0, PREVIEW_COUNT);
+  $("#shopMore").hidden = !limited;
+  $("#shopMore").textContent = `Összes termék (${total})`;
 
   $("#productGrid").innerHTML = list.map((p) => {
     const simple = !p.type || p.type === "simple" || p.type === "voucher";
     const q = Shop.qty[p.id] || 1;
-    const badges = [p.oldPrice ? `<span class="tag tag--sale">Akciós</span>` : "", ...p.tags.map((t) => `<span class="tag tag--light">${t}</span>`)].join("");
+    const badges = [p.oldPrice ? `<span class="tag tag--sale">Akció</span>` : "", ].join("");
     return `<article class="product">
       <button class="product__img" ${simple ? "" : `data-options="${p.id}"`} aria-label="${p.name}" ${simple ? "tabindex=-1" : ""}>
         ${media(p)}
@@ -37,7 +42,6 @@ function renderProducts() {
         <h3>${p.name}</h3>
         ${priceHtml(p)}
         ${p.stock ? `<span class="stock">${p.stock} készleten</span>` : `<span class="stock stock--order">${p.type === "voucher" ? "e-mailben küldjük" : "előrendelésre"}</span>`}
-        <p>${p.desc}</p>
         <div class="product__foot">
           ${simple ? `<div class="qty"><button data-pdec="${p.id}" aria-label="Kevesebb">−</button><span>${q}</span><button data-pinc="${p.id}" aria-label="Több">+</button></div>` : ""}
           ${productButton(p)}
@@ -59,6 +63,7 @@ function initShop() {
   $("#shopFilters").addEventListener("click", (e) => { const b = e.target.closest("[data-filter]"); if (b) setCat(b.dataset.filter); });
   $("#shopSearch").addEventListener("input", (e) => { Shop.q = e.target.value; renderProducts(); });
   $("#shopSort").addEventListener("change", (e) => { Shop.sort = e.target.value; renderProducts(); });
+  $("#shopMore").addEventListener("click", () => { Shop.showAll = true; renderProducts(); });
   $("#productGrid").addEventListener("click", (e) => {
     const t = e.target.closest("button"); if (!t) return;
     if (t.dataset.pinc) { Shop.qty[t.dataset.pinc] = (Shop.qty[t.dataset.pinc] || 1) + 1; renderProducts(); }

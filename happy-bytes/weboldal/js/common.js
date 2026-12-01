@@ -37,12 +37,12 @@ function media(p, cls = "") {
   if (p.img) return `<img class="${cls}" src="${p.img}" alt="${escapeHtml(p.name)}" loading="lazy" data-fallback="${escapeHtml(p.name)}">`;
   const cat = CATEGORIES.find((c) => c.id === p.cat);
   if (p.type === "voucher") return `<div class="tile tile--voucher ${cls}"><span>Ajándékutalvány</span><b>${money(p.price)}</b><small>Happy Bytes</small></div>`;
-  return `<div class="tile ${cls}" role="img" aria-label="${escapeHtml(p.name)}"><span>${cat ? cat.icon : "🧁"}</span><small>${escapeHtml(p.name)}</small></div>`;
+  return `<div class="tile ${cls}" role="img" aria-label="${escapeHtml(p.name)}"><span>${cat ? cat.name : ""}</span><small>${escapeHtml(p.name)}</small></div>`;
 }
 function imgFallback(img) {
   const div = document.createElement("div");
   div.className = "tile " + (img.className || "");
-  div.innerHTML = `<span>🧁</span><small>${escapeHtml(img.dataset.fallback || img.alt || "")}</small>`;
+  div.innerHTML = `<span>Happy Bytes</span><small>${escapeHtml(img.dataset.fallback || img.alt || "")}</small>`;
   img.replaceWith(div);
 }
 function watchImages(root = document) {
@@ -115,8 +115,7 @@ function renderFooter() {
     <div class="container footer__grid">
       <div>
         <a href="${HOME || "#top"}" class="logo"><img src="assets/logo.svg" alt="" width="36" height="36"><span>Happy<b>Bytes</b></span></a>
-        <p class="body">Minőségi alapanyagokból készült desszert minden alkalomra: <mark>születésnapra</mark>, esküvőre, céges rendezvényre, vagy csak egy átlagos keddre.</p>
-        <p class="body">Nézz körül a kínálatban, vagy gyere be hozzánk!</p>
+        <p class="body">Kézműves cukrászda és webshop.</p>
       </div>
       <div>
         <h4>Elérhetőség</h4>
@@ -152,7 +151,7 @@ function renderFooter() {
       <div class="free-bar"><div class="free-bar__fill" id="freeBar"></div></div>
       <p class="fine" id="freeText"></p>
       <div class="row"><span>Részösszeg</span><b id="cartSubtotal">0</b></div>
-      <button class="btn btn--primary btn--block" id="checkoutOpen">Tovább a rendeléshez</button>
+      <button class="btn btn--primary btn--block" id="checkoutOpen">Rendelés</button>
     </div>
   </aside>
 
@@ -163,7 +162,7 @@ function renderFooter() {
   <div class="modal" id="checkout" hidden role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
     <div class="modal__box">
       <button class="icon-btn modal__close" data-close aria-label="Bezárás">✕</button>
-      <h2 id="checkoutTitle">Rendelés <span class="hl-strong">leadása</span></h2>
+      <h2 id="checkoutTitle">Rendelés</h2>
       <form id="checkoutForm" class="checkout">
         <div class="grid2">
           <label>Teljes név<input id="coName" name="nev" required autocomplete="name"></label>
@@ -189,7 +188,7 @@ function renderFooter() {
         <div class="checkout__sum" id="checkoutSum"></div>
         <label class="check"><input type="checkbox" id="coAccept" required> <span>Elfogadom az <a href="aszf.html" target="_blank">ÁSZF-et</a> és az <a href="adatvedelem.html" target="_blank">adatkezelési tájékoztatót</a>.</span></label>
         <button class="btn btn--primary btn--block" type="submit">Rendelés elküldése</button>
-        <p class="fine">A rendelést e-mailben küldjük el nekünk, 24 órán belül visszaigazoljuk.</p>
+        <p class="fine">24 órán belül visszaigazoljuk.</p>
       </form>
       <div id="orderDone" hidden></div>
     </div>
@@ -198,9 +197,9 @@ function renderFooter() {
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="cookie" id="cookieBanner" hidden role="dialog" aria-labelledby="cookieTitle">
-    <div class="cookie__main"><span class="cookie__icon">🍪</span><div>
-      <h3 id="cookieTitle">Nálunk a <span class="hl-strong">sütik</span> is finomak</h3>
-      <p class="body">Az oldal működéséhez <mark>szükséges sütiket</mark> használunk. Hozzájárulásoddal statisztikai és marketing sütiket is. Részletek az <a href="adatvedelem.html#sutik">adatkezelési tájékoztatóban</a>.</p>
+    <div class="cookie__main"><div>
+      <h3 id="cookieTitle">Sütik</h3>
+      <p class="body">Szükséges sütiket használunk, hozzájárulásoddal statisztikai és marketing sütiket is. <a href="adatvedelem.html#sutik">Részletek</a></p>
     </div></div>
     <div class="cookie__prefs" id="cookiePrefs" hidden>
       <label class="toggle"><input type="checkbox" checked disabled><span></span><b>Szükséges</b><small>Kosár, süti beállítások mentése. Mindig aktív.</small></label>
@@ -270,10 +269,10 @@ const Cart = {
     $("#cartCount").textContent = this.count();
     const box = $("#cartItems");
     box.innerHTML = !this.items.length
-      ? `<div class="cart-empty"><span>🧁</span><p>Még üres a kosarad.<br>Nézz körül a <a href="${HOME}#webshop" data-close-cart>termékeink</a> között!</p></div>`
+      ? `<div class="cart-empty"><p>A kosár üres.</p><a class="btn btn--ghost btn--sm" href="${HOME}#webshop" data-close-cart>Termékek</a></div>`
       : this.items.map((i) => `
         <div class="cart-item">
-          <div class="cart-item__img">${i.img ? `<img src="${i.img}" alt="" data-fallback="">` : `<span>${i.icon || "🎂"}</span>`}</div>
+          <div class="cart-item__img">${i.img ? `<img src="${i.img}" alt="" data-fallback="">` : `<span>HB</span>`}</div>
           <div>
             <h4>${escapeHtml(i.name)}</h4>
             ${i.details ? `<small>${escapeHtml(i.details)}</small>` : ""}
@@ -285,7 +284,7 @@ const Cart = {
     const sub = this.subtotal(), left = CONFIG.freeDeliveryFrom - sub;
     $("#cartSubtotal").textContent = money(sub);
     $("#freeBar").style.width = Math.min(100, (sub / CONFIG.freeDeliveryFrom) * 100) + "%";
-    $("#freeText").textContent = left > 0 ? `Még ${money(left)} és ingyen visszük házhoz!` : "Ingyenes házhoz szállítás jár! 🎉";
+    $("#freeText").textContent = left > 0 ? `Ingyenes szállításig: ${money(left)}` : "Ingyenes szállítás";
     $("#checkoutOpen").disabled = !this.items.length;
   }
 };
@@ -339,22 +338,22 @@ function openProduct(id) {
   const p = PRODUCTS.find((x) => x.id === id); if (!p) return;
   let form = "";
   if (p.type === "cake") form = `
-    <span class="field-label">Milyen méretben kéred? *</span>
+    <span class="field-label">Méret</span>
     <div class="opts opts--4">${CAKE_SIZES.map((s, i) => `<label class="opt"><input type="radio" name="pmSize" value="${s.id}" ${i === 0 ? "checked" : ""}><span><b>${s.name}</b><small>${s.note}</small><em>${money(cakeSizePrice(p, s))}</em></span></label>`).join("")}</div>
-    <div id="pmGlazeWrap"><span class="field-label">Milyen színű glazúrt kérsz a tortára? *</span>
+    <div id="pmGlazeWrap"><span class="field-label">Glazúr színe</span>
     <div class="swatches">${GLAZE_COLORS.map((c, i) => `<label class="swatch"><input type="radio" name="pmGlaze" value="${c.id}" ${i === 0 ? "checked" : ""}><i style="background:${c.hex}"></i>${c.name}</label>`).join("")}</div></div>
-    <label class="check check--box"><input type="checkbox" id="pmFree"> <span>Mentes tortát kérek, glazúr nélkül (+${money(CAKE_EXTRAS.freeFrom)})</span></label>
+    <label class="check check--box"><input type="checkbox" id="pmFree"> <span>Mentes, glazúr nélkül (+${money(CAKE_EXTRAS.freeFrom)})</span></label>
     <div class="pm-free" id="pmFreeOpts" hidden>
       ${["Hozzáadott cukor nélkül", "Gluténmentes", "Tejmentes"].map((t, i) => `<label class="pill"><input type="checkbox" name="pmFreeType" value="${t}" ${i === 0 ? "checked" : ""}><span>${t}</span></label>`).join("")}
     </div>
-    <label class="check check--box"><input type="checkbox" id="pmBox" checked> <span>Kérek dobozt a tortához (+${money(CAKE_EXTRAS.box)})</span></label>
-    <label class="field-label" for="pmText">Felirat (nem kötelező)</label>
+    <label class="check check--box"><input type="checkbox" id="pmBox" checked> <span>Doboz (+${money(CAKE_EXTRAS.box)})</span></label>
+    <label class="field-label" for="pmText">Felirat</label>
     <input class="text-input" id="pmText" maxlength="30" placeholder="Pl. Boldog szülinapot, Anna!">`;
   if (p.type === "variants") form = `
-    <span class="field-label">Válassz egy lehetőséget *</span>
+    <span class="field-label">Méret</span>
     <div class="opts">${p.variants.map((v, i) => `<label class="opt"><input type="radio" name="pmVar" value="${v.id}" ${i === 0 ? "checked" : ""}><span><b>${v.name}</b><em>${money(v.price)}</em></span></label>`).join("")}</div>`;
   if (p.type === "assort") form = `
-    <span class="field-label">Milyen ízeket szeretnél? *</span>
+    <span class="field-label">Ízek</span>
     <div class="assort">${p.flavors.map((f) => `<div class="assort__row"><span>${f.name} <em>(× ${money(f.price)})</em></span><div class="qty"><button type="button" data-fdec="${f.id}" aria-label="Kevesebb">−</button><span id="fq-${f.id}">0</span><button type="button" data-finc="${f.id}" aria-label="Több">+</button></div></div>`).join("")}</div>`;
   const qtyRow = p.type === "assort" ? "" : `<div class="pm-qty"><span>Mennyiség</span><div class="qty"><button type="button" id="pmDec" aria-label="Kevesebb">−</button><span id="pmQty">1</span><button type="button" id="pmInc" aria-label="Több">+</button></div></div>`;
 
@@ -362,10 +361,10 @@ function openProduct(id) {
     <div class="pm">
       <div class="pm__media">${media(p)}</div>
       <div class="pm__info">
-        <span class="eyebrow">${CATEGORIES.find((c) => c.id === p.cat).name}</span>
+        <span class="label">${CATEGORIES.find((c) => c.id === p.cat).name}</span>
         <h2 id="pmTitle">${escapeHtml(p.name)}</h2>
         <p class="body">${escapeHtml(p.desc)}</p>
-        <p class="fine">Átvétel helyszíne: <span data-address></span>. Telefonos rendelés: <a href="${tel(CONFIG.phoneOrder)}">${CONFIG.phoneOrder}</a></p>
+        
         <form id="pmForm" class="pm__form">${form}${qtyRow}
           <div class="pm-total"><div><small>Termék összesen</small><span id="pmBase"></span></div><div><small>Opciók összesen</small><span id="pmExtra"></span></div><div class="pm-total__sum"><small>Összesen</small><b id="pmSum"></b></div></div>
           <button class="btn btn--primary btn--block" type="submit">Kosárba teszem</button>
@@ -407,18 +406,17 @@ function openProduct(id) {
   f.addEventListener("submit", (e) => {
     e.preventDefault();
     const r = calc();
-    if (!r.unit) { toast("Válassz legalább egy ízt!"); return; }
-    const icon = CATEGORIES.find((c) => c.id === p.cat).icon;
-    if (p.type === "assort") Cart.add({ key: p.id + "-" + Date.now(), name: p.name.replace(/ –.*/, ""), price: r.unit, img: p.img, icon, details: r.details }, 1);
-    else Cart.add({ key: p.id + "|" + r.details, name: p.name, price: r.unit, img: p.img, icon, details: r.details, custom: p.cat === "tortak" }, qty);
-    closeModal($("#productModal")); toast(`${p.name} a kosárban 🛒`); openCart();
+    if (!r.unit) { toast("Válassz legalább egy ízt"); return; }
+        if (p.type === "assort") Cart.add({ key: p.id + "-" + Date.now(), name: p.name.replace(/ –.*/, ""), price: r.unit, img: p.img, details: r.details }, 1);
+    else Cart.add({ key: p.id + "|" + r.details, name: p.name, price: r.unit, img: p.img, details: r.details, custom: p.cat === "tortak" }, qty);
+    closeModal($("#productModal")); toast(`Kosárba téve: ${p.name}`); openCart();
   });
   calc(); openModal($("#productModal"));
 }
 function addSimple(id, qty = 1) {
   const p = PRODUCTS.find((x) => x.id === id);
-  Cart.add({ key: p.id, name: p.name, price: p.price, img: p.img, icon: CATEGORIES.find((c) => c.id === p.cat).icon, details: p.type === "voucher" ? "elektronikus utalvány e-mailben" : "" }, qty);
-  toast(`${qty} × ${p.name} a kosárban 🛒`);
+  Cart.add({ key: p.id, name: p.name, price: p.price, img: p.img, details: p.type === "voucher" ? "elektronikus utalvány e-mailben" : "" }, qty);
+  toast(`Kosárba téve: ${qty} × ${p.name}`);
 }
 document.addEventListener("click", (e) => {
   const o = e.target.closest("[data-options]"); if (o) openProduct(o.dataset.options);
@@ -467,8 +465,8 @@ function initCheckout() {
     f.hidden = true;
     $("#orderDone").hidden = false;
     $("#orderDone").innerHTML = `
-      <p class="lead">Még egy lépés: küldd el a rendelést e-mailben.</p>
-      <p class="body">Rendelésszám: <mark>${no}</mark>. Az alábbi gomb megnyitja a levelezőt a kitöltött rendeléssel. Ha nem nyílik meg, másold ki a szöveget, és küldd el a <b>${CONFIG.orderEmail}</b> címre, vagy hívj minket: <b>${CONFIG.phoneOrder}</b>.</p>
+      <p class="lead">Rendelésszám: ${no}</p>
+      <p class="body">Küldd el e-mailben: <b>${CONFIG.orderEmail}</b>, vagy hívj: <b>${CONFIG.phoneOrder}</b>.</p>
       <textarea class="text-input" id="orderText" rows="8" readonly>${escapeHtml(lines)}</textarea>
       <div class="done-btns"><a class="btn btn--primary" href="${mail}">Levelező megnyitása</a><button type="button" class="btn btn--ghost" id="copyOrder">Szöveg másolása</button></div>`;
     $("#copyOrder").addEventListener("click", () => {
@@ -486,7 +484,7 @@ function initForms() {
     e.preventDefault();
     c.hidden = true;
     $("#contactDone").hidden = false;
-    $("#contactDone").innerHTML = `<p class="lead">Köszönjük, ${escapeHtml(c.nev.value)}!</p><p class="body">Az üzenet elküldéséhez kattints ide: <a href="mailto:${CONFIG.orderEmail}?subject=${encodeURIComponent("Üzenet a weboldalról – " + c.nev.value)}&body=${encodeURIComponent(c.uzenet.value + "\n\n" + c.nev.value + "\n" + c.email.value)}">${CONFIG.orderEmail}</a>, vagy hívj minket: <b>${CONFIG.phoneOrder}</b>.</p>`;
+    $("#contactDone").innerHTML = `<p class="lead">Köszönjük!</p><p class="body">Küldd el ide: <a href="mailto:${CONFIG.orderEmail}?subject=${encodeURIComponent("Üzenet a weboldalról – " + c.nev.value)}&body=${encodeURIComponent(c.uzenet.value + "\n\n" + c.nev.value + "\n" + c.email.value)}">${CONFIG.orderEmail}</a>.</p>`;
   });
 }
 
@@ -514,9 +512,9 @@ function initCookies() {
   const current = Consent.get();
   if (!current) setTimeout(() => show(), 700); else loadOptionalScripts(current);
   settings.addEventListener("click", () => show(true));
-  $("#cookieAccept").addEventListener("click", () => { Consent.set(true, true); hide(); toast("Sütik elfogadva – jó étvágyat! 🍪"); });
-  $("#cookieReject").addEventListener("click", () => { Consent.set(false, false); hide(); toast("Csak a szükséges sütiket használjuk."); });
-  save.addEventListener("click", () => { Consent.set($("#ckStats").checked, $("#ckMarketing").checked); hide(); toast("Beállítások mentve."); });
+  $("#cookieAccept").addEventListener("click", () => { Consent.set(true, true); hide(); toast("Mentve"); });
+  $("#cookieReject").addEventListener("click", () => { Consent.set(false, false); hide(); toast("Mentve"); });
+  save.addEventListener("click", () => { Consent.set($("#ckStats").checked, $("#ckMarketing").checked); hide(); toast("Mentve"); });
   $$("[data-cookie-settings]").forEach((x) => x.addEventListener("click", () => show(true)));
 }
 

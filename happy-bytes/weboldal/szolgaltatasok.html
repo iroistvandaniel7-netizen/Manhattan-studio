@@ -18,28 +18,22 @@
 <section class="page-hero" id="eskuvo">
   <img src="assets/img/eskuvoi-torta.jpg" alt="Esküvői torta friss gyümölccsel" data-fallback="Esküvő">
   <div class="container page-hero__text">
-    <span class="eyebrow">Esküvő</span>
-    <h1>Álom esküvő, <span class="hl-strong">álom</span> desszertekkel</h1>
-    <p class="lead">Mindenki különleges élményre vágyik a saját esküvőjén.</p>
-    <p class="body">Válasszátok a Happy Bytes <mark>desszertasztalát</mark>: elkápráztatja a vendégeket, és a nagy nap éke lesz. A szín- és ízvilágot, valamint a <mark>mentes</mark> változatokat veletek közösen állítjuk össze.</p>
+    <span class="label">Esküvő</span>
+    <h1>Álom esküvő, álom <span class="pink">desszertekkel</span></h1>
+    <p class="lead">Desszertasztal és torta, a ti színeitekkel és ízeitekkel.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section__head">
-      <span class="eyebrow">Csomagok</span>
-      <h2>Három <span class="hl-strong">csomag</span>, minden igényre</h2>
-      <p class="lead">Az árak tájékoztató jellegűek, pontos ajánlatot egyeztetés után adunk.</p>
-    </div>
     <div class="packages" id="packages"></div>
     <div class="pkg-notes">
-      <p class="body">Minden esküvői tortánál választható a <mark>szín- és ízvilág</mark>. Mentes desszertek és torták esetén <mark>10% felárat</mark> számolunk.</p>
+      <p class="body">Mentes desszertek és torták esetén <mark>10% felár</mark>. Az árak tájékoztató jellegűek.</p>
       <div class="table-wrap"><table class="mini-table">
         <tr><th>Asztalépítés és felszolgálás</th><th>Díj</th></tr>
-        <tr><td>Basic csomag</td><td>5 000 Ft</td></tr>
-        <tr><td>Delux csomag</td><td>10 000 Ft</td></tr>
-        <tr><td>Royal csomag</td><td>15 000 Ft</td></tr>
+        <tr><td>Basic</td><td>5 000 Ft</td></tr>
+        <tr><td>Delux</td><td>10 000 Ft</td></tr>
+        <tr><td>Royal</td><td>15 000 Ft</td></tr>
       </table></div>
     </div>
   </div>
@@ -50,14 +44,12 @@
   <div class="container split">
     <img src="assets/img/rendezveny.jpg" alt="Színes lufik egy születésnapon" data-fallback="Rendezvények">
     <div>
-      <span class="eyebrow">Rendezvények</span>
-      <h2>Születésnap, céges buli, <span class="hl-strong">babaváró</span></h2>
-      <p class="lead">Desszertasztal bármilyen alkalomra, 10 főtől.</p>
+      <span class="label">Rendezvények</span>
+      <h2>Születésnap, céges buli, babaváró</h2>
       <ul class="ticks">
-        <li><mark>Témához illő</mark> színek és díszítés</li>
-        <li>Cupcake, cake pop, macaron torony és mini desszertek</li>
-        <li>Logós sütemények és csokoládék céges rendezvényre</li>
-        <li>Kiszállítás és asztalépítés kérésre</li>
+        <li>Desszertasztal 10 főtől</li>
+        <li>Cupcake, macaron torony, mini desszertek</li>
+        <li>Kiszállítás és asztalépítés</li>
       </ul>
       <a href="index.html#kapcsolat" class="btn btn--primary">Ajánlatot kérek</a>
     </div>
@@ -67,14 +59,10 @@
 <!-- ============ WORKSHOPOK ============ -->
 <section class="section" id="workshop">
   <div class="container">
-    <div class="section__head">
-      <span class="eyebrow">Workshopok</span>
-      <h2>Süss velünk <span class="hl-strong">együtt!</span></h2>
-      <p class="lead">Csoportos és privát workshopok, céges csapatépítőnek is.</p>
-    </div>
+    <div class="section__head"><span class="label">Workshopok</span><h2>Süss velünk</h2></div>
     <div class="product-grid" id="workshopGrid"></div>
     <div class="band band--inline">
-      <div><h3>Céges csapatépítő</h3><p class="body">Zárt workshop 6–16 főre a műhelyünkben vagy nálatok. Kérj <mark>egyedi ajánlatot</mark>!</p></div>
+      <h3>Céges csapatépítő 6–16 főre</h3>
       <a href="index.html#kapcsolat" class="btn btn--primary">Ajánlatot kérek</a>
     </div>
   </div>
@@ -87,17 +75,16 @@
 document.addEventListener("DOMContentLoaded", () => {
   $("#packages").innerHTML = WEDDING_PACKAGES.map((p) => `
     <article class="pkg${p.featured ? " pkg--featured" : ""}">
-      ${p.featured ? '<span class="tag">Legnépszerűbb</span>' : ""}
-      <h3>${p.name} csomag</h3>
+      <h3>${p.name}</h3>
       <p class="pkg__price">${money(p.price)}<small>-tól</small></p>
-      <p class="pkg__guests">Vendégszám: ${p.guests}</p>
+      <p class="pkg__guests">${p.guests}</p>
       <ul class="ticks">${p.items.map((i) => `<li>${i}</li>`).join("")}</ul>
       <a href="index.html#kapcsolat" class="btn ${p.featured ? "btn--primary" : "btn--ghost"} btn--block">Ajánlatot kérek</a>
     </article>`).join("");
   $("#workshopGrid").innerHTML = PRODUCTS.filter((p) => p.cat === "workshop").map((p) => `
     <article class="product">
-      <div class="product__img">${media(p)}<div class="product__tags">${p.tags.map((t) => `<span class="tag tag--light">${t}</span>`).join("")}</div></div>
-      <div class="product__body"><h3>${p.name}</h3>${priceHtml(p)}${p.stock ? `<span class="stock">${p.stock} szabad hely</span>` : `<span class="stock stock--order">időpont-egyeztetéssel</span>`}<p>${p.desc}</p>
+      <div class="product__img">${media(p)}</div>
+      <div class="product__body"><h3>${p.name}</h3>${priceHtml(p)}${p.stock ? `<span class="stock">${p.stock} szabad hely</span>` : `<span class="stock stock--order">egyeztetéssel</span>`}
       <div class="product__foot">${productButton(p)}</div></div>
     </article>`).join("");
   watchImages();

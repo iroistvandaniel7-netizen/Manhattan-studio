@@ -61,7 +61,7 @@ function renderSteps() {
       <button type="button" class="btn btn--ghost" id="bPrev" ${step === 0 ? "disabled" : ""}>← Vissza</button>
       ${step < STEPS.length - 1
         ? `<button type="button" class="btn btn--primary" id="bNext">Tovább →</button>`
-        : `<button type="button" class="btn btn--primary" id="bFinish">Kosárba 🎂</button>`}
+        : `<button type="button" class="btn btn--primary" id="bFinish">Kosárba</button>`}
     </div>`;
   $("#builderProgress").innerHTML = STEPS.map((s, i) =>
     `<li><button type="button" data-step="${i}" class="${i === step ? "active" : i < step ? "done" : ""}">${i + 1}. ${s.title}</button></li>`).join("");
@@ -224,8 +224,8 @@ function go(i) {
 function addCakeToCart() {
   readForm();
   const details = summaryRows().filter(([, v]) => v !== "–").map(([k, v]) => `${k}: ${v}`).join(" · ");
-  Cart.add({ key: "cake-" + Date.now(), id: "egyedi-torta", custom: true, name: `Egyedi torta (${state.tiers} emelet, ≈${servings()} szelet)`, price: calc(), img: null, icon: "🎂", details });
-  toast("Az egyedi tortád a kosárban! 🎂");
+  Cart.add({ key: "cake-" + Date.now(), id: "egyedi-torta", custom: true, name: `Egyedi torta (${state.tiers} emelet, ≈${servings()} szelet)`, price: calc(), img: null, details });
+  toast("Kosárba téve: egyedi torta");
   if (window.openCart) window.openCart();
 }
 
