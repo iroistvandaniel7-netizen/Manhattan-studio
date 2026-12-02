@@ -18,36 +18,23 @@ const html = `<style>
 @font-face{font-family:Anton;src:url(${b64(D + 'anton-latin-400-normal.woff2', 'font/woff2')}) format('woff2')}
 *{margin:0;padding:0;box-sizing:border-box}
 </style>
-<div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;background:#fff;color:${NAVY}">
-  <div style="position:absolute;left:72px;right:72px;top:70px">
-    <div style="${L}color:${CY};display:flex;align-items:center;gap:16px"><span style="width:44px;height:3px;background:${CY}"></span>Tudtad?</div>
-    <div style="${T}font-size:64px;margin-top:26px">Szlovákiában naponta</div>
-    <div style="display:flex;align-items:flex-end;gap:26px;margin-top:34px">
-      <div style="${T}font-size:300px;color:${CY};line-height:.82">3</div>
-      <div style="padding-bottom:6px"><div style="${T}font-size:100px">családi házban</div><div style="${T}font-size:100px;margin-top:14px">üt ki tűz.</div></div>
-    </div>
+<div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;background:${NAVY} url(${b64(path.join(__dirname, 'tuzolto-nagy.jpg'), 'image/jpeg')}) 54% 0/auto ${H}px no-repeat;color:#fff;text-align:center">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,45,91,.55) 0%,rgba(11,45,91,0) 16%,rgba(11,45,91,0) 46%,rgba(11,45,91,.78) 64%,rgba(11,45,91,.96) 82%,${NAVY} 100%)"></div>
+  <div style="position:absolute;inset:0;box-shadow:inset 0 0 220px rgba(4,16,41,.55)"></div>
+  <div style="position:absolute;left:0;right:0;top:56px;display:flex;justify-content:center">
+    <div style="${L}color:#fff;background:rgba(11,45,91,.6);border:2px solid ${CY};border-radius:999px;padding:12px 28px;backdrop-filter:blur(4px)">Tudtad?</div>
   </div>
-  <div style="position:absolute;left:72px;right:72px;top:500px;height:400px;border-radius:24px;overflow:hidden;background:url(${b64(path.join(__dirname, 'tuzolto.jpg'), 'image/jpeg')}) 50% 30%/cover">
-    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,45,91,.55) 0%,rgba(11,45,91,0) 45%)"></div>
-    <div style="position:absolute;left:30px;bottom:30px;color:#fff">
-      <div style="${T}font-size:64px">1 151</div>
-      <div style="font-family:Inter,sans-serif;font-size:19px;font-weight:600;margin-top:8px;opacity:.92">tűz családi házakban 2025-ben</div>
-    </div>
-  </div>
-  <div style="position:absolute;left:0;right:0;bottom:0;height:420px;background:${NAVY};color:#fff">
-    <div style="position:absolute;left:72px;right:72px;top:62px;display:flex;gap:40px;align-items:center">
-      <div style="flex:none">${icon}</div>
-      <div>
-        <div style="${T}font-size:56px;line-height:1.08">Védd meg az <span style="color:${CY}">otthonodat</span><br>és a <span style="color:${CY}">családodat.</span></div>
-        <p style="font-family:Inter,sans-serif;font-size:23px;line-height:1.45;margin-top:14px;color:#C9DBF5">Egy jó lakásbiztosítással a baj után sem maradsz egyedül. Segítünk kiválasztani a megfelelőt.</p>
-      </div>
-    </div>
-    <div style="position:absolute;left:72px;bottom:64px;display:flex;align-items:center;gap:16px;background:${CY};color:${NAVY};border-radius:999px;padding:20px 40px">
+  <div style="position:absolute;left:0;right:0;bottom:70px">
+    <div style="${T}font-size:56px;text-shadow:0 4px 18px rgba(0,0,0,.5)">Szlovákiában naponta</div>
+    <div style="${T}font-size:122px;margin-top:34px;text-shadow:0 6px 26px rgba(0,0,0,.5)"><span style="color:${CY}">3</span> családi házban</div>
+    <div style="${T}font-size:122px;margin-top:30px;text-shadow:0 6px 26px rgba(0,0,0,.5)">üt ki tűz.</div>
+    <div style="${T}font-size:44px;margin-top:40px;color:${CY}">Védd meg az otthonodat és a családodat!</div>
+    <div style="display:inline-flex;align-items:center;gap:16px;margin-top:34px;background:${CY};color:${NAVY};border-radius:999px;padding:20px 40px">
       <div style="${T}font-size:36px">Kérj ajánlatot Eni csapatától</div>
       <svg viewBox="0 0 24 24" width="30" height="30"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="${NAVY}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
-    <div style="position:absolute;right:72px;bottom:30px;font-family:Inter,sans-serif;font-size:14px;color:#7f9cc2">Forrás: HaZZ SR, rozbor zásahovej činnosti 2025</div>
   </div>
+  <div style="position:absolute;left:0;right:0;bottom:22px;font-family:Inter,sans-serif;font-size:14px;color:#7f9cc2">Forrás: HaZZ SR, 2025 – 1 151 tűz családi házakban</div>
 </div>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
