@@ -21,20 +21,16 @@ const html = `<style>
 <div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;background:${NAVY} url(${b64(path.join(__dirname, 'tuzolto-nagy.jpg'), 'image/jpeg')}) 54% 0/auto ${H}px no-repeat;color:#fff;text-align:center">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,45,91,.55) 0%,rgba(11,45,91,0) 16%,rgba(11,45,91,0) 46%,rgba(11,45,91,.78) 64%,rgba(11,45,91,.96) 82%,${NAVY} 100%)"></div>
   <div style="position:absolute;inset:0;box-shadow:inset 0 0 220px rgba(4,16,41,.55)"></div>
-  <div style="position:absolute;left:0;right:0;top:56px;display:flex;justify-content:center">
-    <div style="${L}color:#fff;background:rgba(11,45,91,.6);border:2px solid ${CY};border-radius:999px;padding:12px 28px;backdrop-filter:blur(4px)">Tudtad?</div>
-  </div>
-  <div style="position:absolute;left:0;right:0;bottom:70px">
+  <div style="position:absolute;left:0;right:0;bottom:64px">
     <div style="${T}font-size:56px;text-shadow:0 4px 18px rgba(0,0,0,.5)">Szlovákiában naponta</div>
     <div style="${T}font-size:122px;margin-top:34px;text-shadow:0 6px 26px rgba(0,0,0,.5)"><span style="color:${CY}">3</span> családi házban</div>
     <div style="${T}font-size:122px;margin-top:30px;text-shadow:0 6px 26px rgba(0,0,0,.5)">üt ki tűz.</div>
     <div style="${T}font-size:44px;margin-top:40px;color:${CY}">Védd meg az otthonodat és a családodat!</div>
     <div style="display:inline-flex;align-items:center;gap:16px;margin-top:34px;background:${CY};color:${NAVY};border-radius:999px;padding:20px 40px">
-      <div style="${T}font-size:36px">Kérj ajánlatot Eni csapatától</div>
+      <div style="${T}font-size:36px">Kérj ajánlatot még ma!</div>
       <svg viewBox="0 0 24 24" width="30" height="30"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="${NAVY}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
   </div>
-  <div style="position:absolute;left:0;right:0;bottom:22px;font-family:Inter,sans-serif;font-size:14px;color:#7f9cc2">Forrás: HaZZ SR, 2025 – 1 151 tűz családi házakban</div>
 </div>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
