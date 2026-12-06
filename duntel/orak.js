@@ -19,36 +19,16 @@ const html = `<style>
 @font-face{font-family:Anton;src:url(${uri('anton-latin-400-normal.woff2')}) format('woff2')}
 *{margin:0;padding:0;box-sizing:border-box}
 </style>
-<div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 50% at 62% 58%,#1d5fae 0%,${MID} 45%,${NAVY} 100%);color:#fff">
-  ${spray(W, H, 520)}
-  <div style="position:absolute;right:-60px;top:470px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(62,196,242,.55) 0%,rgba(62,196,242,0) 65%)"></div>
-  <div style="position:absolute;left:0;right:0;top:40px;text-align:center">
-    <div style="${T}font-size:100px;${deep(9)}">Új Cubot</div>
-    <div style="${T}font-size:210px;color:${CY};margin-top:34px;${deep(14)}">okosórák</div>
-    <div style="${T}font-size:78px;margin-top:10px;${deep(8)}">a Duntelben!</div>
+<div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;background:${NAVY} url(${uri('ora/dobozok.jpg')}) 50% 62%/cover;color:#fff">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,23,58,.88) 0%,rgba(6,23,58,.55) 24%,rgba(6,23,58,0) 42%,rgba(6,23,58,0) 70%,rgba(6,23,58,.7) 86%)"></div>
+  <div style="position:absolute;left:64px;top:64px">
+    <div style="${T}font-size:92px;text-shadow:0 4px 18px rgba(0,0,0,.45)">Új Cubot</div>
+    <div style="${T}font-size:190px;color:${CY};margin-top:18px;text-shadow:0 4px 18px rgba(0,0,0,.45)">okosórák</div>
+    <div style="font-family:Inter,sans-serif;font-weight:600;font-size:30px;margin-top:22px;text-shadow:0 2px 10px rgba(0,0,0,.5)">Már kaphatók a Duntelben.</div>
   </div>
-  <img src="${uri('ora/c28-nagy.png')}" style="position:absolute;right:10px;top:470px;height:600px;transform:rotate(-8deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))">
-  <div style="position:absolute;left:44px;top:560px;width:400px;padding:11px 11px 52px;background:#fff;transform:rotate(-6deg);box-shadow:0 22px 40px rgba(0,0,0,.5)">
-    <div style="height:440px;background:url(${uri('ora/dobozok.jpg')}) 50% 45%/cover"></div>
-    <div style="${T}position:absolute;left:0;right:0;bottom:12px;text-align:center;color:${MID};font-size:30px">Már a boltban!</div>
-  </div>
-  <div style="position:absolute;left:330px;top:560px;width:170px;height:170px;transform:rotate(-12deg)">
-    ${star(170, CY)}
-    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;${T}color:${NAVY};text-align:center"><span style="font-size:44px">4</span><span style="font-size:26px">modell</span></div>
-  </div>
-  <div style="position:absolute;left:60px;top:1040px;width:960px;height:84px;transform:rotate(-2.5deg)">
-    ${brush(960, 84, CY)}
-    <div style="position:relative;${T}font-size:50px;line-height:84px;text-align:center;color:#fff;${deep(5)}">Tökéletes <span style="color:${NAVY};text-shadow:none">karácsonyi</span> ajándék!</div>
-  </div>
-  <div style="position:absolute;left:0;right:0;top:1150px;display:flex;justify-content:center;gap:16px">
-    ${['U2', 'U3', 'C28', 'C29'].map(m => `<div style="${T}font-size:34px;padding:10px 26px;border:3px solid ${CY};border-radius:999px;background:rgba(6,23,58,.6)">${m}</div>`).join('')}
-  </div>
-  <div style="position:absolute;left:0;right:0;bottom:0;height:130px;background:${NAVY};border-top:5px solid ${CY};display:flex;align-items:center;gap:34px;padding:0 50px">
-    <img src="${uri('duntel-logo-white.png')}" style="height:84px;flex:none">
-    <div>
-      <div style="${T}font-size:44px;${deep(4, '#000')}">Gyere be és <span style="color:${CY}">válaszd ki a tiéd!</span></div>
-      <div style="font-family:Inter,sans-serif;font-weight:600;font-size:18px;letter-spacing:.06em;color:#8fb0cf;margin-top:8px">SMART HODINKY CUBOT – TERAZ V PREDAJNI DUNTEL</div>
-    </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:150px;background:${NAVY};display:flex;align-items:center;justify-content:space-between;padding:0 64px">
+    <div style="${T}font-size:52px;letter-spacing:.02em">U2 <span style="color:${CY}">·</span> U3 <span style="color:${CY}">·</span> C28 <span style="color:${CY}">·</span> C29</div>
+    <img src="${uri('duntel-logo-white.png')}" style="height:86px">
   </div>
 </div>`;
 (async () => {
