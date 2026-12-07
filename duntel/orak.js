@@ -32,6 +32,7 @@ const html = `<style>
     <div style="position:relative;${T}font-size:40px;line-height:76px;text-align:center;color:#fff;${deep(4)}">Tökéletes <span style="color:${NAVY};text-shadow:none">karácsonyi</span> ajándék!</div>
   </div>
   <img src="${uri('ora/c28-nagy.png')}" style="position:absolute;right:-40px;bottom:70px;height:470px;transform:rotate(-12deg);filter:drop-shadow(0 26px 34px rgba(0,0,0,.65))">
+  ${[['U2', '39,90', 30, 520, -10], ['U3', '39,90', 440, 480, 8], ['C29', '49,90', 770, 500, -6], ['C28', '54,90', 560, 860, 10]].map(([m, pr, x, y, r]) => `<div style="position:absolute;left:${x}px;top:${y}px;width:180px;height:180px;transform:rotate(${r}deg);filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))">${star(180, CY)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;${T}color:${NAVY}"><span style="font-size:26px">${m}</span><span style="font-size:42px;color:#fff;margin-top:4px;${deep(3, NAVY)}">${pr}€</span></div></div>`).join('')}
   <div style="position:absolute;left:0;right:0;bottom:0;height:150px;background:${NAVY};border-top:5px solid ${CY};display:flex;align-items:center;gap:30px;padding:0 60px">
     <img src="${uri('duntel-logo-white.png')}" style="height:84px;flex:none">
     <div style="display:flex;gap:12px">${['U2', 'U3', 'C28', 'C29'].map(m => `<div style="${T}font-size:32px;padding:9px 20px;border:3px solid ${CY};border-radius:999px">${m}</div>`).join('')}</div>
