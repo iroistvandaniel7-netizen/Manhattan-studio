@@ -14,7 +14,7 @@ const brush = (w, h, fill) => {
 };
 const spray = (w, h, n) => `<svg width="${w}" height="${h}" style="position:absolute;left:0;top:0">${Array.from({ length: n }, () => { const x = rnd() * w, y = rnd() * h, r = rnd() < .92 ? rnd() * 2.6 + .4 : rnd() * 5 + 3; return `<circle cx="${x}" cy="${y}" r="${r}" fill="${rnd() < .6 ? CY : '#fff'}" opacity="${.18 + rnd() * .5}"/>`; }).join('')}</svg>`;
 const star = s => { const p = []; for (let k = 0; k < 32; k++) { const r = k % 2 ? 41 : 50, a = k / 32 * Math.PI * 2; p.push(`${50 + Math.cos(a) * r},${50 + Math.sin(a) * r}`); } return `<svg viewBox="0 0 100 100" width="${s}" height="${s}" style="position:absolute;inset:0"><polygon points="${p.join(' ')}" fill="${CY}"/></svg>`; };
-const tag = (x, y, r, model, price, s = 170, sub = '') => `<div style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;transform:rotate(${r}deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))">${star(s)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;${T}color:${NAVY};text-align:center"><span style="font-size:${s * .13}px;line-height:1.1">${model}</span>${sub ? `<span style="font-size:${s * .1}px;margin-top:2px">${sub}</span>` : ''}<span style="font-size:${s * .27}px;color:#fff;margin-top:4px;${deep(3, NAVY)}">${price}€</span></div></div>`;
+const tag = (x, y, r, model, price, s = 170, sub = '') => `<div style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;transform:rotate(${r}deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))">${star(s)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;${T}color:${NAVY};text-align:center"><span style="font-size:${s * .13}px;line-height:1.1">${model}</span><span style="font-size:${s * .27}px;color:#fff;margin-top:4px;${deep(3, NAVY)}">${price}€</span>${sub ? `<span style="font-size:${s * .13}px;margin-top:2px">${sub}</span>` : ''}</div></div>`;
 const img = (f, css) => `<img src="${uri(f)}" style="position:absolute;${css};filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))">`;
 const html = `<style>
 @font-face{font-family:Anton;src:url(${uri('anton-latin-ext-400-normal.woff2')}) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF}
@@ -31,17 +31,14 @@ const html = `<style>
     ${brush(780, 78, CY)}
     <div style="position:relative;${T}font-size:44px;line-height:78px;text-align:center;color:#fff;${deep(4)}">Csak <span style="color:${NAVY};text-shadow:none">december 8–31.</span> között!</div>
   </div>
-  ${img('samsung/ultra-cut.png', 'right:-120px;top:470px;height:600px')}
-  ${img('samsung/a-feher.png', 'left:30px;top:520px;height:360px')}
-  ${img('samsung/s26-kek.png', 'left:300px;top:820px;height:390px;transform:rotate(-6deg)')}
-  ${img('samsung/flip.png', 'right:70px;top:1010px;height:230px;transform:rotate(8deg)')}
-  ${tag(20, 860, -10, 'Galaxy A37', '299')}
-  ${tag(190, 760, 8, 'Galaxy A57', '439')}
-  ${tag(110, 1075, -6, 'S26 FE', '539')}
-  ${tag(470, 1110, 9, 'Galaxy S26', '769')}
-  ${tag(370, 450, -8, 'S26 Ultra', '1099', 190, '12/256 GB')}
-  ${tag(870, 740, 10, 'S26 Ultra', '1249', 190, '12/512 GB')}
-  ${tag(700, 1050, -10, 'Galaxy Z Flip8', '999')}
+  ${img('samsung/ultra-cut.png', 'right:-470px;top:560px;height:820px')}
+  <div style="position:absolute;left:60px;top:500px;width:470px">
+    ${[['Galaxy A37', '6/128 GB', '299'], ['Galaxy A57', '8/256 GB', '439'], ['Galaxy S26 FE', '8/128 GB', '539'], ['Galaxy S26', '12/256 GB', '769'], ['Galaxy Z Flip8', '12/256 GB', '999'], ['Galaxy S26 Ultra', '12/256 GB', '1 099'], ['Galaxy S26 Ultra', '12/512 GB', '1 249']]
+      .map(([m, sp, pr], i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;${i ? 'border-top:2px dashed rgba(255,255,255,.22)' : ''}">
+        <div><div style="${T}font-size:36px;${deep(3)}">${m}</div><div style="${T}font-size:20px;color:#bfe3f7;margin-top:6px;letter-spacing:.04em">${sp}</div></div>
+        <div style="${T}font-size:56px;color:${CY};${deep(5)}">${pr}€</div></div>`).join('')}
+  </div>
+  ${tag(820, 430, -10, 'Már', '299', 200, 'tól')}
   <img src="${uri('duntel-logo-white.png')}" style="position:absolute;left:50%;bottom:28px;transform:translateX(-50%);height:78px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))">
 </div>`;
 (async () => {
