@@ -17,36 +17,35 @@
 <main>
 <!-- ============ HERO VETÍTÉS ============ -->
 <section class="hero" id="hero" aria-roledescription="vetítés" aria-label="Kiemelt ajánlatok" tabindex="-1">
-  <div class="hero__marquee" aria-hidden="true"><div>torta&ensp;/&ensp;macaron&ensp;/&ensp;bonbon&ensp;/&ensp;cupcake&ensp;/&ensp;kekszek&ensp;/&ensp;bejgli&ensp;/&ensp;pogácsa&ensp;/&ensp;workshop&ensp;/&ensp;torta&ensp;/&ensp;macaron&ensp;/&ensp;bonbon&ensp;/&ensp;cupcake&ensp;/&ensp;kekszek&ensp;/&ensp;bejgli&ensp;/&ensp;pogácsa&ensp;/&ensp;workshop&ensp;/&ensp;</div></div>
-  <div class="container hero__stage" id="heroTrack">
+  <div class="hero__stage" id="heroTrack">
     <article class="slide is-active" data-tab="Tortatervező">
-      <div class="slide__text">
+      <div class="slide__bg"><img src="assets/img/hero-torta.jpg" alt="Rózsaszín csorgatott torta" data-fallback="Torta" fetchpriority="high"></div>
+      <div class="container slide__text">
         <h1 class="slide__title">Tervezd meg a <span class="pink">saját</span> tortádat</h1>
         <p class="lead">Emelet, tészta, krém, csokoládé, díszítés.</p>
         <div class="slide__cta"><a href="#tortatervezo" class="btn btn--primary">Tortát tervezek</a><a href="#kat-tortak" class="btn btn--ghost">Kész torták</a></div>
       </div>
-      <figure class="slide__media"><div class="slide__img"><img src="assets/img/hero-torta.jpg" alt="Rózsaszín csorgatott torta" data-fallback="Torta"></div></figure>
     </article>
     <article class="slide" data-tab="Bonbonok">
-      <div class="slide__text">
+      <div class="slide__bg"><img src="assets/img/hero-bonbon.jpg" alt="Kézműves bonbonok" data-fallback="Bonbon" loading="lazy"></div>
+      <div class="container slide__text">
         <h2 class="slide__title">Kézműves <span class="pink">bonbonok</span> és csokoládék</h2>
         <p class="lead">Kézzel töltve, díszdobozban is.</p>
         <div class="slide__cta"><a href="#kat-csoki" class="btn btn--primary">Csokoládék</a></div>
       </div>
-      <figure class="slide__media"><div class="slide__img"><img src="assets/img/hero-bonbon.jpg" alt="Kézműves bonbonok" data-fallback="Bonbon"></div></figure>
     </article>
     <article class="slide" data-tab="Partnereknek">
-      <div class="slide__text">
+      <div class="slide__bg"><img src="assets/img/hero-pult.jpg" alt="Happy Bytes cukrászpult" data-fallback="Cukrászda" loading="lazy"></div>
+      <div class="container slide__text">
         <h2 class="slide__title">Kávézóknak és <span class="pink">partnereknek</span> is szállítunk</h2>
         <p class="lead">Heti friss kiszállítás, egyedi kínálat.</p>
         <div class="slide__cta"><a href="#kapcsolat" class="btn btn--primary">Partneri megkeresés</a></div>
       </div>
-      <figure class="slide__media"><div class="slide__img"><img src="assets/img/hero-pult.jpg" alt="Happy Bytes cukrászpult" data-fallback="Cukrászda"></div></figure>
     </article>
-    <div class="hero__count" aria-hidden="true"><span id="heroNum">01</span><small>/ 03</small></div>
   </div>
   <div class="container hero__bar">
     <div class="hero__dots" id="heroDots" role="tablist" aria-label="Diák"></div>
+    <div class="hero__count" aria-hidden="true"><span id="heroNum">01</span> / 03</div>
     <div class="hero__arrows">
       <button class="hero__arrow" id="heroPrev" aria-label="Előző">&#8592;</button>
       <button class="hero__arrow" id="heroNext" aria-label="Következő">&#8594;</button>
