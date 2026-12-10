@@ -116,103 +116,35 @@ function renderSummary() {
   renderCake();
 }
 
-/* ---------- SVG előnézet ---------- */
-function shade(hex, amt) {
-  const n = parseInt(hex.slice(1), 16);
-  const c = (x) => Math.max(0, Math.min(255, x + amt));
-  return "#" + ((c(n >> 16) << 16) | (c((n >> 8) & 255) << 8) | c(n & 255)).toString(16).padStart(6, "0");
+/* ---------- előnézet: a választásokhoz leginkább illő valódi tortafotó ---------- */
+function pickPhoto() {
+  const s = state, d = s.decorations, choco = ["etcsoki", "tejcsoki", "mogyoro", "karamell"].includes(s.filling);
+  if (s.tiers > 1) return d.includes("gyumolcs") && !d.includes("virag") ? "eskuvoi-torta" : "torta-emeletes";
+  if (s.coating === "naked") return d.includes("virag") ? "szeder-torta" : "naked-torta";
+  if (s.coating === "fondant") return "torta-fondant";
+  if (s.coating === "tukor") return "torta-tukor";
+  if (d.includes("macaron")) return "torta-macaron";
+  if (s.drip !== "nincs") {
+    if (["pink", "puder"].includes(s.color)) return "pink-drip-torta";
+    if (s.drip === "ruby") return "torta-feher-pink-drip";
+    if (s.color === "fekete" || s.sponge === "kakaos") return "csoki-torta";
+    return "torta-csoki-drip";
+  }
+  if (s.sponge === "redvelvet") return "red-velvet";
+  if (d.includes("szoras")) return "szivarvany-torta";
+  if (choco) return "torta-vajkrem-csoki";
+  if (["eper", "malna"].includes(s.filling)) return "eper-torta";
+  return "szeder-torta";
 }
 function renderCake() {
-  const W = 320, H = 300, baseY = 272;
-  const sponge = find(B.sponges, state.sponge).color;
-  const filling = find(B.fillings, state.filling).color;
-  const color = state.coating === "naked" ? "#f8efe4" : find(B.colors, state.color).hex;
-  const drip = find(B.drips, state.drip).hex;
-  const scale = { 16: .84, 20: .9, 24: .96, 28: 1 }[state.size];
-  const tierDims = [[250, 80], [190, 68], [134, 58]].slice(0, state.tiers).map(([w, h]) => [w * scale, h]);
-  const radius = state.shape === "szogletes" ? 6 : 14;
-  let y = baseY, svg = "", tops = [];
-
-  svg += `<ellipse cx="${W / 2}" cy="${baseY + 8}" rx="${tierDims[0][0] / 2 + 34}" ry="14" fill="#ffffff" opacity=".9"/>
-          <ellipse cx="${W / 2}" cy="${baseY + 4}" rx="${tierDims[0][0] / 2 + 28}" ry="9" fill="#f1dfe8"/>`;
-
-  tierDims.forEach(([w, h], i) => {
-    const x = W / 2 - w / 2, top = y - h;
-    svg += `<g>`;
-    if (state.coating === "naked") {
-      // látszó rétegek
-      svg += `<rect x="${x}" y="${top}" width="${w}" height="${h}" rx="${radius}" fill="${sponge}"/>`;
-      const layers = 3, lh = h / layers;
-      for (let l = 1; l < layers; l++) svg += `<rect x="${x}" y="${top + l * lh - 4}" width="${w}" height="8" fill="${filling}"/>`;
-      svg += `<rect x="${x}" y="${top}" width="${w}" height="${h}" rx="${radius}" fill="#fff" opacity=".35"/>`;
-    } else {
-      svg += `<rect x="${x}" y="${top}" width="${w}" height="${h}" rx="${radius}" fill="${color}"/>
-              <rect x="${x}" y="${top}" width="${w * 0.18}" height="${h}" rx="${radius}" fill="#fff" opacity="${state.coating === "tukor" ? .35 : .15}"/>
-              <rect x="${x + w * .82}" y="${top}" width="${w * .18}" height="${h}" rx="${radius}" fill="#000" opacity=".1"/>`;
-      if (state.coating === "vajkrem") svg += `<path d="M${x} ${y - 6} ${Array.from({ length: Math.ceil(w / 12) }, (_, k) => `q6 -8 12 0`).join(" ")}" fill="none" stroke="${shade(color, -18)}" stroke-width="3" stroke-linecap="round"/>`;
-    }
-    // csorgatás
-    if (drip) {
-      let d = `M${x} ${top + 2} h${w} v6`;
-      const n = Math.floor(w / 16);
-      for (let k = n; k > 0; k--) {
-        const len = 8 + ((k * 37 + i * 13) % 18);
-        d += ` q-4 0 -4 ${len} a4 4 0 0 1 -8 0 q0 -${len} -4 -${len}`;
-      }
-      d += ` L${x} ${top + 8} z`;
-      svg += `<path d="${d}" fill="${drip}"/>`;
-    }
-    svg += `<rect x="${x}" y="${top - 1}" width="${w}" height="${drip ? 8 : 4}" rx="4" fill="${drip || shade(color, 12)}"/>`;
-    svg += `</g>`;
-    tops.push({ x, w, top });
-    y = top;
-  });
-
-  // szív forma jelzés
-  if (state.shape === "sziv") svg += `<path d="M${W / 2} ${baseY - 18} c-6 -8 -18 -4 -12 6 l12 10 12 -10 c6 -10 -6 -14 -12 -6z" fill="${shade(color, -30)}" opacity=".8"/>`;
-
-  const T = tops[tops.length - 1], ty = T.top;
-  const dec = state.decorations;
-  if (dec.includes("szoras")) tops.forEach(({ x, w, top }, i) => {
-    for (let k = 0; k < 14; k++) {
-      const px = x + 10 + ((k * 53 + i * 31) % (w - 20)), py = top + 14 + ((k * 29) % 34);
-      svg += `<rect x="${px}" y="${py}" width="7" height="2.6" rx="1.3" fill="${["#ff4f9a", "#fbe7a1", "#a9e5cf", "#a8d4f5", "#fff"][k % 5]}" transform="rotate(${(k * 47) % 180} ${px} ${py})"/>`;
-    }
-  });
-  if (dec.includes("arany")) tops.forEach(({ x, w, top }) => {
-    svg += `<path d="M${x + w * .6} ${top + 14} l10 4 -6 8 8 6 -12 2z" fill="#e8c26a" opacity=".95"/>`;
-  });
-  if (dec.includes("csokidisz")) for (let k = 0; k < 4; k++) svg += `<path d="M${T.x + 18 + k * (T.w - 36) / 3} ${ty - 2} l-5 -22 10 0z" fill="#3b1f14"/>`;
-  if (dec.includes("gyumolcs")) for (let k = 0; k < 5; k++) {
-    const cx = T.x + 16 + k * (T.w - 32) / 4;
-    svg += k % 2
-      ? `<circle cx="${cx}" cy="${ty - 6}" r="6" fill="#4b3bc4"/><circle cx="${cx - 2}" cy="${ty - 8}" r="1.6" fill="#fff" opacity=".5"/>`
-      : `<path d="M${cx - 7} ${ty - 10} q7 -4 14 0 q-2 12 -7 14 q-5 -2 -7 -14z" fill="#e6304f"/><path d="M${cx - 4} ${ty - 11} l4 -4 4 4z" fill="#3fa34d"/>`;
-  }
-  if (dec.includes("macaron")) [-1, 1].forEach((s, k) => {
-    const cx = W / 2 + s * T.w * .26, cy = ty - 10;
-    const mc = ["#ff8cc1", "#a9e5cf"][k];
-    svg += `<ellipse cx="${cx}" cy="${cy - 4}" rx="12" ry="5" fill="${mc}"/><rect x="${cx - 10}" y="${cy - 2}" width="20" height="4" fill="#fff4ea"/><ellipse cx="${cx}" cy="${cy + 4}" rx="12" ry="5" fill="${mc}"/>`;
-  });
-  if (dec.includes("virag")) tops.forEach(({ x, w, top }, i) => {
-    const cx = x + (i % 2 ? w * .2 : w * .8), cy = top + 26;
-    for (let p = 0; p < 5; p++) {
-      const a = (p / 5) * Math.PI * 2;
-      svg += `<circle cx="${cx + Math.cos(a) * 6}" cy="${cy + Math.sin(a) * 6}" r="5" fill="${["#fff", "#ffd3e6", "#c9b3f2"][i % 3]}"/>`;
-    }
-    svg += `<circle cx="${cx}" cy="${cy}" r="3.4" fill="#fbe7a1"/>`;
-  });
-  if (dec.includes("ostya")) svg += `<rect x="${W / 2 - 22}" y="${ty - 34}" width="44" height="30" rx="4" fill="#fff" stroke="${shade(color, -30)}" stroke-width="2"/><circle cx="${W / 2 - 8}" cy="${ty - 22}" r="5" fill="#ff8cc1"/><path d="M${W / 2 - 18} ${ty - 8} l10 -10 8 6 6 -4 10 8z" fill="#a9e5cf"/>`;
-  if (dec.includes("gyertya")) svg += `<text x="${W / 2}" y="${ty - 10}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="34" fill="#ff4f9a" stroke="#fff" stroke-width="2" paint-order="stroke">${state.tiers === 3 ? "30" : "18"}</text><path d="M${W / 2} ${ty - 52} q4 6 0 10 q-4 -4 0 -10z" fill="#fbe7a1"/>`;
-
-  // felirat az alsó emeleten
-  if (state.text) {
-    const bt = tops[0];
-    const tc = state.coating === "naked" || ["feher", "puder", "sarga", "menta", "kek"].includes(state.color) ? "#4a1d33" : "#ffffff";
-    svg += `<text x="${W / 2}" y="${bt.top + 58}" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="${Math.min(17, 330 / state.text.length)}" fill="${tc}">${escapeHtml(state.text)}</text>`;
-  }
-
-  $("#cakePreview").innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Torta előnézet">${svg}</svg>`;
+  const stage = $("#cakePreview"), src = IMG(pickPhoto());
+  const cur = stage.querySelector("img.on");
+  if (cur && cur.getAttribute("src") === src) return;
+  const img = new Image();
+  img.src = src; img.alt = "Hasonló torta a választásaid alapján";
+  stage.append(img);
+  const show = () => { requestAnimationFrame(() => img.classList.add("on")); if (cur) { cur.classList.remove("on"); setTimeout(() => cur.remove(), 600); } };
+  img.complete ? show() : (img.onload = show, img.onerror = show);
 }
 
 function go(i) {
