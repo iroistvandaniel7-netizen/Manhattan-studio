@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tortatervező – Happy Bytes</title>
+  <meta name="description" content="Tervezd meg a saját tortádat: emelet, tészta, krém, csokoládé, díszítés – élő előnézettel és árral.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="builder">
+
+<main>
+<section class="section" id="tortatervezo">
+  <div class="container">
+    <div class="section__head">
+      <span class="label">Tortatervező</span>
+      <h1>Rakd össze a <span class="pink">saját</span> tortádat</h1>
+      <p class="body">Az <mark>előnézet</mark> és az <mark>ár</mark> minden választásnál frissül.</p>
+    </div>
+    <div class="builder">
+      <div class="builder__steps">
+        <ol class="builder__progress" id="builderProgress"></ol>
+        <form id="builderForm" class="builder__form" novalidate></form>
+      </div>
+      <aside class="builder__preview">
+        <div class="preview-card">
+          <div class="preview-stage" id="cakePreview" aria-label="A torta előnézete"></div>
+          <ul class="summary" id="builderSummary"></ul>
+          <div class="summary__total"><span>Becsült ár</span><b id="builderPrice">–</b></div>
+          <p class="summary__servings" id="builderServings"></p>
+          <button type="button" class="btn btn--primary btn--block" id="builderAdd">Kosárba</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/builder.js"></script>
+</body>
+</html>

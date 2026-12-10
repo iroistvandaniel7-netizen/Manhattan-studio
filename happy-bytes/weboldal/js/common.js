@@ -56,48 +56,18 @@ function watchImages(root = document) {
    FEJLÉC + MENÜ (a mintaoldal menüszerkezete szerint)
    ============================================================ */
 function renderHeader() {
-  const catLinks = CATEGORIES.filter((c) => !["workshop", "utalvany"].includes(c.id))
-    .map((c) => `<a href="${HOME}#kat-${c.id}">${c.name}</a>`).join("");
   const html = `
-  <div class="infobar">
-    <div class="container infobar__inner">
-      <a href="${CONFIG.mapUrl}" class="infobar__addr" rel="noopener">${ICON.pin}<span data-address></span></a>
-      <div class="infobar__right">
-        <a href="${tel(CONFIG.phoneOrder)}">${ICON.phone}Rendelés: <b>${CONFIG.phoneOrder}</b></a>
-        <a href="${tel(CONFIG.phoneWorkshop)}" class="hide-sm">${ICON.phone}Workshop: <b>${CONFIG.phoneWorkshop}</b></a>
-        <span class="infobar__social">${socials()}</span>
-      </div>
-    </div>
-  </div>
-  <header class="header" id="top">
+  <header class="header${IS_HOME ? " header--over" : ""}" id="top">
     <div class="container header__inner">
       <a href="${HOME || "#top"}" class="logo" aria-label="Happy Bytes – kezdőlap">
-        <img src="assets/logo.svg" alt="" width="40" height="40"><span>Happy<b>Bytes</b></span>
+        <img src="assets/logo.svg" alt="" width="34" height="34"><span>happy bytes</span>
       </a>
       <nav class="nav" id="nav" aria-label="Fő menü">
-        <a href="${HOME || "#top"}" class="nav__link">Kezdőlap</a>
-        <div class="nav__item">
-          <button class="nav__link nav__toggle" aria-expanded="false">Termékek ${ICON.chev}</button>
-          <div class="nav__drop"><a href="${HOME}#kat-all"><b>Összes termék</b></a>${catLinks}</div>
-        </div>
-        <a href="${HOME}#tortatervezo" class="nav__link nav__link--hl">Tortatervező</a>
-        <div class="nav__item">
-          <button class="nav__link nav__toggle" aria-expanded="false">Workshopok ${ICON.chev}</button>
-          <div class="nav__drop">
-            <a href="${HOME}#kat-workshop">Csoportos workshopok</a>
-            <a href="${HOME}#kat-workshop">Privát órák</a>
-            <a href="szolgaltatasok.html#workshop">Céges csapatépítő</a>
-          </div>
-        </div>
+        <a href="${HOME}#kat-tortak" class="nav__link">Torták</a>
+        <a href="${HOME}#kat-desszertek" class="nav__link">Desszertek</a>
+        <a href="tortatervezo.html" class="nav__link">Tortatervező</a>
+        <a href="szolgaltatasok.html" class="nav__link">Szolgáltatások</a>
         <a href="${HOME}#kat-utalvany" class="nav__link">Ajándékutalvány</a>
-        <div class="nav__item">
-          <button class="nav__link nav__toggle" aria-expanded="false">Szolgáltatások ${ICON.chev}</button>
-          <div class="nav__drop">
-            <a href="szolgaltatasok.html#eskuvo">Esküvő</a>
-            <a href="szolgaltatasok.html#rendezvenyek">Rendezvények</a>
-            <a href="szolgaltatasok.html#workshop">Workshopok</a>
-          </div>
-        </div>
         <a href="${HOME}#kapcsolat" class="nav__link">Kapcsolat</a>
       </nav>
       <div class="header__actions">
@@ -114,7 +84,7 @@ function renderFooter() {
   <footer class="footer">
     <div class="container footer__grid">
       <div>
-        <a href="${HOME || "#top"}" class="logo"><img src="assets/logo.svg" alt="" width="36" height="36"><span>Happy<b>Bytes</b></span></a>
+        <a href="${HOME || "#top"}" class="logo"><img src="assets/logo.svg" alt="" width="32" height="32"><span>happy bytes</span></a>
         <p class="body">Kézműves cukrászda és webshop.</p>
       </div>
       <div>
@@ -232,7 +202,9 @@ function toast(msg) {
 }
 
 function initNav() {
-  const b = $("#burger"), n = $("#nav");
+  const b = $("#burger"), n = $("#nav"), h = $(".header");
+  const onScroll = () => h.classList.toggle("scrolled", scrollY > 30);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
   b.addEventListener("click", () => { const o = n.classList.toggle("open"); b.classList.toggle("open", o); b.setAttribute("aria-expanded", o); });
   $$(".nav__toggle", n).forEach((t) => t.addEventListener("click", (e) => {
     e.stopPropagation();

@@ -1,33 +1,41 @@
 /* ============================================================
    HAPPY BYTES – „Termékeink”: kategória fülek, keresés, rendezés
    ============================================================ */
-const Shop = { cat: "all", q: "", sort: "default", qty: {}, showAll: false };
+const Shop = { cat: "tortak", q: "", sort: "default", qty: {}, showAll: false };
 const PREVIEW_COUNT = 8;
+/* Csak két fül látszik: Torták és Desszertek. A desszertek csoportba minden más termék tartozik
+   (a workshopok a Szolgáltatások oldalon, az utalványok a menüből érhetők el). */
+const GROUPS = {
+  tortak: { name: "Torták", cats: ["tortak"] },
+  desszertek: { name: "Desszertek", cats: CATEGORIES.map((c) => c.id).filter((id) => !["tortak", "workshop", "utalvany"].includes(id)) },
+};
+const inCat = (p, cat) => (GROUPS[cat] ? GROUPS[cat].cats.includes(p.cat) : p.cat === cat);
 
 function renderFilters() {
-  const all = [{ id: "all", name: "Összes" }, ...CATEGORIES];
+  const all = Object.entries(GROUPS).map(([id, g]) => ({ id, name: g.name }));
+  if (!GROUPS[Shop.cat]) all.push(CATEGORIES.find((c) => c.id === Shop.cat));
   $("#shopFilters").innerHTML = all.map((c) =>
     `<button class="chip${c.id === Shop.cat ? " active" : ""}" role="tab" aria-selected="${c.id === Shop.cat}" data-filter="${c.id}">${c.name}</button>`).join("");
 }
 function setCat(id) {
-  if (id !== "all" && !CATEGORIES.some((c) => c.id === id)) id = "all";
+  if (!GROUPS[id] && !CATEGORIES.some((c) => c.id === id)) id = "tortak";
   Shop.cat = id; Shop.showAll = false; renderFilters(); renderProducts();
 }
 
 function renderProducts() {
   const q = Shop.q.trim().toLowerCase();
   let list = PRODUCTS.filter((p) =>
-    (Shop.cat === "all" || p.cat === Shop.cat) &&
+    inCat(p, Shop.cat) &&
     (!q || (p.name + " " + p.desc + " " + p.tags.join(" ")).toLowerCase().includes(q)));
   if (Shop.sort === "price-asc") list.sort((a, b) => a.price - b.price);
   if (Shop.sort === "price-desc") list.sort((a, b) => b.price - a.price);
   if (Shop.sort === "name") list.sort((a, b) => a.name.localeCompare(b.name, "hu"));
   $("#shopEmpty").hidden = list.length > 0;
   $("#shopCount").textContent = `${list.length} termék`;
-  const total = list.length, limited = Shop.cat === "all" && !q && !Shop.showAll && total > PREVIEW_COUNT;
+  const total = list.length, limited = !q && !Shop.showAll && total > PREVIEW_COUNT;
   if (limited) list = list.slice(0, PREVIEW_COUNT);
   $("#shopMore").hidden = !limited;
-  $("#shopMore").textContent = `Összes termék (${total})`;
+  $("#shopMore").textContent = `Mind a ${total} megjelenítése`;
 
   $("#productGrid").innerHTML = list.map((p) => {
     const simple = !p.type || p.type === "simple" || p.type === "voucher";

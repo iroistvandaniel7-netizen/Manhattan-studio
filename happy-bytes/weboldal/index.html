@@ -23,7 +23,7 @@
       <div class="container slide__text">
         <h1 class="slide__title">Tervezd meg a <span class="pink">saját</span> tortádat</h1>
         <p class="lead">Emelet, tészta, krém, csokoládé, díszítés.</p>
-        <div class="slide__cta"><a href="#tortatervezo" class="btn btn--primary">Tortát tervezek</a><a href="#kat-tortak" class="btn btn--ghost">Kész torták</a></div>
+        <div class="slide__cta"><a href="tortatervezo.html" class="btn btn--primary">Tortát tervezek</a><a href="#kat-tortak" class="btn btn--ghost">Kész torták</a></div>
       </div>
     </article>
     <article class="slide" data-tab="Bonbonok">
@@ -31,7 +31,7 @@
       <div class="container slide__text">
         <h2 class="slide__title">Kézműves <span class="pink">bonbonok</span> és csokoládék</h2>
         <p class="lead">Kézzel töltve, díszdobozban is.</p>
-        <div class="slide__cta"><a href="#kat-csoki" class="btn btn--primary">Csokoládék</a></div>
+        <div class="slide__cta"><a href="#kat-desszertek" class="btn btn--primary">Desszertek</a></div>
       </div>
     </article>
     <article class="slide" data-tab="Partnereknek">
@@ -81,7 +81,7 @@
       <span class="label">Termékeink</span>
       <h2>Válassz kategóriát</h2>
     </div>
-    <div class="chips chips--center" id="shopFilters" role="tablist" aria-label="Kategória"></div>
+    <div class="chips" id="shopFilters" role="tablist" aria-label="Kategória"></div>
     <div class="shop-tools">
       <span class="shop-count" id="shopCount"></span>
       <div class="shop-tools__right">
@@ -103,53 +103,6 @@
   </div>
 </section>
 
-<!-- ============ TORTATERVEZŐ ============ -->
-<section class="section" id="tortatervezo">
-  <div class="container">
-    <div class="section__head">
-      <span class="label">Tortatervező</span>
-      <h2>Rakd össze a <span class="pink">saját</span> tortádat</h2>
-      <p class="body">Az <mark>előnézet</mark> és az <mark>ár</mark> minden választásnál frissül.</p>
-    </div>
-    <div class="builder">
-      <div class="builder__steps">
-        <ol class="builder__progress" id="builderProgress"></ol>
-        <form id="builderForm" class="builder__form" novalidate></form>
-      </div>
-      <aside class="builder__preview">
-        <div class="preview-card">
-          <div class="preview-stage" id="cakePreview" aria-label="A torta előnézete"></div>
-          <ul class="summary" id="builderSummary"></ul>
-          <div class="summary__total"><span>Becsült ár</span><b id="builderPrice">–</b></div>
-          <p class="summary__servings" id="builderServings"></p>
-          <button type="button" class="btn btn--primary btn--block" id="builderAdd">Kosárba</button>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WORKSHOP SÁV ============ -->
-<section class="peek">
-  <img src="assets/img/workshop.jpg" alt="" data-fallback="Workshop">
-  <div class="container peek__text">
-    <h2>Gyere el egy <span class="pink">workshopra</span></h2>
-    <div class="slide__cta"><a href="#kat-workshop" class="btn btn--primary">Időpontok</a></div>
-  </div>
-</section>
-
-<!-- ============ KÜLDETÉSÜNK ============ -->
-<section class="section mission">
-  <div class="container mission__inner">
-    <img src="assets/img/macaron-pink.jpg" alt="Rózsaszín macaron torony" data-fallback="Macaron">
-    <div>
-      <span class="label">Küldetésünk</span>
-      <blockquote>„Azért sütünk, hogy minden falat egy kis <span class="pink">ünnep</span> legyen.”</blockquote>
-      <p class="sign">[Tulajdonos neve] · cukrász</p>
-    </div>
-  </div>
-</section>
-
 <!-- ============ VÉLEMÉNYEK ============ -->
 <section class="section section--alt">
   <div class="container">
@@ -159,14 +112,6 @@
       <blockquote><p>„A pisztáciás csoki miatt minden héten jövünk.”</p><cite>Minta vásárló</cite></blockquote>
       <blockquote><p>„Gluténmentes volt, senki nem vette észre.”</p><cite>Minta vásárló</cite></blockquote>
     </div>
-  </div>
-</section>
-
-<!-- ============ ASZTALFOGLALÁS ============ -->
-<section class="band">
-  <div class="container band__inner">
-    <h2>Egy hely, ahol a desszertek <span class="pink">életre kelnek</span></h2>
-    <a class="btn btn--primary" href="#kapcsolat">Asztalfoglalás</a>
   </div>
 </section>
 
@@ -204,6 +149,5 @@
 <script src="js/data.js"></script>
 <script src="js/common.js"></script>
 <script src="js/shop.js"></script>
-<script src="js/builder.js"></script>
 </body>
 </html>
