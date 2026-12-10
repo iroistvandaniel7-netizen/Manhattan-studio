@@ -75,22 +75,56 @@ function initShop() {
   routeHash();
 }
 
-/* ---------- hero vetítés: natív görgetés, nyilak, automatikus lapozás ---------- */
+/* ---------- hero: egymásra rakott diák, szavankénti beúszás, idővonalas fülek ---------- */
+function splitWords(el) {
+  let i = 0;
+  const walk = (node) => [...node.childNodes].forEach((n) => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.append(part); return; }
+        const w = document.createElement("span"); w.className = "w";
+        const inner = document.createElement("span"); inner.textContent = part; inner.style.setProperty("--i", i++);
+        w.append(inner); frag.append(w);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1) walk(n);
+  });
+  walk(el);
+}
 function initHero() {
-  const track = $("#heroTrack"); if (!track) return;
-  const slides = $$(".slide", track), dots = $("#heroDots");
-  dots.innerHTML = slides.map((_, i) => `<button aria-label="${i + 1}. dia"></button>`).join("");
+  const hero = $("#hero"); if (!hero) return;
+  const slides = $$(".slide", hero), dots = $("#heroDots"), num = $("#heroNum");
+  const DUR = 6500, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  slides.forEach((s) => splitWords($(".slide__title", s)));
+  hero.style.setProperty("--dur", DUR + "ms");
+  dots.innerHTML = slides.map((s, i) => `<button role="tab" aria-label="${i + 1}. dia: ${s.dataset.tab}"><span class="hero__tabnum">0${i + 1}</span><span class="hero__tablabel">${s.dataset.tab}</span><i></i></button>`).join("");
+  const tabs = $$("button", dots);
   let idx = 0, timer;
-  const go = (i) => { idx = (i + slides.length) % slides.length; track.scrollTo({ left: slides[idx].offsetLeft, behavior: "smooth" }); };
-  const mark = () => $$("button", dots).forEach((d, i) => d.classList.toggle("active", i === idx));
-  track.addEventListener("scroll", () => { idx = Math.round(track.scrollLeft / track.clientWidth); mark(); }, { passive: true });
-  $("#heroPrev").addEventListener("click", () => { go(idx - 1); restart(); });
-  $("#heroNext").addEventListener("click", () => { go(idx + 1); restart(); });
-  dots.addEventListener("click", (e) => { const i = $$("button", dots).indexOf(e.target); if (i >= 0) { go(i); restart(); } });
-  track.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(idx + 1); if (e.key === "ArrowLeft") go(idx - 1); });
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(idx + 1), 6000); };
-  mark(); restart();
+  const show = (i) => {
+    idx = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => {
+      const on = k === idx;
+      s.classList.remove("is-active"); s.toggleAttribute("inert", !on); s.setAttribute("aria-hidden", String(!on));
+      if (on) { void s.offsetWidth; s.classList.add("is-active"); }
+    });
+    tabs.forEach((t, k) => { t.classList.remove("active"); t.setAttribute("aria-selected", String(k === idx)); });
+    void dots.offsetWidth; tabs[idx].classList.add("active");
+    num.textContent = String(idx + 1).padStart(2, "0");
+    num.classList.remove("tick"); void num.offsetWidth; num.classList.add("tick");
+  };
+  const restart = () => { clearTimeout(timer); if (!reduce && !hero.matches(":hover")) timer = setTimeout(() => { show(idx + 1); restart(); }, DUR); };
+  $("#heroPrev").addEventListener("click", () => { show(idx - 1); restart(); });
+  $("#heroNext").addEventListener("click", () => { show(idx + 1); restart(); });
+  dots.addEventListener("click", (e) => { const t = e.target.closest("button"); if (t) { show(tabs.indexOf(t)); restart(); } });
+  hero.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { show(idx + 1); restart(); } if (e.key === "ArrowLeft") { show(idx - 1); restart(); } });
+  hero.addEventListener("mouseenter", () => { clearTimeout(timer); hero.classList.add("paused"); });
+  hero.addEventListener("mouseleave", () => { hero.classList.remove("paused"); restart(); });
+  let x0 = null;
+  hero.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) { show(idx + (dx < 0 ? 1 : -1)); restart(); } x0 = null; });
+  show(0); hero.classList.add("ready"); restart();
 }
 
 document.addEventListener("DOMContentLoaded", () => { initShop(); initHero(); });
