@@ -67,9 +67,9 @@ function renderHeader() {
       </a>
       <nav class="nav" id="nav" aria-label="Fő menü">
         <a href="tortatervezo.html" class="nav__link">Torták</a>
-        <a href="${HOME}#kat-desszertek" class="nav__link">Desszertek</a>
+        <a href="desszertek.html" class="nav__link">Desszertek</a>
         <a href="szolgaltatasok.html" class="nav__link">Szolgáltatások</a>
-        <a href="${HOME}#kat-utalvany" class="nav__link">Ajándékutalvány</a>
+        <a href="desszertek.html#kat-utalvany" class="nav__link">Ajándékutalvány</a>
         <a href="${HOME}#kapcsolat" class="nav__link">Kapcsolat</a>
       </nav>
       <div class="header__actions">
@@ -243,7 +243,7 @@ const Cart = {
     $("#cartCount").textContent = this.count();
     const box = $("#cartItems");
     box.innerHTML = !this.items.length
-      ? `<div class="cart-empty"><p>A kosár üres.</p><a class="btn btn--ghost btn--sm" href="${HOME}#webshop" data-close-cart>Termékek</a></div>`
+      ? `<div class="cart-empty"><p>A kosár üres.</p><a class="btn btn--ghost btn--sm" href="desszertek.html" data-close-cart>Termékek</a></div>`
       : this.items.map((i) => `
         <div class="cart-item">
           <div class="cart-item__img">${i.img ? `<img src="${i.img}" alt="" data-fallback="">` : `<span>HB</span>`}</div>

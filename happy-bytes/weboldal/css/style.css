@@ -534,4 +534,4 @@ mark {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
-body[data-page="builder"] main > .section:first-child { padding-top: 48px; }
+body[data-page="builder"] main > .section:first-child, body[data-page="shop"] main > .section:first-child { padding-top: 48px; }
