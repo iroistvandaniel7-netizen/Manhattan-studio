@@ -1,24 +1,24 @@
 /* ============================================================
    HAPPY BYTES – „Termékeink”: kategória fülek, keresés, rendezés
    ============================================================ */
-const Shop = { cat: "tortak", q: "", sort: "default", qty: {}, showAll: false };
+const Shop = { cat: "desszertek", q: "", sort: "default", qty: {}, showAll: false };
 const PREVIEW_COUNT = 8;
 /* Csak két fül látszik: Torták és Desszertek. A desszertek csoportba minden más termék tartozik
    (a workshopok a Szolgáltatások oldalon, az utalványok a menüből érhetők el). */
 const GROUPS = {
-  tortak: { name: "Torták", cats: ["tortak"] },
-  desszertek: { name: "Desszertek", cats: CATEGORIES.map((c) => c.id).filter((id) => !["tortak", "workshop", "utalvany"].includes(id)) },
+  desszertek: { name: "Desszertek", cats: CATEGORIES.map((c) => c.id).filter((id) => !["workshop", "utalvany"].includes(id)) },
 };
 const inCat = (p, cat) => (GROUPS[cat] ? GROUPS[cat].cats.includes(p.cat) : p.cat === cat);
 
 function renderFilters() {
   const all = Object.entries(GROUPS).map(([id, g]) => ({ id, name: g.name }));
   if (!GROUPS[Shop.cat]) all.push(CATEGORIES.find((c) => c.id === Shop.cat));
+  $("#shopFilters").hidden = all.length < 2;
   $("#shopFilters").innerHTML = all.map((c) =>
     `<button class="chip${c.id === Shop.cat ? " active" : ""}" role="tab" aria-selected="${c.id === Shop.cat}" data-filter="${c.id}">${c.name}</button>`).join("");
 }
 function setCat(id) {
-  if (!GROUPS[id] && !CATEGORIES.some((c) => c.id === id)) id = "tortak";
+  if (!GROUPS[id] && !CATEGORIES.some((c) => c.id === id)) id = "desszertek";
   Shop.cat = id; Shop.showAll = false; renderFilters(); renderProducts();
 }
 

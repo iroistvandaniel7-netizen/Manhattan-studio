@@ -7,7 +7,10 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const IS_HOME = document.body.dataset.page === "home";
 const HOME = IS_HOME ? "" : "index.html";
 
-const money = (n) => new Intl.NumberFormat(CONFIG.locale, { maximumFractionDigits: 0 }).format(n) + " " + CONFIG.currency;
+const money = (n) => {
+  const v = Math.round(n * 100) / 100;
+  return new Intl.NumberFormat(CONFIG.locale, { style: "currency", currency: CONFIG.currency, currencyDisplay: "narrowSymbol", minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }).format(v);
+};
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* privát mód */ } }
@@ -63,9 +66,8 @@ function renderHeader() {
         <img src="assets/logo.svg" alt="" width="34" height="34"><span>happy bytes</span>
       </a>
       <nav class="nav" id="nav" aria-label="Fő menü">
-        <a href="${HOME}#kat-tortak" class="nav__link">Torták</a>
+        <a href="tortatervezo.html" class="nav__link">Torták</a>
         <a href="${HOME}#kat-desszertek" class="nav__link">Desszertek</a>
-        <a href="tortatervezo.html" class="nav__link">Tortatervező</a>
         <a href="szolgaltatasok.html" class="nav__link">Szolgáltatások</a>
         <a href="${HOME}#kat-utalvany" class="nav__link">Ajándékutalvány</a>
         <a href="${HOME}#kapcsolat" class="nav__link">Kapcsolat</a>
@@ -297,14 +299,14 @@ function productButton(p) {
     : `<button class="btn btn--primary btn--sm" data-add="${p.id}">Kosárba teszem</button>`;
 }
 function priceHtml(p) {
-  if (p.type === "cake") return `<span class="price">${money(p.price)} – ${money(Math.round(p.price * CAKE_SIZES.at(-1).mult / 100) * 100)}</span>`;
+  if (p.type === "cake") return `<span class="price">${money(p.price)} – ${money(Math.round(p.price * CAKE_SIZES.at(-1).mult))}</span>`;
   if (p.type === "variants") return `<span class="price">${money(p.variants[0].price)} – ${money(p.variants.at(-1).price)}</span>`;
   if (p.type === "assort") return `<span class="price"><small>darabja</small> ${money(Math.min(...p.flavors.map((f) => f.price)))}-tól</span>`;
   return p.oldPrice
     ? `<span class="price"><s>${money(p.oldPrice)}</s> ${money(p.price)}</span>`
     : `<span class="price">${money(p.price)}</span>`;
 }
-const cakeSizePrice = (p, s) => Math.round((p.price * s.mult) / 100) * 100;
+const cakeSizePrice = (p, s) => Math.round(p.price * s.mult);
 
 function openProduct(id) {
   const p = PRODUCTS.find((x) => x.id === id); if (!p) return;
@@ -392,7 +394,7 @@ function addSimple(id, qty = 1) {
 }
 document.addEventListener("click", (e) => {
   const o = e.target.closest("[data-options]"); if (o) openProduct(o.dataset.options);
-  const a = e.target.closest("[data-add]"); if (a && !a.closest("#productGrid")) addSimple(a.dataset.add);
+  const a = e.target.closest("[data-add]"); if (a && a.isConnected && !a.closest("#productGrid")) addSimple(a.dataset.add);
 });
 
 /* ============================================================

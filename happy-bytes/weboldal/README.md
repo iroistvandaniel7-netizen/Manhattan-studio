@@ -29,7 +29,8 @@ A szerkezet a jakabfidavid.com felépítését követi (menü, szekciók sorrend
 - Sötét bordós-csokis háttér, rózsaszín kiemelés; kulcsszavak `<mark>`-kal rózsaszín aláhúzással
 
 ## Működés
-- **Termék opciók**: tortáknál méret (16/18/22/24 cm), glazúr szín, mentes változat (+3000 Ft), doboz (+450 Ft); a mini desszert válogatásnál ízenként darabszám.
+- **Árak euróban** (`CONFIG.currency = "EUR"`). Tortát csak a tortatervezővel lehet rendelni.
+- **Termék opciók**: a mini desszert válogatásnál ízenként darabszám.
 - **Kosár**: a böngészőben tárolódik (localStorage), ingyenes szállítás sávval.
 - **Rendelés**: a pénztár a kitöltött rendelést a levelezőprogramban nyitja meg (`mailto:`) a `CONFIG.orderEmail` címre.
   Online fizetéshez (Stripe, Barion, SimplePay) vagy automatikus rendelésküldéshez backend kell – ez a következő lépés.

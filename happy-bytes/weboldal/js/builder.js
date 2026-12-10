@@ -92,7 +92,7 @@ function calc() {
     + state.decorations.reduce((s, d) => s + find(B.decorations, d).price, 0)
     + state.diets.reduce((s, d) => s + find(B.diets, d).price, 0) * mult
     + (state.text ? B.inscriptionPrice : 0);
-  return Math.round(p / 100) * 100;
+  return Math.round(p);
 }
 
 function summaryRows() {
