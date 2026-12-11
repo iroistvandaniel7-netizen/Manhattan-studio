@@ -580,3 +580,15 @@ body[data-page="page"] main > .section:first-child { padding-top: 48px; }
 @keyframes hb-type { to { opacity: 1; translate: 0 0; } }
 main, .section { overflow-x: clip; }
 @media (max-width: 860px) { .rv-l { translate: -30px 0; } .rv-r { translate: 30px 0; } }
+
+/* Tortatervező: elmosott saját tortafotó a háttérben */
+body[data-page="builder"] { background: transparent; }
+html:has(body[data-page="builder"]) { background: var(--bg); }
+body[data-page="builder"]::before {
+  content: ""; position: fixed; inset: -20px; z-index: -1; pointer-events: none;
+  background: url("../assets/img/hb-sajttortak.jpg") center / cover no-repeat;
+  filter: blur(10px) brightness(.26) saturate(1.1);
+  animation: hb-bgdrift 30s ease-in-out infinite alternate;
+}
+@keyframes hb-bgdrift { from { transform: scale(1.04); } to { transform: scale(1.12) translate(-1%, -1%); } }
+@media (prefers-reduced-motion: reduce) { body[data-page="builder"]::before { animation: none; } }
