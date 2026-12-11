@@ -68,7 +68,7 @@ mark {
 }
 .pink, .hl-strong { color: var(--pink); }
 /* írott, elegáns kulcsszavak (Pinyon Script) */
-.pink { font-family: "Pinyon Script", "Great Vibes", cursive; font-weight: 400; font-size: 1.42em; line-height: .8; letter-spacing: 0; text-transform: none; color: var(--pink-2); margin-inline: .04em; }
+.pink { font-family: "Pinyon Script", "Great Vibes", cursive; font-weight: 400; font-size: 1.42em; line-height: .8; letter-spacing: 0; text-transform: none; color: #fff; margin-inline: .04em; }
 .slide__title .pink, .service .pink { text-shadow: 0 2px 18px rgba(0, 0, 0, .45); }
 .label, .eyebrow { display: block; font-weight: 500; font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--butter); margin-bottom: .8rem; }
 .fine { font-size: .8rem; color: var(--muted); margin: .6rem 0 0; }
@@ -188,7 +188,7 @@ mark {
 /* --- szekciók --- */
 .section { position: relative; padding: 96px 0; }
 .section--tight { padding: 72px 0; }
-.section--alt { background: var(--bg-2); }
+.section--alt { background: rgba(27, 23, 30, .55); }
 .section__head { max-width: 720px; margin: 0 0 2.2rem; position: relative; }
 .section__head .body { color: var(--muted); }
 
@@ -298,7 +298,7 @@ mark {
 .bnav { display: flex; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1.8rem; }
 .builder__preview { position: sticky; top: 96px; }
 .preview-card { background: var(--card); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 0; padding: 1.5rem; box-shadow: var(--shadow); }
-.preview-stage { position: relative; aspect-ratio: 5 / 4; overflow: hidden; margin-bottom: .5rem; background: var(--bg-2); }
+.preview-stage { position: relative; aspect-ratio: 1 / 1; overflow: hidden; margin-bottom: .5rem; background: var(--bg-2); }
 .preview-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity .5s ease, transform .8s ease; }
 .preview-stage img.on { opacity: 1; transform: none; }
 .preview-note { font-size: .75rem; color: var(--muted); margin: 0 0 1rem; }
@@ -380,7 +380,7 @@ mark {
 .split > img, .split > .tile { border-radius: 0; aspect-ratio: 4/3; object-fit: cover; width: 100%; }
 
 /* --- lábléc --- */
-.footer { background: #10060c; padding: 70px 0 30px; border-top: 1px solid var(--line); }
+.footer { background: rgba(16, 6, 12, .72); padding: 70px 0 30px; border-top: 1px solid var(--line); }
 .footer__grid { display: grid; grid-template-columns: 1.5fr 1.2fr 1fr 1fr; gap: 2rem; }
 .footer__grid > div { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
 .footer__grid a:not(.logo), .footer__grid span { color: var(--muted); font-weight: var(--w-body); font-size: .9rem; }
@@ -565,3 +565,8 @@ body[data-page="page"] main > .section:first-child { padding-top: 48px; }
 .header__inner { height: 88px; }
 .logo--foot img { height: 110px; margin-bottom: .4rem; }
 @media (max-width: 860px) { .logo img { height: 54px; } .header__inner { height: 74px; } }
+
+/* Élő háttér: csillámok + ünnepi rajzok (js: initBackdrop) */
+html { background: var(--bg); }
+body { background: transparent; }
+.backdrop { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }

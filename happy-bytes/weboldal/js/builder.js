@@ -118,23 +118,19 @@ function renderSummary() {
 
 /* ---------- előnézet: a választásokhoz leginkább illő valódi tortafotó ---------- */
 function pickPhoto() {
-  const s = state, d = s.decorations, choco = ["etcsoki", "tejcsoki", "mogyoro", "karamell"].includes(s.filling);
-  if (s.tiers > 1) return d.includes("gyumolcs") && !d.includes("virag") ? "eskuvoi-torta" : "torta-emeletes";
-  if (s.coating === "naked") return d.includes("virag") ? "szeder-torta" : "naked-torta";
-  if (s.coating === "fondant") return "torta-fondant";
-  if (s.coating === "tukor") return "torta-tukor";
-  if (d.includes("macaron")) return "torta-macaron";
-  if (s.drip !== "nincs") {
-    if (["pink", "puder"].includes(s.color)) return "pink-drip-torta";
-    if (s.drip === "ruby") return "torta-feher-pink-drip";
-    if (s.color === "fekete" || s.sponge === "kakaos") return "csoki-torta";
-    return "torta-csoki-drip";
-  }
-  if (s.sponge === "redvelvet") return "red-velvet";
-  if (d.includes("szoras")) return "szivarvany-torta";
-  if (choco) return "torta-vajkrem-csoki";
-  if (["eper", "malna"].includes(s.filling)) return "eper-torta";
-  return "szeder-torta";
+  // Saját fotóink közül a választásokhoz leginkább hasonló
+  const s = state, d = s.decorations;
+  if (s.coating === "fondant") return "hb-theo";
+  if (d.includes("ostya")) return "hb-foci";
+  if (d.includes("virag")) return "hb-70";
+  if (d.includes("macaron")) return "hb-zoe";
+  if (["pink", "puder", "lila"].includes(s.color)) return "hb-celine";
+  if (s.color === "kek") return "hb-noel";
+  if (s.color === "menta") return "hb-teknoc";
+  if (s.color === "sarga") return "hb-70";
+  if (d.includes("szoras")) return "hb-bluey";
+  if (s.drip !== "nincs" || s.sponge === "kakaos") return "hb-pokember";
+  return "hb-noel";
 }
 function renderCake() {
   const stage = $("#cakePreview"), src = IMG(pickPhoto());

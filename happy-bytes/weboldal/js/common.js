@@ -491,7 +491,69 @@ function initCookies() {
   $$("[data-cookie-settings]").forEach((x) => x.addEventListener("click", () => show(true)));
 }
 
-renderHeader(); renderFooter();
+/* ============================================================
+   ÉLŐ HÁTTÉR – csillámok és vékony vonalas ünnepi rajzok
+   (mézeskalács, csillag, hópehely, cupcake, torta, cukorbot)
+   ============================================================ */
+function initBackdrop() {
+  const cv = document.createElement("canvas");
+  cv.className = "backdrop"; cv.setAttribute("aria-hidden", "true");
+  document.body.prepend(cv);
+  const ctx = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ICONS = [
+    "M15 5.5a3 3 0 1 1-6 0a3 3 0 1 1 6 0M9.5 9h5l4 2.4-1 1.6-3-1.1.4 3.6 2.6 5.2-1.8 1L12 17.4l-2.7 4.3-1.8-1 2.6-5.2.4-3.6-3 1.1-1-1.6zM11 5h.01M13 5h.01M12 12v.01M12 14.5v.01",
+    "M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 16.8 6.1 20l1.3-6.5L2.5 8.9l6.6-.8z",
+    "M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M10 3.5l2 2 2-2M10 20.5l2-2 2 2",
+    "M6 12h12l-2 9H8zM6 12c0-3 2-4 3-4 0-2 1.6-3 3-3s3 1 3 3c1 0 3 1 3 4M10 12l.5 9M14 12l-.5 9",
+    "M4 20h16M5 20v-6h14v6M5 16.5c2 1.4 4-1 7 0s5-1.4 7 0M7.5 14v-3h9v3M12 11V8.5M12 8.5c-1-1 0-2.5 0-3.5 0 1 1 2.5 0 3.5",
+    "M10 21V9a3 3 0 0 1 6 0v1M10 13l2-1.5M10 17l2-1.5"
+  ].map(d => new Path2D(d));
+  let W, H, dpr, items = [], sparks = [];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function setup() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    const area = W * H / 1e5;
+    items = Array.from({ length: Math.round(Math.min(18, Math.max(7, area * 1.2))) }, () => ({
+      p: ICONS[Math.floor(Math.random() * ICONS.length)], x: rnd(0, W), y: rnd(0, H),
+      s: rnd(1.3, 2.4), r: rnd(-.5, .5), vr: rnd(-.0012, .0012), vy: rnd(-.12, -.04), ph: rnd(0, 6.3), a: rnd(.13, .22)
+    }));
+    sparks = Array.from({ length: Math.round(Math.min(110, Math.max(35, area * 7))) }, () => ({
+      x: rnd(0, W), y: rnd(0, H), r: rnd(.5, 1.7), vy: rnd(.08, .35), vx: rnd(-.08, .08), ph: rnd(0, 6.3), sp: rnd(.6, 1.8)
+    }));
+  }
+  function frame(t) {
+    const k = t / 1000;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (const o of items) {
+      if (!still) { o.y += o.vy; o.r += o.vr; if (o.y < -60) { o.y = H + 60; o.x = rnd(0, W); } }
+      ctx.save();
+      ctx.translate(o.x + Math.sin(k * .3 + o.ph) * 12, o.y); ctx.rotate(o.r); ctx.scale(o.s, o.s); ctx.translate(-12, -12);
+      ctx.strokeStyle = `rgba(233, 201, 143, ${o.a})`; ctx.lineWidth = 1 / o.s * 1.2;
+      ctx.stroke(o.p); ctx.restore();
+    }
+    for (const p of sparks) {
+      if (!still) { p.y += p.vy; p.x += p.vx; if (p.y > H + 5) { p.y = -5; p.x = rnd(0, W); } }
+      const tw = .25 + .75 * Math.pow(Math.abs(Math.sin(k * p.sp + p.ph)), 3);
+      ctx.fillStyle = `rgba(245, 222, 170, ${.55 * tw})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      if (p.r > 1.35 && tw > .8) {
+        ctx.strokeStyle = `rgba(255, 236, 190, ${.35 * tw})`; ctx.lineWidth = .7;
+        ctx.beginPath(); ctx.moveTo(p.x - 5, p.y); ctx.lineTo(p.x + 5, p.y); ctx.moveTo(p.x, p.y - 5); ctx.lineTo(p.x, p.y + 5); ctx.stroke();
+      }
+    }
+    if (!still && !document.hidden) requestAnimationFrame(frame);
+  }
+  setup(); requestAnimationFrame(frame);
+  addEventListener("resize", () => { setup(); if (still) requestAnimationFrame(frame); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !still) requestAnimationFrame(frame); });
+}
+
+renderHeader(); renderFooter(); initBackdrop();
 document.addEventListener("DOMContentLoaded", () => {
   fillConfig(); initNav(); initCart(); initModals(); initCheckout(); initForms(); initCookies(); watchImages();
 });
