@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#f4f1ee" stroke-width="1.8" stroke-linejoin="round">
-  <!-- háromemeletes torta, gyertyával; a láng lila -->
-  <rect x="5" y="27" width="30" height="8"/>
-  <rect x="10" y="19" width="20" height="8"/>
-  <rect x="15" y="12" width="10" height="7"/>
-  <line x1="20" y1="12" x2="20" y2="7"/>
-  <path d="M20 2.5c1.6 1.7 1.6 3.2 0 4.2c-1.6-1-1.6-2.5 0-4.2z" fill="#c4a7e7" stroke="none"/>
-</svg>

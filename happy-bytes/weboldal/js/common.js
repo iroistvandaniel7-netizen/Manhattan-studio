@@ -39,13 +39,13 @@ const socials = () => `
 function media(p, cls = "") {
   if (p.img) return `<img class="${cls}" src="${p.img}" alt="${escapeHtml(p.name)}" loading="lazy" data-fallback="${escapeHtml(p.name)}">`;
   const cat = CATEGORIES.find((c) => c.id === p.cat);
-  if (p.type === "voucher") return `<div class="tile tile--voucher ${cls}"><span>Ajándékutalvány</span><b>${money(p.price)}</b><small>Happy Bytes</small></div>`;
+  if (p.type === "voucher") return `<div class="tile tile--voucher ${cls}"><span>Ajándékutalvány</span><b>${money(p.price)}</b><small>Happy Bites</small></div>`;
   return `<div class="tile ${cls}" role="img" aria-label="${escapeHtml(p.name)}"><span>${cat ? cat.name : ""}</span><small>${escapeHtml(p.name)}</small></div>`;
 }
 function imgFallback(img) {
   const div = document.createElement("div");
   div.className = "tile " + (img.className || "");
-  div.innerHTML = `<span>Happy Bytes</span><small>${escapeHtml(img.dataset.fallback || img.alt || "")}</small>`;
+  div.innerHTML = `<span>Happy Bites</span><small>${escapeHtml(img.dataset.fallback || img.alt || "")}</small>`;
   img.replaceWith(div);
 }
 function watchImages(root = document) {
@@ -62,8 +62,8 @@ function renderHeader() {
   const html = `
   <header class="header${IS_HOME ? " header--over" : ""}" id="top">
     <div class="container header__inner">
-      <a href="${HOME || "#top"}" class="logo" aria-label="Happy Bytes – kezdőlap">
-        <img src="assets/logo.svg" alt="" width="34" height="34"><span>happy bytes</span>
+      <a href="${HOME || "#top"}" class="logo" aria-label="Happy Bites – kezdőlap">
+        <img src="assets/logo.png" alt="Happy Bites" width="420" height="304">
       </a>
       <nav class="nav" id="nav" aria-label="Fő menü">
         <a href="tortatervezo.html" class="nav__link">Torták</a>
@@ -86,7 +86,7 @@ function renderFooter() {
   <footer class="footer">
     <div class="container footer__grid">
       <div>
-        <a href="${HOME || "#top"}" class="logo"><img src="assets/logo.svg" alt="" width="32" height="32"><span>happy bytes</span></a>
+        <a href="${HOME || "#top"}" class="logo logo--foot"><img src="assets/logo.png" alt="Happy Bites" width="420" height="304"></a>
         <p class="body">Kézműves cukrászda és webshop.</p>
       </div>
       <div>
@@ -111,7 +111,7 @@ function renderFooter() {
         <button type="button" class="linkbtn" data-cookie-settings>Süti beállítások</button>
       </div>
     </div>
-    <p class="footer__copy">Happy Bytes © <span id="year"></span> · Minden jog fenntartva</p>
+    <p class="footer__copy">Happy Bites © <span id="year"></span> · Minden jog fenntartva</p>
   </footer>
 
   <div class="overlay" id="overlay" hidden></div>

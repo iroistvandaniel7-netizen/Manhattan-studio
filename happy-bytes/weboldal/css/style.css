@@ -559,3 +559,9 @@ body[data-page="page"] main > .section:first-child { padding-top: 48px; }
   .about { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 #webshop .section__head { margin-bottom: 1.6rem; }
+
+/* Happy Bites logó (átlátszó PNG) */
+.logo img { display: block; height: 70px; width: auto; }
+.header__inner { height: 88px; }
+.logo--foot img { height: 110px; margin-bottom: .4rem; }
+@media (max-width: 860px) { .logo img { height: 54px; } .header__inner { height: 74px; } }

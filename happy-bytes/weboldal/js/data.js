@@ -4,10 +4,10 @@
    ============================================================ */
 
 const CONFIG = {
-  shopName: "Happy Bytes",
+  shopName: "Happy Bites",
   currency: "EUR",
   locale: "hu-HU",
-  orderEmail: "rendeles@happybytes.example",   // CSERÉLD LE
+  orderEmail: "rendeles@happybites.example",   // CSERÉLD LE
   phoneOrder: "0915 758 371",
   address: "Csernibrod",
   mapUrl: "https://maps.google.com",            // Google Térkép link – CSERÉLD LE
