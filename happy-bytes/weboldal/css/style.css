@@ -12,9 +12,9 @@
   --solid: #211d25;
   --line: rgba(255, 255, 255, .14);
   /* kiemelő szín: füstös lila + vajszín (a változónevek maradtak) */
-  --pink: #c4a7e7;
-  --pink-2: #d9c7ef;
-  --pink-soft: #ece2f7;
+  --pink: #ffffff;
+  --pink-2: #ffffff;
+  --pink-soft: #ffffff;
   --butter: #eadbb8;
   --cream: #fff4ea;
   --choco: #4a1d33;
@@ -31,7 +31,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
 body {
   margin: 0;
   font-family: "Poppins", system-ui, sans-serif;
@@ -61,10 +61,7 @@ mark {
   color: var(--text);
   font-weight: 500;
   background: none;
-  text-decoration: underline;
-  text-decoration-color: var(--pink);
-  text-decoration-thickness: .12em;
-  text-underline-offset: .18em;
+  text-decoration: none;
 }
 .pink, .hl-strong { color: var(--pink); }
 /* írott, elegáns kulcsszavak (Pinyon Script) */
@@ -94,9 +91,9 @@ mark {
 .linkbtn:hover { color: #fff; }
 
 /* --- fejléc + lenyíló menü --- */
-.header { position: sticky; top: 0; z-index: 60; background: transparent; border-bottom: 1px solid rgba(255, 255, 255, .12); transition: background .35s, backdrop-filter .35s; }
+.header { position: relative; top: 0; z-index: 60; background: transparent; border-bottom: 1px solid rgba(255, 255, 255, .12); transition: background .35s, backdrop-filter .35s; }
 .header.scrolled { background: rgba(21, 18, 23, .55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-.header--over { position: fixed; left: 0; right: 0; }
+.header--over { position: absolute; left: 0; right: 0; }
 .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 74px; }
 .logo { display: flex; align-items: center; gap: .6rem; color: var(--text); font-size: 1.15rem; font-weight: 500; letter-spacing: -.01em; flex: none; }
 .logo b { font-weight: 700; color: var(--pink); }
@@ -406,7 +403,7 @@ mark {
 .free-bar { height: 6px; background: var(--card); border-radius: 0; overflow: hidden; }
 .free-bar__fill { height: 100%; background: var(--pink); width: 0; transition: width .4s; }
 .cart-item { display: grid; grid-template-columns: 64px 1fr auto; gap: .9rem; padding: .9rem 0; border-bottom: 1px solid var(--line); align-items: center; }
-.cart-item__img { width: 64px; height: 64px; overflow: hidden; background: rgba(196, 167, 231, .12); border: 1px solid var(--line); display: grid; place-items: center; font-size: .8rem; font-weight: 600; color: var(--pink-2); }
+.cart-item__img { width: 64px; height: 64px; overflow: hidden; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); display: grid; place-items: center; font-size: .8rem; font-weight: 600; color: var(--pink-2); }
 .cart-item__img img, .cart-item__img .tile { width: 100%; height: 100%; object-fit: cover; }
 .cart-item h4 { font-size: .9rem; margin: 0 0 .15rem; }
 .cart-item small { display: block; color: var(--muted); font-size: .74rem; line-height: 1.4; }
@@ -493,7 +490,7 @@ mark {
 /* --- reszponzív --- */
 @media (max-width: 1100px) {
   .nav {
-    position: fixed; top: 74px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--bg-2);
+    position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--bg-2);
     border-bottom: 1px solid var(--line); padding: .5rem 16px 1rem; max-height: calc(100vh - 74px); overflow-y: auto;
     opacity: 0; visibility: hidden; transform: translateY(-10px); transition: .25s;
   }
@@ -569,4 +566,8 @@ body[data-page="page"] main > .section:first-child { padding-top: 48px; }
 /* Élő háttér: csillámok + ünnepi rajzok (js: initBackdrop) */
 html { background: var(--bg); }
 body { background: transparent; }
-.backdrop { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.backdrop { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 50; pointer-events: none; }
+.call-btn { display: inline-flex; align-items: center; gap: .5rem; height: 46px; padding: 0 1.1rem; border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .04); color: #fff; font-size: .78rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; transition: .2s; }
+.call-btn:hover { background: #fff; color: var(--bg); border-color: #fff; }
+.header__actions { display: flex; align-items: center; gap: .6rem; }
+@media (max-width: 600px) { .call-btn span { display: none; } .call-btn { width: 46px; padding: 0; justify-content: center; } }

@@ -66,6 +66,7 @@ function renderHeader() {
         <img src="assets/logo.png" alt="Happy Bites" width="420" height="304">
       </a>
       <nav class="nav" id="nav" aria-label="Fő menü">
+        <a href="${HOME || "#top"}" class="nav__link">Főoldal</a>
         <a href="tortatervezo.html" class="nav__link">Torták</a>
         <a href="desszertek.html" class="nav__link">Desszertek</a>
         <a href="galeria.html" class="nav__link">Galéria</a>
@@ -73,6 +74,7 @@ function renderHeader() {
         <a href="${HOME}#kapcsolat" class="nav__link">Kapcsolat</a>
       </nav>
       <div class="header__actions">
+        <a class="call-btn" href="${tel(CONFIG.phoneOrder)}" aria-label="Hívás: ${CONFIG.phoneOrder}">${ICON.phone}<span>Hívás</span></a>
         <button class="cart-btn" id="cartOpen" aria-label="Kosár megnyitása">${ICON.cart}<span class="cart-count" id="cartCount">0</span></button>
         <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
@@ -509,47 +511,73 @@ function initBackdrop() {
     "M4 20h16M5 20v-6h14v6M5 16.5c2 1.4 4-1 7 0s5-1.4 7 0M7.5 14v-3h9v3M12 11V8.5M12 8.5c-1-1 0-2.5 0-3.5 0 1 1 2.5 0 3.5",
     "M10 21V9a3 3 0 0 1 6 0v1M10 13l2-1.5M10 17l2-1.5"
   ].map(d => new Path2D(d));
-  let W, H, dpr, items = [], sparks = [];
+  let W, H, dpr, items = [], sparks = [], DH = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
+  const OBST = "img, h1, h2, h3, h4, p, li, label, input, textarea, select, button, .btn, .service, figure, form, .product, .tile, .preview-stage, .opt, .swatch, .summary, .footer__grid > div, .label, .call-btn, .cart-btn, .logo, .nav, .hero, .builder__progress, table, .note";
+  // A díszek az oldalon, a szabad helyeken ülnek (dokumentum-koordinátában), és görgetéskor együtt mozognak a tartalommal.
+  function freeSpot(rects, pad) {
+    for (let n = 0; n < 60; n++) {
+      const x = rnd(10, W - 10), y = rnd(0, DH);
+      if (!rects.some(r => x > r.l - pad && x < r.r + pad && y > r.t - pad && y < r.b + pad)) return { x, y };
+    }
+    return null;
+  }
   function setup() {
     dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
+    W = innerWidth; H = innerHeight; DH = document.documentElement.scrollHeight;
     cv.width = W * dpr; cv.height = H * dpr;
-    const area = W * H / 1e5;
-    items = Array.from({ length: Math.round(Math.min(18, Math.max(7, area * 1.2))) }, () => ({
-      p: ICONS[Math.floor(Math.random() * ICONS.length)], x: rnd(0, W), y: rnd(0, H),
-      s: rnd(1.3, 2.4), r: rnd(-.5, .5), vr: rnd(-.0012, .0012), vy: rnd(-.12, -.04), ph: rnd(0, 6.3), a: rnd(.13, .22)
-    }));
-    sparks = Array.from({ length: Math.round(Math.min(110, Math.max(35, area * 7))) }, () => ({
-      x: rnd(0, W), y: rnd(0, H), r: rnd(.5, 1.7), vy: rnd(.08, .35), vx: rnd(-.08, .08), ph: rnd(0, 6.3), sp: rnd(.6, 1.8)
-    }));
+    const sy = scrollY, rects = [];
+    document.querySelectorAll(OBST).forEach(el => {
+      if (el.closest(".drawer, .modal, .cookie, .toast")) return;
+      const r = el.getBoundingClientRect();
+      if (r.width && r.height) rects.push({ l: r.left, r: r.right, t: r.top + sy, b: r.bottom + sy });
+    });
+    const area = W * DH / 1e5;
+    items = [];
+    for (let n = Math.round(Math.min(60, area * .9)); n > 0; n--) {
+      const p = freeSpot(rects, 34); if (!p) continue;
+      items.push({ ...p, ic: ICONS[Math.floor(Math.random() * ICONS.length)], s: rnd(1.2, 2), r: rnd(-.5, .5), ph: rnd(0, 6.3), a: rnd(.28, .45) });
+    }
+    sparks = [];
+    for (let n = Math.round(Math.min(400, area * 5)); n > 0; n--) {
+      const p = freeSpot(rects, 6); if (!p) continue;
+      sparks.push({ ...p, r: rnd(.6, 1.8), ph: rnd(0, 6.3), sp: rnd(.6, 1.8) });
+    }
   }
   function frame(t) {
-    const k = t / 1000;
+    const k = still ? 0 : t / 1000, sy = scrollY;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    ctx.lineWidth = 1; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
     for (const o of items) {
-      if (!still) { o.y += o.vy; o.r += o.vr; if (o.y < -60) { o.y = H + 60; o.x = rnd(0, W); } }
+      const y = o.y - sy + Math.sin(k * .8 + o.ph) * 6;
+      if (y < -60 || y > H + 60) continue;
       ctx.save();
-      ctx.translate(o.x + Math.sin(k * .3 + o.ph) * 12, o.y); ctx.rotate(o.r); ctx.scale(o.s, o.s); ctx.translate(-12, -12);
-      ctx.strokeStyle = `rgba(233, 201, 143, ${o.a})`; ctx.lineWidth = 1 / o.s * 1.2;
-      ctx.stroke(o.p); ctx.restore();
+      ctx.translate(o.x + Math.cos(k * .6 + o.ph) * 4, y); ctx.rotate(o.r + Math.sin(k * .5 + o.ph) * .15); ctx.scale(o.s, o.s); ctx.translate(-12, -12);
+      ctx.strokeStyle = `rgba(233, 201, 143, ${o.a})`; ctx.lineWidth = 1.3 / o.s;
+      ctx.stroke(o.ic); ctx.restore();
     }
     for (const p of sparks) {
-      if (!still) { p.y += p.vy; p.x += p.vx; if (p.y > H + 5) { p.y = -5; p.x = rnd(0, W); } }
-      const tw = .25 + .75 * Math.pow(Math.abs(Math.sin(k * p.sp + p.ph)), 3);
-      ctx.fillStyle = `rgba(245, 222, 170, ${.55 * tw})`;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
-      if (p.r > 1.35 && tw > .8) {
-        ctx.strokeStyle = `rgba(255, 236, 190, ${.35 * tw})`; ctx.lineWidth = .7;
-        ctx.beginPath(); ctx.moveTo(p.x - 5, p.y); ctx.lineTo(p.x + 5, p.y); ctx.moveTo(p.x, p.y - 5); ctx.lineTo(p.x, p.y + 5); ctx.stroke();
+      const y = p.y - sy + Math.sin(k * .7 + p.ph) * 3;
+      if (y < -10 || y > H + 10) continue;
+      const tw = still ? .7 : .2 + .8 * Math.pow(Math.abs(Math.sin(k * p.sp + p.ph)), 3);
+      ctx.fillStyle = `rgba(245, 222, 170, ${.7 * tw})`;
+      ctx.beginPath(); ctx.arc(p.x, y, p.r, 0, 6.283); ctx.fill();
+      if (p.r > 1.3 && tw > .75) {
+        ctx.strokeStyle = `rgba(255, 236, 190, ${.45 * tw})`; ctx.lineWidth = .7;
+        ctx.beginPath(); ctx.moveTo(p.x - 6, y); ctx.lineTo(p.x + 6, y); ctx.moveTo(p.x, y - 6); ctx.lineTo(p.x, y + 6); ctx.stroke();
       }
     }
-    if (!still && !document.hidden) requestAnimationFrame(frame);
+    if (still) return;
+    if (!document.hidden) requestAnimationFrame(frame);
   }
+  let tmr;
+  const relayout = () => { clearTimeout(tmr); tmr = setTimeout(() => { setup(); if (still) frame(0); }, 250); };
   setup(); requestAnimationFrame(frame);
-  addEventListener("resize", () => { setup(); if (still) requestAnimationFrame(frame); });
+  addEventListener("resize", relayout);
+  addEventListener("load", relayout);
+  if (window.ResizeObserver) new ResizeObserver(relayout).observe(document.body);
+  if (still) addEventListener("scroll", () => requestAnimationFrame(() => frame(0)), { passive: true });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && !still) requestAnimationFrame(frame); });
 }
 
