@@ -494,94 +494,42 @@ function initCookies() {
 }
 
 /* ============================================================
-   ÉLŐ HÁTTÉR – csillámok és vékony vonalas ünnepi rajzok
-   (mézeskalács, csillag, hópehely, cupcake, torta, cukorbot)
+   BEÚSZÓ ANIMÁCIÓK – címek gépelve, képek/kártyák oldalról
    ============================================================ */
-function initBackdrop() {
-  const cv = document.createElement("canvas");
-  cv.className = "backdrop"; cv.setAttribute("aria-hidden", "true");
-  document.body.prepend(cv);
-  const ctx = cv.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const ICONS = [
-    "M15 5.5a3 3 0 1 1-6 0a3 3 0 1 1 6 0M9.5 9h5l4 2.4-1 1.6-3-1.1.4 3.6 2.6 5.2-1.8 1L12 17.4l-2.7 4.3-1.8-1 2.6-5.2.4-3.6-3 1.1-1-1.6zM11 5h.01M13 5h.01M12 12v.01M12 14.5v.01",
-    "M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 16.8 6.1 20l1.3-6.5L2.5 8.9l6.6-.8z",
-    "M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M10 3.5l2 2 2-2M10 20.5l2-2 2 2",
-    "M6 12h12l-2 9H8zM6 12c0-3 2-4 3-4 0-2 1.6-3 3-3s3 1 3 3c1 0 3 1 3 4M10 12l.5 9M14 12l-.5 9",
-    "M4 20h16M5 20v-6h14v6M5 16.5c2 1.4 4-1 7 0s5-1.4 7 0M7.5 14v-3h9v3M12 11V8.5M12 8.5c-1-1 0-2.5 0-3.5 0 1 1 2.5 0 3.5",
-    "M10 21V9a3 3 0 0 1 6 0v1M10 13l2-1.5M10 17l2-1.5"
-  ].map(d => new Path2D(d));
-  let W, H, dpr, items = [], sparks = [], DH = 0;
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const OBST = "img, h1, h2, h3, h4, p, li, label, input, textarea, select, button, .btn, .service, figure, form, .product, .tile, .preview-stage, .opt, .swatch, .summary, .footer__grid > div, .label, .call-btn, .cart-btn, .logo, .nav, .hero, .builder__progress, table, .note";
-  // A díszek az oldalon, a szabad helyeken ülnek (dokumentum-koordinátában), és görgetéskor együtt mozognak a tartalommal.
-  function freeSpot(rects, pad) {
-    for (let n = 0; n < 60; n++) {
-      const x = rnd(10, W - 10), y = rnd(0, DH);
-      if (!rects.some(r => x > r.l - pad && x < r.r + pad && y > r.t - pad && y < r.b + pad)) return { x, y };
-    }
-    return null;
-  }
-  function setup() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight; DH = document.documentElement.scrollHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    const sy = scrollY, rects = [];
-    document.querySelectorAll(OBST).forEach(el => {
-      if (el.closest(".drawer, .modal, .cookie, .toast")) return;
-      const r = el.getBoundingClientRect();
-      if (r.width && r.height) rects.push({ l: r.left, r: r.right, t: r.top + sy, b: r.bottom + sy });
+function typeify(el) {
+  let n = 0;
+  const walk = (node) => {
+    [...node.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(part); return; }
+          const w = document.createElement("span"); w.className = "tw-w";
+          [...part].forEach(ch => { const sp = document.createElement("span"); sp.className = "ch"; sp.style.setProperty("--i", n++); sp.textContent = ch; w.append(sp); });
+          frag.append(w);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1) walk(c);
     });
-    const area = W * DH / 1e5;
-    items = [];
-    for (let n = Math.round(Math.min(60, area * .9)); n > 0; n--) {
-      const p = freeSpot(rects, 34); if (!p) continue;
-      items.push({ ...p, ic: ICONS[Math.floor(Math.random() * ICONS.length)], s: rnd(1.2, 2), r: rnd(-.5, .5), ph: rnd(0, 6.3), a: rnd(.28, .45) });
-    }
-    sparks = [];
-    for (let n = Math.round(Math.min(400, area * 5)); n > 0; n--) {
-      const p = freeSpot(rects, 6); if (!p) continue;
-      sparks.push({ ...p, r: rnd(.6, 1.8), ph: rnd(0, 6.3), sp: rnd(.6, 1.8) });
-    }
-  }
-  function frame(t) {
-    const k = still ? 0 : t / 1000, sy = scrollY;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-    for (const o of items) {
-      const y = o.y - sy + Math.sin(k * .8 + o.ph) * 6;
-      if (y < -60 || y > H + 60) continue;
-      ctx.save();
-      ctx.translate(o.x + Math.cos(k * .6 + o.ph) * 4, y); ctx.rotate(o.r + Math.sin(k * .5 + o.ph) * .15); ctx.scale(o.s, o.s); ctx.translate(-12, -12);
-      ctx.strokeStyle = `rgba(233, 201, 143, ${o.a})`; ctx.lineWidth = 1.3 / o.s;
-      ctx.stroke(o.ic); ctx.restore();
-    }
-    for (const p of sparks) {
-      const y = p.y - sy + Math.sin(k * .7 + p.ph) * 3;
-      if (y < -10 || y > H + 10) continue;
-      const tw = still ? .7 : .2 + .8 * Math.pow(Math.abs(Math.sin(k * p.sp + p.ph)), 3);
-      ctx.fillStyle = `rgba(245, 222, 170, ${.7 * tw})`;
-      ctx.beginPath(); ctx.arc(p.x, y, p.r, 0, 6.283); ctx.fill();
-      if (p.r > 1.3 && tw > .75) {
-        ctx.strokeStyle = `rgba(255, 236, 190, ${.45 * tw})`; ctx.lineWidth = .7;
-        ctx.beginPath(); ctx.moveTo(p.x - 6, y); ctx.lineTo(p.x + 6, y); ctx.moveTo(p.x, y - 6); ctx.lineTo(p.x, y + 6); ctx.stroke();
-      }
-    }
-    if (still) return;
-    if (!document.hidden) requestAnimationFrame(frame);
-  }
-  let tmr;
-  const relayout = () => { clearTimeout(tmr); tmr = setTimeout(() => { setup(); if (still) frame(0); }, 250); };
-  setup(); requestAnimationFrame(frame);
-  addEventListener("resize", relayout);
-  addEventListener("load", relayout);
-  if (window.ResizeObserver) new ResizeObserver(relayout).observe(document.body);
-  if (still) addEventListener("scroll", () => requestAnimationFrame(() => frame(0)), { passive: true });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && !still) requestAnimationFrame(frame); });
+  };
+  walk(el); el.classList.add("tw");
+}
+function initReveal() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const skip = (el) => el.closest(".hero, .drawer, .modal, .cookie, .header, .footer");
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15, rootMargin: "0px 0px -40px 0px" });
+  const add = (el, cls, d = 0) => { if (skip(el)) return; el.classList.add("rv", cls); el.style.setProperty("--d", d + "s"); io.observe(el); };
+  document.querySelectorAll("main h1, main h2, section h1, section h2, .service h3").forEach(h => { if (skip(h)) return; typeify(h); h.classList.add("rv-t"); io.observe(h); });
+  document.querySelectorAll(".services .service").forEach((el, i) => add(el, ["rv-l", "rv-u", "rv-r"][i % 3], i * .12));
+  document.querySelectorAll(".gallery figure").forEach((el, i) => add(el, i % 2 ? "rv-r" : "rv-l", (i % 6) * .08));
+  document.querySelectorAll("#productGrid > *").forEach((el, i) => add(el, i % 2 ? "rv-r" : "rv-l", (i % 4) * .08));
+  document.querySelectorAll(".about img, .preview-card, .contact form, .builder__form").forEach(el => add(el, "rv-r", .1));
+  document.querySelectorAll(".label, .section p, .contact__list li, .hours, .about .placeholder, .section__head .btn, .builder__progress").forEach((el, i) => add(el, "rv-l", .15 + (i % 5) * .06));
 }
 
-renderHeader(); renderFooter(); initBackdrop();
+renderHeader(); renderFooter();
+document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(initReveal));
 document.addEventListener("DOMContentLoaded", () => {
   fillConfig(); initNav(); initCart(); initModals(); initCheckout(); initForms(); initCookies(); watchImages();
 });

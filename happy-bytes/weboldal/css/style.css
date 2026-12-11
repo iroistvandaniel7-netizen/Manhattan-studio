@@ -185,7 +185,7 @@ mark {
 /* --- szekciók --- */
 .section { position: relative; padding: 96px 0; }
 .section--tight { padding: 72px 0; }
-.section--alt { background: rgba(27, 23, 30, .55); }
+.section--alt { background: var(--bg-2); }
 .section__head { max-width: 720px; margin: 0 0 2.2rem; position: relative; }
 .section__head .body { color: var(--muted); }
 
@@ -377,7 +377,7 @@ mark {
 .split > img, .split > .tile { border-radius: 0; aspect-ratio: 4/3; object-fit: cover; width: 100%; }
 
 /* --- lábléc --- */
-.footer { background: rgba(16, 6, 12, .72); padding: 70px 0 30px; border-top: 1px solid var(--line); }
+.footer { background: #10060c; padding: 70px 0 30px; border-top: 1px solid var(--line); }
 .footer__grid { display: grid; grid-template-columns: 1.5fr 1.2fr 1fr 1fr; gap: 2rem; }
 .footer__grid > div { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
 .footer__grid a:not(.logo), .footer__grid span { color: var(--muted); font-weight: var(--w-body); font-size: .9rem; }
@@ -563,11 +563,20 @@ body[data-page="page"] main > .section:first-child { padding-top: 48px; }
 .logo--foot img { height: 110px; margin-bottom: .4rem; }
 @media (max-width: 860px) { .logo img { height: 54px; } .header__inner { height: 74px; } }
 
-/* Élő háttér: csillámok + ünnepi rajzok (js: initBackdrop) */
-html { background: var(--bg); }
-body { background: transparent; }
-.backdrop { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 50; pointer-events: none; }
 .call-btn { display: inline-flex; align-items: center; gap: .5rem; height: 46px; padding: 0 1.1rem; border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .04); color: #fff; font-size: .78rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; transition: .2s; }
 .call-btn:hover { background: #fff; color: var(--bg); border-color: #fff; }
 .header__actions { display: flex; align-items: center; gap: .6rem; }
 @media (max-width: 600px) { .call-btn span { display: none; } .call-btn { width: 46px; padding: 0; justify-content: center; } }
+
+/* Beúszó animációk */
+.rv { opacity: 0; transition: opacity .9s ease, translate 1s cubic-bezier(.2, .7, .2, 1), scale 1s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
+.rv-l { translate: -70px 0; }
+.rv-r { translate: 70px 0; }
+.rv-u { translate: 0 50px; }
+.rv.in { opacity: 1; translate: 0 0; }
+.tw-w { display: inline-block; white-space: nowrap; }
+.tw .ch { display: inline-block; opacity: 0; translate: 0 .35em; }
+.tw.in .ch { animation: hb-type .45s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(var(--i) * 45ms); }
+@keyframes hb-type { to { opacity: 1; translate: 0 0; } }
+main, .section { overflow-x: clip; }
+@media (max-width: 860px) { .rv-l { translate: -30px 0; } .rv-r { translate: 30px 0; } }
