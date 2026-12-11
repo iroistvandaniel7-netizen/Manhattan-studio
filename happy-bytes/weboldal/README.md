@@ -6,10 +6,11 @@ vagy feltöltés bármilyen tárhelyre (Netlify, Vercel, cPanel stb.).
 A szerkezet a jakabfidavid.com felépítését követi (menü, szekciók sorrendje, kategóriák, termékopciók, esküvői csomagok), a design a Happy Bytes saját rózsaszín-sötét stílusa.
 
 ## Oldalak
-- `index.html` – főoldal: teljes képernyős vetítés (hero), három kártya (tortatervező, esküvői desszertek, karácsonyi akciók), vélemények, kapcsolat
-- `desszertek.html` – a webshop (desszertek, bejglik, utalványok)
+- `index.html` – főoldal: teljes képernyős vetítés (hero), három kártya (tortatervező, esküvői desszertek, karácsonyi akciók), galéria (ideiglenes képek), kapcsolat
+- `desszertek.html` – desszertek (most 10 minta termék)
+- `galeria.html` – galéria (ideiglenes képek)
+- `rolunk.html` – Rólunk (a szöveg később kerül ide)
 - `tortatervezo.html` – a tortatervező külön oldalon
-- `szolgaltatasok.html` – esküvői csomagok (Basic / Delux / Royal), rendezvények, workshopok
 - A fejlécet, menüt, láblécet, kosarat és süti sávot a `js/common.js` rajzolja ki minden oldalra
 - `adatvedelem.html` – GDPR adatkezelési tájékoztató + süti szabályzat (sablon)
 - `aszf.html` – Általános szerződési feltételek (sablon)

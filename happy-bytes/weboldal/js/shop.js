@@ -1,55 +1,21 @@
 /* ============================================================
-   HAPPY BYTES – „Termékeink”: kategória fülek, keresés, rendezés
+   HAPPY BYTES – desszertek oldal: egyszerű terméklista
    ============================================================ */
-const Shop = { cat: "desszertek", q: "", sort: "default", qty: {}, showAll: false };
-const PREVIEW_COUNT = 8;
-/* Csak két fül látszik: Torták és Desszertek. A desszertek csoportba minden más termék tartozik
-   (a workshopok a Szolgáltatások oldalon, az utalványok a menüből érhetők el). */
-const GROUPS = {
-  desszertek: { name: "Desszertek", cats: CATEGORIES.map((c) => c.id).filter((id) => !["workshop", "utalvany"].includes(id)) },
-};
-const inCat = (p, cat) => (GROUPS[cat] ? GROUPS[cat].cats.includes(p.cat) : p.cat === cat);
-
-function renderFilters() {
-  const all = Object.entries(GROUPS).map(([id, g]) => ({ id, name: g.name }));
-  if (!GROUPS[Shop.cat]) all.push(CATEGORIES.find((c) => c.id === Shop.cat));
-  $("#shopFilters").hidden = all.length < 2;
-  $("#shopFilters").innerHTML = all.map((c) =>
-    `<button class="chip${c.id === Shop.cat ? " active" : ""}" role="tab" aria-selected="${c.id === Shop.cat}" data-filter="${c.id}">${c.name}</button>`).join("");
-}
-function setCat(id) {
-  if (!GROUPS[id] && !CATEGORIES.some((c) => c.id === id)) id = "desszertek";
-  Shop.cat = id; Shop.showAll = false; renderFilters(); renderProducts();
-}
+const Shop = { qty: {} };
 
 function renderProducts() {
-  const q = Shop.q.trim().toLowerCase();
-  let list = PRODUCTS.filter((p) =>
-    inCat(p, Shop.cat) &&
-    (!q || (p.name + " " + p.desc + " " + p.tags.join(" ")).toLowerCase().includes(q)));
-  if (Shop.sort === "price-asc") list.sort((a, b) => a.price - b.price);
-  if (Shop.sort === "price-desc") list.sort((a, b) => b.price - a.price);
-  if (Shop.sort === "name") list.sort((a, b) => a.name.localeCompare(b.name, "hu"));
-  $("#shopEmpty").hidden = list.length > 0;
-  $("#shopCount").textContent = `${list.length} termék`;
-  const total = list.length, limited = !q && !Shop.showAll && total > PREVIEW_COUNT;
-  if (limited) list = list.slice(0, PREVIEW_COUNT);
-  $("#shopMore").hidden = !limited;
-  $("#shopMore").textContent = `Mind a ${total} megjelenítése`;
-
-  $("#productGrid").innerHTML = list.map((p) => {
-    const simple = !p.type || p.type === "simple" || p.type === "voucher";
+  $("#productGrid").innerHTML = PRODUCTS.map((p) => {
+    const simple = !p.type || p.type === "simple";
     const q = Shop.qty[p.id] || 1;
-    const badges = [p.oldPrice ? `<span class="tag tag--sale">Akció</span>` : "", ].join("");
     return `<article class="product">
       <button class="product__img" ${simple ? "" : `data-options="${p.id}"`} aria-label="${p.name}" ${simple ? "tabindex=-1" : ""}>
         ${media(p)}
-        <div class="product__tags">${badges}</div>
+        <div class="product__tags">${p.oldPrice ? `<span class="tag tag--sale">Akció</span>` : ""}</div>
       </button>
       <div class="product__body">
         <h3>${p.name}</h3>
         ${priceHtml(p)}
-        ${p.stock ? `<span class="stock">${p.stock} készleten</span>` : `<span class="stock stock--order">${p.type === "voucher" ? "e-mailben küldjük" : "előrendelésre"}</span>`}
+        ${p.stock ? `<span class="stock">${p.stock} készleten</span>` : `<span class="stock stock--order">előrendelésre</span>`}
         <div class="product__foot">
           ${simple ? `<div class="qty"><button data-pdec="${p.id}" aria-label="Kevesebb">−</button><span>${q}</span><button data-pinc="${p.id}" aria-label="Több">+</button></div>` : ""}
           ${productButton(p)}
@@ -60,27 +26,15 @@ function renderProducts() {
   watchImages($("#productGrid"));
 }
 
-function routeHash() {
-  const h = location.hash.slice(1);
-  if (h.startsWith("kat-")) { setCat(h.slice(4)); $("#webshop").scrollIntoView({ behavior: "smooth" }); }
-}
-
 function initShop() {
   if (!$("#productGrid")) return;
-  renderFilters(); renderProducts();
-  $("#shopFilters").addEventListener("click", (e) => { const b = e.target.closest("[data-filter]"); if (b) setCat(b.dataset.filter); });
-  $("#shopSearch").addEventListener("input", (e) => { Shop.q = e.target.value; renderProducts(); });
-  $("#shopSort").addEventListener("change", (e) => { Shop.sort = e.target.value; renderProducts(); });
-  $("#shopMore").addEventListener("click", () => { Shop.showAll = true; renderProducts(); });
+  renderProducts();
   $("#productGrid").addEventListener("click", (e) => {
     const t = e.target.closest("button"); if (!t) return;
     if (t.dataset.pinc) { Shop.qty[t.dataset.pinc] = (Shop.qty[t.dataset.pinc] || 1) + 1; renderProducts(); }
     if (t.dataset.pdec) { Shop.qty[t.dataset.pdec] = Math.max(1, (Shop.qty[t.dataset.pdec] || 1) - 1); renderProducts(); }
     if (t.dataset.add) { addSimple(t.dataset.add, Shop.qty[t.dataset.add] || 1); Shop.qty[t.dataset.add] = 1; renderProducts(); }
   });
-  $$("[data-cat-link]").forEach((a) => a.addEventListener("click", () => setCat(a.dataset.catLink)));
-  window.addEventListener("hashchange", routeHash);
-  routeHash();
 }
 
 /* ---------- hero: egymásra rakott diák, szavankénti beúszás, idővonalas fülek ---------- */

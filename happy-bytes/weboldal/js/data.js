@@ -8,9 +8,8 @@ const CONFIG = {
   currency: "EUR",
   locale: "hu-HU",
   orderEmail: "rendeles@happybytes.example",   // CSERÉLD LE
-  phoneOrder: "+36 30 000 0000",                // rendelés leadás – CSERÉLD LE
-  phoneWorkshop: "+36 30 000 0001",             // workshop jelentkezés – CSERÉLD LE
-  address: "[Irányítószám, Város, Utca házszám]", // CSERÉLD LE
+  phoneOrder: "0915 758 371",
+  address: "Csernibrod",
   mapUrl: "https://maps.google.com",            // Google Térkép link – CSERÉLD LE
   deliveryFee: 4.90,
   freeDeliveryFrom: 50,
@@ -28,10 +27,6 @@ const CATEGORIES = [
   { id: "cupcake",    name: "Cupcake & muffin" },
   { id: "keksz",      name: "Kekszek & fánkok" },
   { id: "bejgli",     name: "Bejglik" },
-  { id: "pogacsa",    name: "Pogácsák & sós" },
-  { id: "workshop",   name: "Workshopok" },
-  { id: "utalvany",   name: "Ajándékutalványok" },
-  { id: "kiegeszito", name: "Kiegészítők" }
 ];
 
 /* Torta méretek (mint a mintaoldalon: 16 / 18 / 22 / 24 cm) */
@@ -61,7 +56,7 @@ const CAKE_EXTRAS = { freeFrom: 7.50, box: 1 };
   type       – "simple" | "cake" | "variants" | "assort"
 */
 const PRODUCTS = [
-  // ---------- DESSZERTEK ----------
+  // Minta termékek – a valódi kínálat később kerül ide.
   { id: "d0", cat: "desszertek", type: "assort", name: "Mini desszert válogatás – állítsd össze!", price: 2.50, img: IMG("tartelette"), tags: ["népszerű"], desc: "Válogasd össze a kedvenc mini desszertjeidet, darabra.",
     flavors: [
       { id: "eper", name: "Epres tartelette", price: 2.50 }, { id: "malna", name: "Málnás mousse", price: 3 },
@@ -71,73 +66,13 @@ const PRODUCTS = [
     ] },
   { id: "d1", cat: "desszertek", name: "Krémes szelet",          price: 3.50, stock: 24, img: IMG("kremes-szelet"),     tags: [],         desc: "Leveles tészta, selymes vaníliás krém, porcukorral." },
   { id: "d2", cat: "desszertek", name: "Tiramisu",               price: 4, stock: 18, img: IMG("tiramisu"),          tags: [],         desc: "Kávéba mártott babapiskóta, mascarpone krém, kakaópor." },
-  { id: "d3", cat: "desszertek", name: "Áfonyás cheesecake szelet", price: 3.50, stock: 12, img: IMG("afonyas-sajttorta"), tags: [],   desc: "Krémes sajttorta szelet erdei gyümölcs öntettel." },
-  { id: "d4", cat: "desszertek", name: "Eper-mascarpone pohárkrém", price: 3.50, stock: 20, img: IMG("poharkrem-eper"), tags: ["gluténmentes"], desc: "Mascarpone hab, eperpüré, friss eper." },
   { id: "d5", cat: "desszertek", name: "Ragacsos brownie",       price: 2.20, oldPrice: 2.50, stock: 30, img: IMG("brownie"), tags: [],     desc: "Roppanós tetejű, ragacsos közepű étcsokis brownie." },
-  { id: "d6", cat: "desszertek", name: "Epres palacsinta-torta szelet", price: 3, stock: 8, img: IMG("palacsinta"),   tags: ["új"],     desc: "Vékony palacsintarétegek, vaníliakrém, friss eper." },
-  { id: "d7", cat: "desszertek", name: "Gyümölcsös pite",        price: 13, stock: 6, img: IMG("pite"),               tags: [],         desc: "Egész, rácsos tetejű vajas pite meggyel vagy áfonyával." },
-
-  // ---------- CSOKOLÁDÉK ÉS BONBONOK ----------
   { id: "c1", cat: "csoki", name: "Bonbon box – 9 db",             price: 13, stock: 14, img: IMG("bonbon"), tags: ["ajándék"], desc: "Kézzel töltött bonbonok: málna, pisztácia, sós karamell." },
-  { id: "c2", cat: "csoki", name: "Bonbon box – 16 db",            price: 19, oldPrice: 20, stock: 10, img: IMG("bonbon"), tags: [], desc: "Nagy díszdoboz nyolcféle ízzel." },
   { id: "c3", cat: "csoki", name: "Pisztáciás „Dubai” csoki – tejcsoki", price: 13, oldPrice: 15, stock: 40, img: IMG("pisztacias-csoki"), tags: ["népszerű"], desc: "Ropogós kadayif és pisztáciakrém tejcsokoládéban." },
-  { id: "c4", cat: "csoki", name: "Pisztáciás „Dubai” csoki – ruby", price: 20, stock: 12, img: IMG("pisztacias-csoki"), tags: [], desc: "Ugyanaz a töltelék rózsaszín ruby csokoládéban." },
-  { id: "c5", cat: "csoki", name: "Fehércsokoládé tábla málnával",  price: 8, stock: 21, img: IMG("fehercsokolade"), tags: [], desc: "Belga fehércsokoládé liofilizált málnadarabokkal." },
-  { id: "c6", cat: "csoki", name: "Étcsokoládé egész mogyoróval",   price: 10, stock: 10, img: IMG("etcsokolade"), tags: [], desc: "70%-os étcsokoládé pörkölt egész mogyoróval." },
-  { id: "c7", cat: "csoki", name: "Márványos csokitört",            price: 7.50, stock: 16, img: IMG("marvany-csoki"), tags: [], desc: "Ét- és fehércsokoládé tört karamellizált mandulával." },
-  { id: "c8", cat: "csoki", name: "Forró csoki bomba",              price: 3.50, stock: 35, img: IMG("forro-csoki"), tags: ["új"], desc: "Forró tejbe dobva kinyílik: kakaó és mályvacukor." },
-
-  // ---------- MACARONOK ----------
-  { id: "m1", cat: "macaron", name: "5 db-os macaron",   price: 6.50, stock: 20, img: IMG("macaron"),        tags: [], desc: "Válogatás: málna, pisztácia, citrom, csoki, vanília." },
   { id: "m2", cat: "macaron", name: "10 db-os macaron",  price: 13, stock: 15, img: IMG("macaron-pink"),   tags: ["népszerű"], desc: "Díszdobozban, szalaggal átkötve." },
-  { id: "m3", cat: "macaron", name: "Macaron torony 80 db-os születésnapra", price: 82, img: IMG("macaron-torony"), tags: ["egyedi"], desc: "Színben a parti témájához igazítjuk." },
-  { id: "m4", cat: "macaron", type: "variants", name: "Macaron torta 2 szintes", price: 20, img: IMG("macaron-pink"), tags: [], desc: "Két óriás macaron héj között krém és friss gyümölcs.",
-    variants: [{ id: "s", name: "Kicsi (Ø 14 cm)", price: 20 }, { id: "l", name: "Nagy (Ø 20 cm)", price: 32 }] },
-
-  // ---------- CUPCAKE & MUFFIN ----------
   { id: "u1", cat: "cupcake", name: "Vaníliás cupcake szórással", price: 2.50, stock: 24, img: IMG("cupcake-vanilia"), tags: [], desc: "Madagaszkári vanília, felvert vajkrém." },
-  { id: "u2", cat: "cupcake", name: "Oreo cupcake",       price: 3, stock: 18, img: IMG("cupcake-oreo"),   tags: ["népszerű"], desc: "Kakaós muffin, oreos krémsajt hab." },
-  { id: "u3", cat: "cupcake", name: "Csokis cupcake",     price: 3, stock: 12, img: IMG("cupcake-csoki"),  tags: [], desc: "Dupla csokoládé, ganache rozetta." },
-  { id: "u4", cat: "cupcake", name: "Meggyes cupcake",    price: 3, stock: 10, img: IMG("cupcake-meggy"),  tags: [], desc: "Meggyes töltelék, rózsaszín vajkrém." },
-  { id: "u5", cat: "cupcake", name: "Habcsókos cupcake",  price: 2.50,  stock: 14, img: IMG("habcsok-cupcake"),tags: ["új"], desc: "Pörkölt habcsók korona, málnás közép." },
-  { id: "u6", cat: "cupcake", name: "Menta cupcake",      price: 2.50,  stock: 9,  img: IMG("cupcake-menta"),  tags: [], desc: "Mentás vajkrém, étcsokis piskóta." },
-  { id: "u7", cat: "cupcake", name: "Áfonyás muffin",     price: 2,  stock: 20, img: IMG("muffin"),         tags: [], desc: "Puha muffin rengeteg áfonyával." },
-
-  // ---------- KEKSZEK & FÁNKOK ----------
   { id: "k1", cat: "keksz", name: "Csokis cookie",        price: 2,  stock: 40, img: IMG("cookie"), tags: ["népszerű"], desc: "Barnavajas tészta háromféle csokoládéval." },
-  { id: "k2", cat: "keksz", name: "Cookie kosár – 12 db", price: 18, stock: 8,  img: IMG("keksz"),  tags: ["ajándék"], desc: "Vegyes cookie válogatás ajándékkosárban." },
-  { id: "k3", cat: "keksz", name: "Glazúros fánk",        price: 2,  stock: 30, img: IMG("fank"),   tags: [], desc: "Kelt fánk csokis glazúrral és színes szórással." },
-  { id: "k4", cat: "keksz", name: "Mini fánk – 6 db",     price: 6.50, stock: 12, img: IMG("mini-fank"), tags: [], desc: "Sütött mini fánkok pasztell glazúrral." },
-
-  // ---------- BEJGLIK (szezonális) ----------
-  { id: "b1", cat: "bejgli", name: "Diós bejgli",      price: 13, stock: 15, img: null, tags: ["szezonális"], desc: "Omlós, vajas tészta, bőséges diós töltelék. Kb. 50 dkg." },
-  { id: "b2", cat: "bejgli", name: "Mákos bejgli",     price: 13, stock: 15, img: null, tags: ["szezonális"], desc: "Citromhéjas mákos töltelék. Kb. 50 dkg." },
-  { id: "b3", cat: "bejgli", name: "Gesztenyés bejgli",price: 13, stock: 10, img: null, tags: ["szezonális"], desc: "Rumos gesztenyekrém, étcsokoládé csíkkal. Kb. 50 dkg." },
-
-  // ---------- POGÁCSÁK & SÓS ----------
-  { id: "p1", cat: "pogacsa", name: "Vajas croissant",   price: 2,  stock: 25, img: IMG("croissant"), tags: [], desc: "Francia vajjal hajtogatott, ropogós." },
-  { id: "p2", cat: "pogacsa", name: "Sajtos pogácsa – 50 dkg", price: 9, stock: 10, img: null, tags: ["népszerű"], desc: "Omlós, sajtos tetejű pogácsa." },
-  { id: "p3", cat: "pogacsa", name: "Kovászos kenyér",   price: 5, stock: 6,  img: IMG("kenyer"), tags: [], desc: "24 órán át érlelt kovászos vekni." },
-
-  // ---------- WORKSHOPOK ----------
-  { id: "w1", cat: "workshop", name: "Cupcake díszítő workshop – 3 óra", price: 51, stock: 8, img: IMG("workshop"), tags: ["csoportos"], desc: "Vajkrém, habzsák, díszítés. A 6 cupcake-et hazaviheted." },
-  { id: "w2", cat: "workshop", name: "Macaron workshop – 4 óra",         price: 72, stock: 6, img: IMG("macaron"),  tags: ["csoportos"], desc: "A tökéletes héjtól a töltelékig, lépésről lépésre." },
-  { id: "w3", cat: "workshop", name: "Privát tortadíszítő óra",          price: 100, img: IMG("pink-drip-torta"), tags: ["privát"], desc: "Egyéni óra időpont-egyeztetéssel, a saját tortáddal." },
-
-  // ---------- AJÁNDÉKUTALVÁNYOK ----------
-  ...[10, 25, 50, 75, 100].map((v) => ({ id: "g" + v, cat: "utalvany", type: "voucher", name: `Utalvány ${v} €`, price: v, img: null, tags: [], desc: "Bármely termékre és workshopra beváltható, 1 évig érvényes." })),
-
-  // ---------- KIEGÉSZÍTŐK ----------
-  { id: "x1", cat: "kiegeszito", name: "Happy Bytes hímzett kötény", price: 18, stock: 12, img: null, tags: [], desc: "Rózsaszín logós pamutkötény, állítható pánttal." },
-  { id: "x2", cat: "kiegeszito", name: "Tortagyertya szett",         price: 2.50,  stock: 50, img: null, tags: [], desc: "12 db pasztell gyertya + számgyertya." },
-  { id: "x3", cat: "kiegeszito", name: "Üdvözlőkártya",              price: 1,  stock: 80, img: null, tags: [], desc: "Kézzel írt üzenettel tesszük a csomagba." }
-];
-
-/* Szolgáltatások – esküvői csomagok (mint a mintaoldalon) */
-const WEDDING_PACKAGES = [
-  { name: "Basic",  price: 380, guests: "30–50 fő",   items: ["Macaron torony 80 db-os", "5 féle mini desszert", "1 emeletes torta"] },
-  { name: "Delux",  price: 640, guests: "50–80 fő",   items: ["Macaron torony 80 db-os", "7 féle mini desszert", "3 különböző torta"], featured: true },
-  { name: "Royal",  price: 995, guests: "90 főtől",   items: ["Macaron torony 200 db-os", "10 féle mini desszert", "5 féle torta"] }
+  { id: "b1", cat: "bejgli", name: "Diós bejgli",      price: 13, stock: 15, img: null, tags: ["szezonális"], desc: "Omlós, vajas tészta, bőséges diós töltelék. Kb. 50 dkg." }
 ];
 
 /* ============================================================

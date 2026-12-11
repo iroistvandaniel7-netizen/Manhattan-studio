@@ -68,8 +68,8 @@ function renderHeader() {
       <nav class="nav" id="nav" aria-label="Fő menü">
         <a href="tortatervezo.html" class="nav__link">Torták</a>
         <a href="desszertek.html" class="nav__link">Desszertek</a>
-        <a href="szolgaltatasok.html" class="nav__link">Szolgáltatások</a>
-        <a href="desszertek.html#kat-utalvany" class="nav__link">Ajándékutalvány</a>
+        <a href="galeria.html" class="nav__link">Galéria</a>
+        <a href="rolunk.html" class="nav__link">Rólunk</a>
         <a href="${HOME}#kapcsolat" class="nav__link">Kapcsolat</a>
       </nav>
       <div class="header__actions">
@@ -91,9 +91,8 @@ function renderFooter() {
       </div>
       <div>
         <h4>Elérhetőség</h4>
-        <a href="${tel(CONFIG.phoneOrder)}">Rendelés leadás: ${CONFIG.phoneOrder}</a>
-        <a href="${tel(CONFIG.phoneWorkshop)}">Workshop jelentkezés: ${CONFIG.phoneWorkshop}</a>
-        <a href="${CONFIG.mapUrl}" rel="noopener">Címünk: <span data-address></span></a>
+        <a href="${tel(CONFIG.phoneOrder)}">Telefon: ${CONFIG.phoneOrder}</a>
+        <a href="${CONFIG.mapUrl}" rel="noopener">Cím: <span data-address></span></a>
         <a data-email></a>
       </div>
       <div>

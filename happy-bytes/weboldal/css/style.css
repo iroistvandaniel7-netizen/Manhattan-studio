@@ -537,3 +537,22 @@ mark {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 body[data-page="builder"] main > .section:first-child, body[data-page="shop"] main > .section:first-child { padding-top: 48px; }
+
+/* --- ideiglenes jelölés, galéria, rólunk --- */
+.temp-note { font-size: .82rem; color: var(--butter); margin: .2rem 0 0; }
+.section__head--row { max-width: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.gallery figure { margin: 0; aspect-ratio: 1; overflow: hidden; background: var(--card); }
+.gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.gallery figure:hover img { transform: scale(1.04); }
+.gallery--strip { grid-template-columns: repeat(6, 1fr); }
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.about img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.placeholder { color: var(--muted); border: 1px dashed var(--line); padding: 2.5rem 1.5rem; margin-top: 1.5rem; }
+body[data-page="page"] main > .section:first-child { padding-top: 48px; }
+@media (max-width: 860px) {
+  .gallery, .gallery--strip { grid-template-columns: repeat(2, 1fr); }
+  .gallery--strip figure:nth-child(n+5) { display: none; }
+  .about { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+#webshop .section__head { margin-bottom: 1.6rem; }
