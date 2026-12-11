@@ -582,13 +582,22 @@ main, .section { overflow-x: clip; }
 @media (max-width: 860px) { .rv-l { translate: -30px 0; } .rv-r { translate: 30px 0; } }
 
 /* Tortatervező: elmosott saját tortafotó a háttérben */
-body[data-page="builder"] { background: transparent; }
-html:has(body[data-page="builder"]) { background: var(--bg); }
-body[data-page="builder"]::before {
+body[data-page="builder"], body[data-page="shop"] { background: transparent; }
+html:has(body[data-page="builder"]), html:has(body[data-page="shop"]) { background: var(--bg); }
+body[data-page="shop"]::before { background-image: url("../assets/img/hero-partner.jpg") !important; }
+body[data-page="builder"]::before, body[data-page="shop"]::before {
   content: ""; position: fixed; inset: -20px; z-index: -1; pointer-events: none;
   background: url("../assets/img/hb-sajttortak.jpg") center / cover no-repeat;
   filter: blur(10px) brightness(.26) saturate(1.1);
   animation: hb-bgdrift 30s ease-in-out infinite alternate;
 }
 @keyframes hb-bgdrift { from { transform: scale(1.04); } to { transform: scale(1.12) translate(-1%, -1%); } }
-@media (prefers-reduced-motion: reduce) { body[data-page="builder"]::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { body[data-page="builder"]::before, body[data-page="shop"]::before, .section--photo::before { animation: none; } }
+/* Szekció háttérfotó (főoldali galéria) */
+.section--photo { overflow: hidden; isolation: isolate; }
+.section--photo::before {
+  content: ""; position: absolute; inset: -30px; z-index: -1; pointer-events: none;
+  background: url("../assets/img/hero-sutemeny.jpg") center / cover no-repeat;
+  filter: blur(10px) brightness(.26) saturate(1.1);
+  animation: hb-bgdrift 30s ease-in-out infinite alternate;
+}
