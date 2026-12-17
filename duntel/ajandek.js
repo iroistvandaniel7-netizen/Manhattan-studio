@@ -13,34 +13,36 @@ const brush = (w, h, fill) => {
   return `<svg viewBox="-90 -14 ${w + 200} ${h + 28}" width="${w + 200}" height="${h + 28}" style="position:absolute;left:-90px;top:-14px;overflow:visible"><polygon points="${top.join(' ')} ${bot.join(' ')}" fill="${fill}"/>${streaks}</svg>`;
 };
 const snow = () => Array.from({ length: 170 }, () => { const r = 1.5 + rnd() * 4.5; return `<div style="position:absolute;left:${rnd() * W}px;top:${rnd() * H}px;width:${r}px;height:${r}px;border-radius:50%;background:#fff;opacity:${.35 + rnd() * .55}"></div>`; }).join('');
-// gift tag: notched corners, a hole and a string up to the top edge
-const tagW = 500, tagH = 420, tagX = 760;
-const tagShape = `<svg width="${tagW}" height="${tagH}" style="position:absolute;inset:0;overflow:visible"><path d="M70 0 H${tagW - 70} L${tagW} 70 V${tagH - 70} L${tagW - 70} ${tagH} H70 L0 ${tagH - 70} V70 Z" fill="${NAVY}" stroke="${CY}" stroke-width="5"/><circle cx="${tagW / 2}" cy="48" r="16" fill="none" stroke="${CY}" stroke-width="5"/></svg>`;
-const ribbon = (y, h) => `<div style="position:absolute;left:0;right:0;top:${y}px;height:${h}px;background:${CY};box-shadow:0 10px 24px rgba(0,0,0,.35)"></div>`;
+const lights = () => {
+  const pts = Array.from({ length: 31 }, (_, k) => [k * 36, 22 + Math.sin(k / 30 * Math.PI * 4) * 12]);
+  const cols = ['#3EC4F2', '#FFFFFF', '#E8414A', '#7CFF9B', '#9FE3FF'];
+  return `<svg width="${W}" height="80" style="position:absolute;left:0;top:0">
+    <polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#041029" stroke-width="3"/>
+    ${pts.slice(1, -1).map(([x, y], k) => `<g transform="translate(${x} ${y + 2}) rotate(${(k % 2 ? 1 : -1) * 12})"><rect x="-4" y="0" width="8" height="8" rx="1" fill="#2a2a2a"/><ellipse cx="0" cy="18" rx="16" ry="20" fill="${cols[k % 5]}" opacity=".22"/><ellipse cx="0" cy="18" rx="8" ry="12" fill="${cols[k % 5]}"/></g>`).join('')}</svg>`;
+};
 const html = `<style>
 @font-face{font-family:Anton;src:url(${uri('anton-latin-ext-400-normal.woff2')}) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF}
 @font-face{font-family:Anton;src:url(${uri('anton-latin-400-normal.woff2')}) format('woff2')}
 *{margin:0;padding:0;box-sizing:border-box}
 </style>
-<div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;background:${NAVY} url(${uri('mikulas-fa.jpg')}) 30% 0/auto ${H}px no-repeat;color:#fff">
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,23,58,0) 62%,rgba(6,23,58,.55) 80%,rgba(6,23,58,.9) 100%)"></div>
+<div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;background:${NAVY} url(${uri('mikulas-fa.jpg')}) 30% 0/auto 1150px no-repeat;color:#fff">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,23,58,.35) 0%,rgba(6,23,58,0) 14%,rgba(6,23,58,0) 44%,rgba(6,23,58,.8) 60%,${NAVY} 76%)"></div>
   ${snow()}
-  <svg width="${W}" height="200" style="position:absolute;left:0;top:0"><path d="M${tagX + 40} 0 C ${tagX + 22} 50, ${tagX + 8} 80, ${tagX} 116" fill="none" stroke="#f3e6c9" stroke-width="4"/></svg>
-  <div style="position:absolute;left:${tagX - tagW / 2}px;top:68px;width:${tagW}px;height:${tagH}px;transform:rotate(7deg);transform-origin:50% 48px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.5))">
-    ${tagShape}
-    <div style="position:absolute;left:0;right:0;top:100px;text-align:center">
-      <div style="${T}font-size:74px">Még nincs</div>
-      <div style="${T}font-size:98px;color:${CY};margin-top:20px">ajándékod?</div>
-      <div style="${T}font-size:36px;margin-top:26px;color:#dcecf8">Látogass el hozzánk!</div>
-    </div>
+  ${lights()}
+  <div style="position:absolute;left:0;right:0;bottom:215px;text-align:center">
+    <div style="${T}font-size:110px;${deep(9)}">Még nincs</div>
+    <div style="${T}font-size:200px;color:${CY};margin-top:20px;${deep(14)}">ajándékod?</div>
   </div>
-  ${ribbon(1088, 86)}
-  <div style="position:absolute;left:0;right:0;top:1088px;height:86px;display:flex;align-items:center;justify-content:center;${T}font-size:44px;color:${NAVY};letter-spacing:.02em">Telefonok&nbsp; • &nbsp;Okosórák&nbsp; • &nbsp;Kiegészítők</div>
-  <img src="${uri('duntel-logo-white.png')}" style="position:absolute;left:50%;bottom:40px;transform:translateX(-50%);height:90px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))">
+  <div style="position:absolute;left:170px;top:1168px;width:740px;height:78px;transform:rotate(-2.5deg)">
+    ${brush(740, 78, CY)}
+    <div style="position:relative;${T}font-size:46px;line-height:78px;text-align:center;color:#fff;${deep(4)}">Látogass el <span style="color:${NAVY};text-shadow:none">hozzánk!</span></div>
+  </div>
+  <img src="${uri('duntel-logo-white.png')}" style="position:absolute;left:50%;bottom:26px;transform:translateX(-50%);height:76px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))">
 </div>`;
+
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
   await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
-  await p.screenshot({ path: path.join(__dirname, 'duntel-ajandek-1080x1350.png') });
+  await p.screenshot({ path: path.join(__dirname, 'duntel-ajandek-A-1080x1350.png') });
   await b.close();
 })();
