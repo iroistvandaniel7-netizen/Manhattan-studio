@@ -24,8 +24,8 @@ const ext = Array.from({length:14},(_,i)=>`0 ${i+1}px 0 ${i<10?'#2a63e8':'#173fa
 const H3 = 'font-family:Anton;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;white-space:nowrap;';
 const head = (t,sz) => `<div style="position:relative"><div style="${H3}font-size:${sz}px;color:#fff;text-shadow:${ext}">${t}</div><div style="${H3}font-size:${sz}px;position:absolute;inset:0;background:linear-gradient(180deg,#fff 40%,#cfe6ff 100%);-webkit-background-clip:text;color:transparent">${t}</div></div>`;
 const stores = [
- { file:'max', name:'Duntel Max', rows:[['dec. 23.','szerda','09:00 – 21:00'],['dec. 24.','csütörtök','09:00 – 12:00'],['dec. 25.','péntek',null],['dec. 26.','szombat',null],['dec. 31.','csütörtök','09:00 – 16:00'],['jan. 1.','péntek',null],['jan. 6.','szerda','09:00 – 21:00']] },
- { file:'tesco', name:'Duntel Tesco', rows:[['dec. 24.','csütörtök','11:00-ig'],['dec. 25.','péntek',null],['dec. 26.','szombat',null],['dec. 31.','csütörtök','18:00-ig'],['jan. 1.','péntek',null]] },
+ { file:'max', name:'Duntel Max Dunaszerdahely', rows:[['dec. 23.','szerda','09:00 – 21:00'],['dec. 24.','csütörtök','09:00 – 12:00'],['dec. 25.','péntek',null],['dec. 26.','szombat',null],['dec. 31.','csütörtök','09:00 – 16:00'],['jan. 1.','péntek',null],['jan. 6.','szerda','09:00 – 21:00']] },
+ { file:'tesco', name:'Duntel Tesco Dunaszerdahely', rows:[['dec. 24.','csütörtök','11:00-ig'],['dec. 25.','péntek',null],['dec. 26.','szombat',null],['dec. 31.','csütörtök','18:00-ig'],['jan. 1.','péntek',null]] },
  { file:'komarom', name:'Duntel Komárom Tesco', rows:[['dec. 24.','csütörtök','11:00-ig'],['dec. 25.','péntek',null],['dec. 26.','szombat',null],['dec. 31.','csütörtök','18:00-ig'],['jan. 1.','péntek',null]] },
 ];
 const page = st => {
