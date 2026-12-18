@@ -53,7 +53,7 @@ const page = st => {
   <div style="position:absolute;left:0;right:0;top:${big?140:178}px;display:flex;flex-direction:column;align-items:center;transform:rotate(-2deg)">
     ${big ? head('Ünnepi nyitvatartás',92) : head('Ünnepi',132)+head('nyitvatartás',118)}
   </div>
-  <div style="position:absolute;left:0;right:0;top:${big?300:st.rows.length>5?468:490}px;text-align:center;${T}font-size:${big?46:52}px;color:${CY};${deep(5)}">${st.name}</div>
+  <div style="position:absolute;left:0;right:0;top:${big?276:st.rows.length>5?468:490}px;text-align:center;${T}font-size:${big?68:52}px;color:${CY};${deep(5)}">${st.name}</div>
   <div style="position:absolute;left:70px;right:70px;top:${big?372:st.rows.length>5?560:600}px;background:rgba(5,18,50,.72);border:2px solid rgba(62,196,242,.55);border-radius:28px;padding:12px 0;box-shadow:0 24px 60px rgba(0,0,0,.5);backdrop-filter:blur(6px)">${rows}</div>
   <div style="position:absolute;left:0;right:0;bottom:${big?34:62}px;text-align:center;font-family:Poppins;font-weight:300;font-size:${big?32:36}px;text-shadow:0 2px 12px rgba(0,0,0,.8)">Kellemes ünnepeket kíván a <span style="font-weight:600;color:${CY}">Duntel</span> csapata!</div>
 </div>`;
