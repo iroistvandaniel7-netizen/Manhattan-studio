@@ -52,12 +52,12 @@ const html = `<style>
   <div style="position:absolute;left:0;right:0;top:1174px;bottom:0;background:linear-gradient(180deg,rgba(4,14,40,.55) 0%,rgba(4,14,40,.92) 45%,#040e28 100%)"></div>
   <div style="position:absolute;left:0;right:0;top:1172px;height:3px;background:linear-gradient(90deg,rgba(62,196,242,0),rgba(62,196,242,.9) 30%,rgba(255,255,255,.95) 50%,rgba(62,196,242,.9) 70%,rgba(62,196,242,0))"></div>
   <div style="position:absolute;left:50%;top:1000px;transform:translate(-50%,-50%);width:1300px;height:620px;border-radius:50%;background:radial-gradient(closest-side,rgba(170,225,255,.55),rgba(62,196,242,.3) 55%,rgba(62,196,242,0))"></div>
-  <div style="position:absolute;left:-20px;right:-20px;top:1154px;height:62px;background:linear-gradient(180deg,#eef8ff 0%,#cfe9fb 45%,#9fcdee 100%);border-radius:50% 50% 0 0/40% 40% 0 0;box-shadow:0 -6px 30px rgba(170,225,255,.5)"></div>
-  <div style="position:absolute;left:-20px;right:-20px;top:1216px;height:16px;background:linear-gradient(180deg,#5f9fd0,#2c5f93)"></div>
-  <div style="position:absolute;left:0;right:0;top:1232px;height:40px;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0))"></div>
   <div style="position:absolute;left:40px;top:1166px;width:330px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))"></div>
   <div style="position:absolute;left:705px;top:1166px;width:340px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))"></div>
   <div style="position:absolute;left:415px;top:1166px;width:250px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))"></div>
+  <img src="${uri('vykup/huawei.png')}" style="position:absolute;left:40px;top:1180px;height:370px;transform:scaleY(-1);opacity:.3;-webkit-mask:linear-gradient(0deg,#000 0%,transparent 38%)">
+  <img src="${uri('vykup/samsung-s24.png')}" style="position:absolute;right:36px;top:1180px;height:345px;transform:scaleY(-1);opacity:.3;-webkit-mask:linear-gradient(0deg,#000 0%,transparent 38%)">
+  <img src="${uri('vykup/iphone.png')}" style="position:absolute;left:50%;top:1180px;height:410px;transform:translateX(-50%) scaleY(-1);opacity:.3;-webkit-mask:linear-gradient(0deg,#000 0%,transparent 38%)">
   <img src="${uri('vykup/huawei.png')}" style="position:absolute;left:40px;top:810px;height:370px;filter:drop-shadow(-28px 16px 24px rgba(0,0,0,.95)) drop-shadow(-8px 4px 6px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(62,196,242,.45))">
   <img src="${uri('vykup/samsung-s24.png')}" style="position:absolute;right:36px;top:835px;height:345px;filter:drop-shadow(-28px 16px 24px rgba(0,0,0,.95)) drop-shadow(-8px 4px 6px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(62,196,242,.45))">
   <img src="${uri('vykup/iphone.png')}" style="position:absolute;left:50%;transform:translateX(-50%);top:770px;height:410px;filter:drop-shadow(-28px 16px 24px rgba(0,0,0,.95)) drop-shadow(-8px 4px 6px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(62,196,242,.45))">
