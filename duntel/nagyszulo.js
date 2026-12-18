@@ -25,22 +25,19 @@ const html = `<style>
 @font-face{font-family:Anton;src:url(${uri('anton-latin-400-normal.woff2')}) format('woff2')}
 *{margin:0;padding:0;box-sizing:border-box}
 </style>
-<div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;background:${NAVY} url(${uri('nagyszulo/kezek.jpg')}) 44% 0/auto 900px no-repeat;color:#fff">
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,23,58,.35) 0%,rgba(6,23,58,0) 14%,rgba(6,23,58,0) 40%,rgba(6,23,58,.8) 58%,${NAVY} 68%)"></div>
-  ${snow()}
-  ${lights()}
-  <img src="${uri('nagyszulo/nokia-zold.png')}" style="position:absolute;right:150px;top:250px;height:440px;transform:rotate(-8deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.55))">
-  <img src="${uri('nagyszulo/nokia-elol.png')}" style="position:absolute;right:40px;top:270px;height:470px;transform:rotate(6deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.55))">
-  <div style="position:absolute;left:0;right:0;top:760px;text-align:center">
-    <div style="${T}font-size:84px;${deep(8)}">Még nincs ajándékod</div>
-    <div style="${T}font-size:124px;color:${CY};margin-top:20px;${deep(12)}">a nagyszüleidnek?</div>
-    <div style="${T}font-size:46px;margin-top:30px;${deep(4)}">Lepd meg őket egy <span style="color:${CY}">gombos telefonnal!</span></div>
+<div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;background:linear-gradient(160deg,#0B2D5B 0%,${NAVY} 70%);color:#fff">
+  <div style="position:absolute;left:0;top:0;width:${W}px;height:960px;background:url(${uri('nagyszulo/kezek.jpg')}) 40% 0/auto 960px no-repeat;clip-path:polygon(0 0,100% 0,100% 72%,0 96%)"></div>
+  <svg width="${W}" height="${H}" style="position:absolute;inset:0"><line x1="0" y1="${960 * .96}" x2="${W}" y2="${960 * .72}" stroke="${CY}" stroke-width="10"/></svg>
+  <img src="${uri('duntel-logo-white.png')}" style="position:absolute;left:52px;top:46px;height:70px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.65))">
+  <img src="${uri('nagyszulo/nokia-zold.png')}" style="position:absolute;right:170px;top:330px;height:470px;transform:rotate(-9deg);filter:drop-shadow(0 26px 34px rgba(0,0,0,.6))">
+  <img src="${uri('nagyszulo/nokia-elol.png')}" style="position:absolute;right:46px;top:360px;height:510px;transform:rotate(7deg);filter:drop-shadow(0 26px 34px rgba(0,0,0,.6))">
+  <div style="position:absolute;left:60px;top:940px">
+    <div style="${T}font-size:66px;${deep(6)}">Még nincs ajándékod</div>
+    <div style="${T}font-size:104px;color:${CY};margin-top:18px;${deep(9)}">a nagyszüleidnek?</div>
+    <div style="font-family:Inter,sans-serif;font-weight:600;font-size:30px;margin-top:24px;color:#dcecf8">Lepd meg őket egy gombos telefonnal!</div>
+    <div style="display:inline-flex;align-items:center;gap:16px;margin-top:30px;background:${CY};color:${NAVY};padding:16px 26px;${T}font-size:34px">Kapható a Duntel üzleteiben
+      <svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="${NAVY}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   </div>
-  <div style="position:absolute;left:150px;top:1150px;width:780px;height:78px;transform:rotate(-2.5deg)">
-    ${brush(780, 78, CY)}
-    <div style="position:relative;${T}font-size:42px;line-height:78px;text-align:center;color:#fff;${deep(4)}">Kapható a <span style="color:${NAVY};text-shadow:none">Duntel üzleteiben!</span></div>
-  </div>
-  <img src="${uri('duntel-logo-white.png')}" style="position:absolute;left:50%;bottom:26px;transform:translateX(-50%);height:76px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))">
 </div>`;
 
 (async () => {
