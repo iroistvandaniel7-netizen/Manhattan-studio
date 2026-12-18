@@ -54,16 +54,16 @@ const html = `<style>
   <div style="position:absolute;left:50%;top:1000px;transform:translate(-50%,-50%);width:1300px;height:620px;border-radius:50%;background:radial-gradient(closest-side,rgba(170,225,255,.55),rgba(62,196,242,.3) 55%,rgba(62,196,242,0))"></div>
   <div style="position:absolute;left:40px;top:1166px;width:330px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))"></div>
   <div style="position:absolute;left:705px;top:1166px;width:340px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))"></div>
-  <div style="position:absolute;left:415px;top:1166px;width:250px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))"></div>
+  <div style="position:absolute;left:475px;top:1166px;width:250px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))"></div>
   <img src="${uri('vykup/huawei.png')}" style="position:absolute;left:40px;top:1180px;height:370px;transform:scaleY(-1);opacity:.3;-webkit-mask:linear-gradient(0deg,#000 0%,transparent 38%)">
   <img src="${uri('vykup/samsung-s24.png')}" style="position:absolute;right:36px;top:1180px;height:345px;transform:scaleY(-1);opacity:.3;-webkit-mask:linear-gradient(0deg,#000 0%,transparent 38%)">
   <img src="${uri('vykup/xiaomi.png')}" style="position:absolute;left:330px;top:1180px;height:400px;transform:scaleY(-1);opacity:.3;-webkit-mask:linear-gradient(0deg,#000 0%,transparent 38%)">
-  <img src="${uri('vykup/iphone.png')}" style="position:absolute;left:50%;top:1180px;height:410px;transform:translateX(-50%) scaleY(-1);opacity:.3;-webkit-mask:linear-gradient(0deg,#000 0%,transparent 38%)">
+  <img src="${uri('vykup/iphone.png')}" style="position:absolute;left:528px;top:1180px;height:410px;transform:scaleY(-1);opacity:.3;-webkit-mask:linear-gradient(0deg,#000 0%,transparent 38%)">
   <img src="${uri('vykup/huawei.png')}" style="position:absolute;left:40px;top:810px;height:370px;filter:drop-shadow(-28px 16px 24px rgba(0,0,0,.95)) drop-shadow(-8px 4px 6px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(62,196,242,.45))">
   <img src="${uri('vykup/samsung-s24.png')}" style="position:absolute;right:36px;top:835px;height:345px;filter:drop-shadow(-28px 16px 24px rgba(0,0,0,.95)) drop-shadow(-8px 4px 6px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(62,196,242,.45))">
   <div style="position:absolute;left:300px;top:1158px;width:200px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))"></div>
   <img src="${uri('vykup/xiaomi.png')}" style="position:absolute;left:330px;top:780px;height:400px;filter:drop-shadow(-28px 16px 24px rgba(0,0,0,.95)) drop-shadow(-8px 4px 6px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(62,196,242,.45))">
-  <img src="${uri('vykup/iphone.png')}" style="position:absolute;left:50%;transform:translateX(-50%);top:770px;height:410px;filter:drop-shadow(-28px 16px 24px rgba(0,0,0,.95)) drop-shadow(-8px 4px 6px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(62,196,242,.45))">
+  <img src="${uri('vykup/iphone.png')}" style="position:absolute;left:528px;top:770px;height:410px;filter:drop-shadow(-28px 16px 24px rgba(0,0,0,.95)) drop-shadow(-8px 4px 6px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(62,196,242,.45))">
     <div style="position:absolute;left:0;right:0;bottom:44px;text-align:center;font-family:Poppins;font-weight:300;font-size:44px;line-height:1.2;text-shadow:0 2px 14px rgba(0,0,0,.8)">Felvásárlás <span style="font-weight:600;color:${CY}">az összes Duntel üzletünkben</span></div>
 
 
