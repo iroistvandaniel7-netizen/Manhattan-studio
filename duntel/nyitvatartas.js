@@ -26,7 +26,7 @@ const head = (t,sz) => `<div style="position:relative"><div style="${H3}font-siz
 const stores = [
  { file:'max', name:'Duntel Max', rows:[['dec. 23.','szerda','09:00 – 21:00'],['dec. 24.','csütörtök','09:00 – 12:00'],['dec. 25.','péntek',null],['dec. 26.','szombat',null],['dec. 31.','csütörtök','09:00 – 16:00'],['jan. 1.','péntek',null],['jan. 6.','szerda','09:00 – 21:00']] },
  { file:'tesco', name:'Duntel Tesco', rows:[['dec. 24.','csütörtök','11:00-ig'],['dec. 25.','péntek',null],['dec. 26.','szombat',null],['dec. 31.','csütörtök','18:00-ig'],['jan. 1.','péntek',null]] },
- { file:'komarom', name:'Duntel Komárom', rows:[['dec. 24.','csütörtök','11:00-ig'],['dec. 25.','péntek',null],['dec. 26.','szombat',null],['dec. 31.','csütörtök','18:00-ig'],['jan. 1.','péntek',null]] },
+ { file:'komarom', name:'Duntel Komárom Tesco', rows:[['dec. 24.','csütörtök','11:00-ig'],['dec. 25.','péntek',null],['dec. 26.','szombat',null],['dec. 31.','csütörtök','18:00-ig'],['jan. 1.','péntek',null]] },
 ];
 const page = st => {
   const rh = st.rows.length > 5 ? 76 : 92, fs = st.rows.length > 5 ? 48 : 54;
