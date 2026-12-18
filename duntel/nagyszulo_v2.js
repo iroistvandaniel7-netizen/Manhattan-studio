@@ -30,9 +30,9 @@ const html = `<style>
 <div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;background:#140d08 url(${uri('nagyszulo/kezek.jpg')}) 34% 0/auto ${H}px no-repeat;color:#fff">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,23,58,.45) 0%,rgba(6,23,58,0) 18%,rgba(6,23,58,0) 50%,rgba(6,23,58,.75) 72%,rgba(6,23,58,.95) 100%)"></div>
   <img src="${uri('duntel-logo-white.png')}" style="position:absolute;left:50px;top:44px;height:112px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.65))">
-  <img src="${uri('nagyszulo/nokia-zold.png')}" style="position:absolute;right:200px;top:820px;height:330px;transform:rotate(-8deg);filter:sepia(.12) saturate(.92) brightness(.96) drop-shadow(-10px 18px 26px rgba(20,8,0,.45))">
-  <img src="${uri('nagyszulo/nokia-elol.png')}" style="position:absolute;right:120px;top:830px;height:360px;transform:rotate(6deg);filter:sepia(.1) saturate(.95) brightness(.97) drop-shadow(-12px 20px 30px rgba(20,8,0,.5))">
-  <img src="${uri('nagyszulo/senior.png')}" style="position:absolute;right:-10px;bottom:0;height:330px;filter:drop-shadow(-14px 6px 20px rgba(0,0,0,.6))">
+  <img src="${uri('nagyszulo/nokia-zold.png')}" style="position:absolute;left:60px;top:210px;height:380px;transform:rotate(-8deg);filter:sepia(.12) saturate(.92) brightness(.96) drop-shadow(-10px 18px 26px rgba(20,8,0,.45))">
+  <img src="${uri('nagyszulo/nokia-elol.png')}" style="position:absolute;left:180px;top:220px;height:420px;transform:rotate(6deg);filter:sepia(.1) saturate(.95) brightness(.97) drop-shadow(-12px 20px 30px rgba(20,8,0,.5))">
+  <img src="${uri('nagyszulo/senior.png')}" style="position:absolute;right:20px;bottom:0;height:470px;filter:drop-shadow(0 0 24px rgba(62,196,242,.6)) drop-shadow(0 22px 30px rgba(0,0,0,.6))">
   <div style="position:absolute;left:60px;bottom:70px;display:flex;flex-direction:column;gap:16px;align-items:flex-start">
     <div style="${T}font-size:58px;${deep(6)}">Még nincs ajándékod</div>
     <div style="${T}font-size:92px;color:${CY};${deep(9)}">a nagyszüleidnek?</div>
