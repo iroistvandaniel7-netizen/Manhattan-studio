@@ -31,9 +31,8 @@ const html = `<style>
   <div style="position:absolute;left:0;top:0;width:${W}px;height:1080px;background:url(${uri('nagyszulo/kezek.jpg')}) 38% 0/auto 1080px no-repeat;clip-path:polygon(0 0,100% 0,100% 76%,0 92%)"></div>
   <svg width="${W}" height="${H}" style="position:absolute;inset:0"><line x1="0" y1="${1080 * .92}" x2="${W}" y2="${1080 * .76}" stroke="${CY}" stroke-width="10"/></svg>
   <img src="${uri('duntel-logo-white.png')}" style="position:absolute;left:50px;top:44px;height:112px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.65))">
-  <div style="position:absolute;right:-120px;top:300px;width:760px;height:780px;border-radius:50%;background:radial-gradient(closest-side,rgba(6,23,58,.8),rgba(6,23,58,.55) 50%,rgba(6,23,58,0) 100%)"></div>
-  <img src="${uri('nagyszulo/nokia-zold.png')}" style="position:absolute;right:190px;top:330px;height:520px;transform:rotate(-9deg);filter:drop-shadow(-14px 10px 22px rgba(0,0,0,.8))">
-  <img src="${uri('nagyszulo/nokia-elol.png')}" style="position:absolute;right:50px;top:350px;height:570px;transform:rotate(7deg);filter:drop-shadow(-14px 10px 22px rgba(0,0,0,.8))">
+  <img src="${uri('nagyszulo/nokia-zold.png')}" style="position:absolute;right:178px;top:430px;height:400px;transform:rotate(-8deg);filter:sepia(.12) saturate(.92) brightness(.96) drop-shadow(-10px 18px 26px rgba(20,8,0,.45))">
+  <img src="${uri('nagyszulo/nokia-elol.png')}" style="position:absolute;right:70px;top:440px;height:440px;transform:rotate(6deg);filter:sepia(.1) saturate(.95) brightness(.97) drop-shadow(-12px 20px 30px rgba(20,8,0,.5))">
   <img src="${uri('nagyszulo/senior.png')}" style="position:absolute;right:40px;bottom:0;height:400px;filter:drop-shadow(-14px 6px 20px rgba(0,0,0,.75))">
   <div style="position:absolute;left:60px;top:990px">
     <div style="${T}font-size:58px;${deep(6)}">Még nincs ajándékod</div>
