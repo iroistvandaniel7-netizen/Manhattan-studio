@@ -27,10 +27,11 @@ const stores = [
  { file:'max', name:'Duntel Max Dunaszerdahely', rows:[['dec. 23.','szerda','09:00 – 21:00'],['dec. 24.','csütörtök','09:00 – 12:00'],['dec. 25.','péntek',null],['dec. 26.','szombat',null],['dec. 31.','csütörtök','09:00 – 16:00'],['jan. 1.','péntek',null],['jan. 6.','szerda','09:00 – 21:00']] },
  { file:'tesco', name:'Duntel Tesco Dunaszerdahely', rows:[['dec. 24.','csütörtök','11:00-ig'],['dec. 25.','péntek',null],['dec. 26.','szombat',null],['dec. 31.','csütörtök','18:00-ig'],['jan. 1.','péntek',null]] },
  { file:'komarom', name:'Duntel Komárom Tesco', rows:[['dec. 24.','csütörtök','11:00-ig'],['dec. 25.','péntek',null],['dec. 26.','szombat',null],['dec. 31.','csütörtök','18:00-ig'],['jan. 1.','péntek',null]] },
+  { file:'somorja', name:'Duntel Somorja', rows:[['dec. 19.','szombat','09:00 – 12:00'],['dec. 20.','vasárnap',null],['dec. 21.','hétfő','08:00 – 18:00'],['dec. 22.','kedd','08:00 – 18:00'],['dec. 23.','szerda','08:00 – 18:00'],['dec. 24.','csütörtök','08:00 – 11:00'],['dec. 25.','péntek',null],['dec. 26.','szombat',null],['dec. 27.','vasárnap',null],['dec. 28.','hétfő','08:00 – 18:00'],['dec. 29.','kedd','08:00 – 18:00'],['dec. 30.','szerda','08:00 – 18:00'],['dec. 31.','csütörtök','08:00 – 16:00'],['jan. 1.','péntek',null],['jan. 2.','szombat','09:00 – 12:00'],['jan. 3.','vasárnap',null],['jan. 4.','hétfő','08:00 – 18:00'],['jan. 5.','kedd','08:00 – 18:00'],['jan. 6.','szerda',null]] },
 ];
 const page = st => {
-  const rh = st.rows.length > 5 ? 76 : 92, fs = st.rows.length > 5 ? 48 : 54;
-  const rows = st.rows.map(([d,day,h],k)=>`<div style="display:flex;align-items:center;justify-content:space-between;height:${rh}px;padding:0 44px;${k?'border-top:1px solid rgba(255,255,255,.16);':''}">
+  const big = st.rows.length > 10; const rh = big ? 41 : st.rows.length > 5 ? 76 : 92, fs = big ? 30 : st.rows.length > 5 ? 48 : 54;
+  const rows = st.rows.map(([d,day,h],k)=>`<div style="display:flex;align-items:center;justify-content:space-between;height:${rh}px;padding:0 ${big?36:44}px;${k?'border-top:1px solid rgba(255,255,255,.16);':''}">
      <div style="display:flex;align-items:baseline;gap:18px"><span style="${T}font-size:${fs}px">${d}</span><span style="font-family:Poppins;font-weight:300;font-size:${Math.round(fs*.56)}px;opacity:.85">${day}</span></div>
      <span style="${T}font-size:${fs}px;color:${h?'#fff':CY}">${h?h.replace('-ig','<span style="text-transform:none">-ig</span>'):'Zárva'}</span></div>`).join('');
   return `<style>
@@ -48,18 +49,18 @@ const page = st => {
 <div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;color:#fff;background:#06173a">
   <div style="position:absolute;inset:0;background:url(${uri('vykup/xmas-bg.jpg')}) -560px 0/auto 1350px no-repeat;filter:saturate(1.35) contrast(1.15) brightness(1.05)"></div>
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,23,58,.55) 0%,rgba(10,50,150,.2) 35%,rgba(6,23,58,.35) 70%,rgba(6,23,58,.75) 100%)"></div>
-  <img src="${uri('duntel-logo-white.png')}" style="position:absolute;left:50%;top:40px;transform:translateX(-50%);height:104px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))">
-  <div style="position:absolute;left:0;right:0;top:178px;display:flex;flex-direction:column;align-items:center;transform:rotate(-2deg)">
-    ${head('Ünnepi',132)}${head('nyitvatartás',118)}
+  <img src="${uri('duntel-logo-white.png')}" style="position:absolute;left:50%;top:${big?28:40}px;transform:translateX(-50%);height:${big?90:104}px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))">
+  <div style="position:absolute;left:0;right:0;top:${big?140:178}px;display:flex;flex-direction:column;align-items:center;transform:rotate(-2deg)">
+    ${big ? head('Ünnepi nyitvatartás',92) : head('Ünnepi',132)+head('nyitvatartás',118)}
   </div>
-  <div style="position:absolute;left:0;right:0;top:${st.rows.length>5?468:490}px;text-align:center;${T}font-size:52px;color:${CY};${deep(5)}">${st.name}</div>
-  <div style="position:absolute;left:70px;right:70px;top:${st.rows.length>5?560:600}px;background:rgba(5,18,50,.72);border:2px solid rgba(62,196,242,.55);border-radius:28px;padding:12px 0;box-shadow:0 24px 60px rgba(0,0,0,.5);backdrop-filter:blur(6px)">${rows}</div>
-  <div style="position:absolute;left:0;right:0;bottom:62px;text-align:center;font-family:Poppins;font-weight:300;font-size:36px;text-shadow:0 2px 12px rgba(0,0,0,.8)">Kellemes ünnepeket kíván a <span style="font-weight:600;color:${CY}">Duntel</span> csapata!</div>
+  <div style="position:absolute;left:0;right:0;top:${big?300:st.rows.length>5?468:490}px;text-align:center;${T}font-size:${big?46:52}px;color:${CY};${deep(5)}">${st.name}</div>
+  <div style="position:absolute;left:70px;right:70px;top:${big?372:st.rows.length>5?560:600}px;background:rgba(5,18,50,.72);border:2px solid rgba(62,196,242,.55);border-radius:28px;padding:12px 0;box-shadow:0 24px 60px rgba(0,0,0,.5);backdrop-filter:blur(6px)">${rows}</div>
+  <div style="position:absolute;left:0;right:0;bottom:${big?34:62}px;text-align:center;font-family:Poppins;font-weight:300;font-size:${big?32:36}px;text-shadow:0 2px 12px rgba(0,0,0,.8)">Kellemes ünnepeket kíván a <span style="font-weight:600;color:${CY}">Duntel</span> csapata!</div>
 </div>`;
 };
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
-  for (const st of stores) { await p.setContent(page(st)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+  for (const st of stores.filter(x=>!process.argv[2]||x.file===process.argv[2])) { await p.setContent(page(st)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
     await p.screenshot({ path: path.join(__dirname, `duntel-nyitvatartas-${st.file}-2160x2700.png`) }); }
   await b.close();
 })();
