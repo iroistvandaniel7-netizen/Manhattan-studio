@@ -30,8 +30,8 @@ const html = `<style>
 <div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;background:#140d08 url(${uri('nagyszulo/kezek.jpg')}) 34% 0/auto ${H}px no-repeat;color:#fff">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,23,58,.45) 0%,rgba(6,23,58,0) 18%,rgba(6,23,58,0) 50%,rgba(6,23,58,.75) 72%,rgba(6,23,58,.95) 100%)"></div>
   <img src="${uri('duntel-logo-white.png')}" style="position:absolute;left:50px;top:44px;height:112px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.65))">
-  <img src="${uri('nagyszulo/nokia-zold.png')}" style="position:absolute;left:60px;top:210px;height:380px;transform:rotate(-8deg);filter:drop-shadow(0 0 24px rgba(62,196,242,.6)) drop-shadow(0 22px 30px rgba(0,0,0,.6))">
-  <img src="${uri('nagyszulo/nokia-elol.png')}" style="position:absolute;left:180px;top:220px;height:420px;transform:rotate(6deg);filter:drop-shadow(0 0 24px rgba(62,196,242,.6)) drop-shadow(0 22px 30px rgba(0,0,0,.6))">
+  <img src="${uri('nagyszulo/nokia-zold.png')}" style="position:absolute;left:64px;top:220px;height:345px;transform:rotate(-8deg);filter:drop-shadow(0 0 24px rgba(62,196,242,.6)) drop-shadow(0 22px 30px rgba(0,0,0,.6))">
+  <img src="${uri('nagyszulo/nokia-elol.png')}" style="position:absolute;left:172px;top:228px;height:382px;transform:rotate(6deg);filter:drop-shadow(0 0 24px rgba(62,196,242,.6)) drop-shadow(0 22px 30px rgba(0,0,0,.6))">
   <img src="${uri('nagyszulo/senior.png')}" style="position:absolute;right:20px;bottom:0;height:470px;filter:drop-shadow(0 0 24px rgba(62,196,242,.6)) drop-shadow(0 22px 30px rgba(0,0,0,.6))">
   <div style="position:absolute;left:60px;bottom:70px;display:flex;flex-direction:column;gap:16px;align-items:flex-start">
     <div style="${T}font-size:58px;${deep(6)}">Még nincs ajándékod</div>
