@@ -29,10 +29,11 @@ const html = `<style>
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,23,58,.35) 0%,rgba(6,23,58,0) 14%,rgba(6,23,58,0) 44%,rgba(6,23,58,.8) 60%,${NAVY} 76%)"></div>
   ${snow()}
   ${lights()}
-  <div style="position:absolute;left:0;right:0;bottom:215px;text-align:center">
+  <div style="position:absolute;left:0;right:0;bottom:285px;text-align:center">
     <div style="${T}font-size:110px;${deep(9)}">Még nincs</div>
     <div style="${T}font-size:200px;color:${CY};margin-top:20px;${deep(14)}">ajándékod?</div>
   </div>
+  <div style="position:absolute;left:0;right:0;top:1086px;text-align:center;${T}font-size:44px;${deep(4)}">Telefonok&nbsp; <span style="color:${CY}">•</span> &nbsp;Órák&nbsp; <span style="color:${CY}">•</span> &nbsp;Kiegészítők</div>
   <div style="position:absolute;left:170px;top:1168px;width:740px;height:78px;transform:rotate(-2.5deg)">
     ${brush(740, 78, CY)}
     <div style="position:relative;${T}font-size:46px;line-height:78px;text-align:center;color:#fff;${deep(4)}">Látogass el <span style="color:${NAVY};text-shadow:none">hozzánk!</span></div>
