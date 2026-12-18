@@ -32,6 +32,7 @@ const html = `<style>
   <div style="position:absolute;right:-120px;top:300px;width:760px;height:780px;border-radius:50%;background:radial-gradient(closest-side,rgba(6,23,58,.8),rgba(6,23,58,.55) 50%,rgba(6,23,58,0) 100%)"></div>
   <img src="${uri('nagyszulo/nokia-zold.png')}" style="position:absolute;right:190px;top:330px;height:520px;transform:rotate(-9deg);filter:drop-shadow(0 0 22px rgba(62,196,242,.55)) drop-shadow(0 30px 40px rgba(0,0,0,.75))">
   <img src="${uri('nagyszulo/nokia-elol.png')}" style="position:absolute;right:50px;top:350px;height:570px;transform:rotate(7deg);filter:drop-shadow(0 0 22px rgba(62,196,242,.55)) drop-shadow(0 30px 40px rgba(0,0,0,.75))">
+  <img src="${uri('nagyszulo/senior.png')}" style="position:absolute;right:36px;bottom:24px;height:390px;transform:rotate(-4deg);filter:drop-shadow(0 0 22px rgba(62,196,242,.55)) drop-shadow(0 24px 30px rgba(0,0,0,.7))">
   <div style="position:absolute;left:60px;top:990px">
     <div style="${T}font-size:58px;${deep(6)}">Még nincs ajándékod</div>
     <div style="${T}font-size:92px;color:${CY};margin-top:16px;${deep(9)}">a nagyszüleidnek?</div>
