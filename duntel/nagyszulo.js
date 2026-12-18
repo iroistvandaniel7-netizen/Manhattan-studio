@@ -32,11 +32,11 @@ const html = `<style>
   <div style="position:absolute;right:-120px;top:300px;width:760px;height:780px;border-radius:50%;background:radial-gradient(closest-side,rgba(6,23,58,.8),rgba(6,23,58,.55) 50%,rgba(6,23,58,0) 100%)"></div>
   <img src="${uri('nagyszulo/nokia-zold.png')}" style="position:absolute;right:190px;top:330px;height:520px;transform:rotate(-9deg);filter:drop-shadow(0 0 22px rgba(62,196,242,.55)) drop-shadow(0 30px 40px rgba(0,0,0,.75))">
   <img src="${uri('nagyszulo/nokia-elol.png')}" style="position:absolute;right:50px;top:350px;height:570px;transform:rotate(7deg);filter:drop-shadow(0 0 22px rgba(62,196,242,.55)) drop-shadow(0 30px 40px rgba(0,0,0,.75))">
-  <div style="position:absolute;left:60px;top:1008px">
+  <div style="position:absolute;left:60px;top:990px">
     <div style="${T}font-size:58px;${deep(6)}">Még nincs ajándékod</div>
     <div style="${T}font-size:92px;color:${CY};margin-top:16px;${deep(9)}">a nagyszüleidnek?</div>
-    <div style="font-family:Inter,sans-serif;font-weight:600;font-size:27px;margin-top:18px;color:#dcecf8">Lepd meg őket egy gombos telefonnal!</div>
-    <div style="display:inline-flex;align-items:center;gap:16px;margin-top:22px;background:${CY};color:${NAVY};padding:14px 24px;${T}font-size:30px">Kapható a Duntel üzleteiben
+    <div style="font-family:Inter,sans-serif;font-weight:600;font-size:35px;margin-top:16px;color:#dcecf8">Lepd meg őket egy gombos telefonnal!</div>
+    <div style="display:inline-flex;align-items:center;gap:16px;margin-top:20px;background:${CY};color:${NAVY};padding:14px 26px;${T}font-size:38px">Kapható a Duntel üzleteiben
       <svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="${NAVY}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   </div>
 </div>`;
