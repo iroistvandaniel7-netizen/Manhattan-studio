@@ -35,15 +35,14 @@ const html = `<style>
 @font-face{font-family:Poppins;font-weight:800;src:url(${uri('poppins-latin-800-normal.woff2')}) format('woff2')}
 *{margin:0;padding:0;box-sizing:border-box}
 </style>
-<div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;color:#fff;background:#06173a">
-  <div style="position:absolute;inset:-40px;background:url(${uri('cover/attila-ipse.jpg')}) center/cover;filter:blur(28px) brightness(.55) saturate(1.2)"></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,23,58,.85) 0%,rgba(6,23,58,.55) 30%,rgba(6,23,58,.55) 70%,rgba(6,23,58,.92) 100%)"></div>
-  <img src="${uri('duntel-logo-white.png')}" style="position:absolute;left:50%;top:250px;transform:translateX(-50%);height:96px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))">
-  <div style="position:absolute;left:0;right:0;top:390px;display:flex;flex-direction:column;align-items:center;transform:rotate(-2deg)">
-    <div style="display:flex;align-items:center;gap:26px">${head('Attila',170)}<div style="${T}font-size:110px;color:${NAVY};background:${CY};border-radius:50%;width:150px;height:150px;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,.5)">VS</div>${head('Ipse',170)}</div>
+<div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;color:#fff;background:#000">
+  <div style="position:absolute;left:0;top:0;width:1080px;height:960px;background:url(${uri('cover/attila-ipse.jpg')}) -30px -330px/3660px auto no-repeat"></div>
+  <div style="position:absolute;left:0;top:960px;width:1080px;height:960px;background:url(${uri('cover/attila-ipse.jpg')}) -2264px -190px/3344px auto no-repeat"></div>
+  <div style="position:absolute;left:0;right:0;top:820px;height:250px;background:${NAVY};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-top:6px solid ${CY};border-bottom:6px solid ${CY}">
+    <img src="${uri('duntel-logo-white.png')}" style="height:62px"><div style="${T}font-size:120px;letter-spacing:.01em">Attila <span style="color:${CY}">vs</span> Ipse</div>
   </div>
-  <div style="position:absolute;left:-60px;right:-60px;top:660px;height:760px;background:url(${uri('cover/attila-ipse.jpg')}) 50% 40%/auto 760px no-repeat;border-top:8px solid ${CY};border-bottom:8px solid ${CY};box-shadow:0 30px 60px rgba(0,0,0,.6);transform:rotate(-2deg)"></div>
-  <div style="position:absolute;left:0;right:0;top:1468px;text-align:center;${T}font-size:118px;color:${CY};${deep(8)}">Ki ismeri jobban?</div>
+  <div style="position:absolute;left:0;right:0;top:1076px;text-align:center"><span style="display:inline-block;background:#fff;color:${NAVY};${T}font-size:52px;padding:10px 24px">Ki ismeri jobban?</span></div>
+  
 </div>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
