@@ -49,7 +49,7 @@ const html = `<style>
   </div>
   <div style="position:absolute;left:60px;right:60px;bottom:60px">
     <div style="font-family:Poppins;font-weight:300;font-size:40px;line-height:1.3;text-shadow:0 2px 12px rgba(0,0,0,.7)">Lepd meg szeretteidet egy<br><span style="font-weight:600">felejthetetlen ajándékkal</span> a Duntelből.</div>
-    <div style="${T}font-size:34px;letter-spacing:.04em;color:${CY};margin-top:20px">Telefonok • Órák • Kiegészítők</div>
+    <div style="${T}font-size:34px;letter-spacing:.04em;color:${CY};margin-top:20px">Telefonok • Táblagépek • Órák • Kiegészítők</div>
   </div>
 </div>`;
 (async () => {
