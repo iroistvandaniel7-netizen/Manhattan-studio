@@ -79,12 +79,12 @@ const build = v => `<style>
     ${head('karácsonyt!',190)}
     <div style="${L}font-size:48px;margin-top:40px">Prajeme vám krásne Vianoce</div>
     <div style="margin:22px 0 14px">${fairy}</div>
-    <div style="${L}font-size:36px">kívánják a <span style="font-weight:600;color:${CY}">Duntel üzletei</span></div>
-    <div style="${L}font-size:30px;margin-top:8px;opacity:.85">vaše predajne Duntel</div>
+    <div style="${L}font-size:36px">kíván a <span style="font-weight:600;color:${CY}">DUNTEL csapata</span></div>
+    <div style="${L}font-size:30px;margin-top:8px;opacity:.85">váš tím DUNTEL</div>
   </div>
   <div style="position:absolute;left:60px;right:60px;bottom:64px;text-align:center">
-    <div style="font-family:Poppins;font-weight:600;font-size:36px;line-height:1.3">Az ünnepek alatt is nyitva vagyunk,<br>sok szeretettel várunk!</div>
-    <div style="${L}font-size:30px;line-height:1.35;margin-top:14px;opacity:.9">Aj počas sviatkov máme otvorené,<br>tešíme sa na vašu návštevu!</div>
+    <div style="font-family:Poppins;font-weight:600;font-size:36px;line-height:1.3">Szeretettel várunk mindenkit<br>az ünnepek közt is!</div>
+    <div style="${L}font-size:30px;line-height:1.35;margin-top:14px;opacity:.9">S láskou čakáme všetkých<br>aj medzi sviatkami!</div>
   </div>
 </div>`;
 (async () => {
