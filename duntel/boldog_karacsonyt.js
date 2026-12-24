@@ -25,6 +25,34 @@ const H3 = 'font-family:Anton;text-transform:uppercase;letter-spacing:.01em;line
 const head = (t,sz) => `<div style="position:relative"><div style="${H3}font-size:${sz}px;color:#fff;text-shadow:${ext}">${t}</div><div style="${H3}font-size:${sz}px;position:absolute;inset:0;background:linear-gradient(180deg,#fff 40%,#cfe6ff 100%);-webkit-background-clip:text;color:transparent">${t}</div></div>`;
 
 
+
+const fairy = (() => {
+  const Wd = 620, sags = 3, seg = Wd / sags, top = 8, drop = 26;
+  let d = `M0 ${top}`, bulbs = [];
+  for (let k = 0; k < sags; k++) {
+    const x0 = k * seg, x1 = x0 + seg;
+    d += ` Q${x0 + seg / 2} ${top + drop * 2} ${x1} ${top}`;
+    for (let j = 1; j <= 6; j++) {
+      const t = j / 7, x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * (x0 + seg / 2) + t * t * x1;
+      const y = (1 - t) * (1 - t) * top + 2 * (1 - t) * t * (top + drop * 2) + t * t * top;
+      const ang = Math.atan2(2 * (1 - t) * drop * 2 - 2 * t * drop * 2, 2 * seg / 2) * 180 / Math.PI;
+      bulbs.push({ x, y, r: ang });
+    }
+  }
+  const cols = ['#fff3dd', '#fff3dd', '#cfefff', '#fff3dd', '#fff8ee', '#d8f2ff'];
+  const b = bulbs.map((p, i) => {
+    const c = cols[(i * 5) % cols.length], o = [1, .8, .95, .7, 1, .85][i % 6];
+    return `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(p.r * .6).toFixed(1)})">
+      <circle cx="0" cy="13" r="18" fill="${c}" opacity="${(.75 * o).toFixed(2)}" filter="url(#gl)"/>
+      <rect x="-2.6" y="0" width="5.2" height="5" rx="1" fill="#1b2a40"/>
+      <ellipse cx="0" cy="11" rx="4.2" ry="7" fill="${c}" opacity="${o}"/>
+      <ellipse cx="-1.2" cy="9" rx="1.3" ry="2.6" fill="#fff" opacity=".9"/></g>`;
+  }).join('');
+  return `<svg width="${Wd + 40}" height="${top + drop + 60}" viewBox="-20 -4 ${Wd + 40} ${top + drop + 60}" style="overflow:visible">
+    <defs><filter id="gl" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="6"/></filter></defs>
+    <path d="${d}" fill="none" stroke="#0d1a2e" stroke-width="2.2"/>
+    <path d="${d}" fill="none" stroke="#3b5578" stroke-width=".8" opacity=".7" transform="translate(0 -.8)"/>${b}</svg>`;
+})();
 const variants = {
   ej:   { img:'karacsony/havas-ej.jpg',   pos:'center center/auto 1350px', top:'rgba(4,14,38,.55)', mid:'rgba(4,14,38,0)' },
   hegy: { img:'karacsony/havas-hegy.jpg', pos:'42% center/auto 1350px',   top:'rgba(4,14,38,.7)',  mid:'rgba(4,14,38,.15)' },
@@ -44,13 +72,13 @@ const build = v => `<style>
 <div style="width:${W}px;height:${H}px;position:relative;overflow:hidden;color:#fff;background:#06173a">
   <div style="position:absolute;inset:0;background:url(${uri(v.img)}) ${v.pos} no-repeat"></div>
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,${v.top} 0%,${v.mid} 45%,rgba(4,14,38,.55) 70%,rgba(4,14,38,.94) 88%,#040e26 100%)"></div>
-  <div style="position:absolute;left:0;right:0;top:56px;text-align:center"><img src="${uri('duntel-logo-white.png')}" style="height:96px"></div>
-  <div style="position:absolute;left:0;right:0;top:232px;display:flex;flex-direction:column;align-items:center">
+  <div style="position:absolute;left:0;right:0;top:44px;text-align:center"><img src="${uri('duntel-logo-white.png')}" style="height:128px"></div>
+  <div style="position:absolute;left:0;right:0;top:250px;display:flex;flex-direction:column;align-items:center">
     ${head('Boldog',190)}
     <div style="height:34px"></div>
     ${head('karácsonyt!',190)}
     <div style="${L}font-size:48px;margin-top:40px">Prajeme vám krásne Vianoce</div>
-    <div style="width:110px;height:3px;background:${CY};margin:34px 0 28px"></div>
+    <div style="margin:22px 0 14px">${fairy}</div>
     <div style="${L}font-size:36px">kívánják a <span style="font-weight:600;color:${CY}">Duntel üzletei</span></div>
     <div style="${L}font-size:30px;margin-top:8px;opacity:.85">vaše predajne Duntel</div>
   </div>
