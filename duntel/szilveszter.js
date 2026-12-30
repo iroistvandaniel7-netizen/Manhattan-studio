@@ -41,10 +41,11 @@ const burst = (n, R, col, seed) => {
     <filter id="f${seed}"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
     <g filter="url(#f${seed})">${out}</g><g opacity=".9">${out}</g></svg>`;
 };
-const PH = (f, left, h, base) => `
-  <img src="${uri('vykup/' + f)}" style="position:absolute;left:${left}px;top:${base}px;height:${h}px;transform:scaleY(-1);opacity:.28;-webkit-mask:linear-gradient(0deg,#000 0%,transparent 36%)">
-  <img src="${uri('vykup/' + f)}" style="position:absolute;left:${left}px;top:${base - h}px;height:${h}px;filter:drop-shadow(-26px 16px 22px rgba(0,0,0,.9)) drop-shadow(-6px 4px 6px rgba(0,0,0,.6)) drop-shadow(0 0 24px rgba(62,196,242,.28))">`;
-const B = 1150;
+const PH = (f, left, h, base, dir = 'vykup/') => `
+  <img src="${uri(dir + f)}" style="position:absolute;left:${left}px;top:${base}px;height:${h}px;transform:scaleY(-1);opacity:.28;-webkit-mask:linear-gradient(0deg,#000 0%,transparent 36%)">
+  <img src="${uri(dir + f)}" style="position:absolute;left:${left}px;top:${base - h}px;height:${h}px;filter:drop-shadow(-26px 16px 22px rgba(0,0,0,.9)) drop-shadow(-6px 4px 6px rgba(0,0,0,.6)) drop-shadow(0 0 24px rgba(62,196,242,.28))">`;
+const B = 1190;
+const PS = (f, l, h, b) => PH(f, l, h, b, 'szilveszter/');
 const html = `<style>
 @font-face{font-family:Anton;src:url(${uri('anton-latin-ext-400-normal.woff2')}) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF}
 @font-face{font-family:Anton;src:url(${uri('anton-latin-400-normal.woff2')}) format('woff2')}
@@ -72,14 +73,14 @@ const html = `<style>
     <div style="font-family:Poppins;font-weight:300;font-size:36px;margin-top:30px;text-shadow:0 2px 12px rgba(0,0,0,.7)">Začni nový rok s novým telefónom!</div>
   </div>
   <div style="position:absolute;left:0;right:0;top:612px;text-align:center;font-family:Anton;font-size:440px;line-height:1;letter-spacing:.02em;color:rgba(120,200,255,.13);-webkit-text-stroke:2px rgba(170,225,255,.6);text-shadow:0 0 40px rgba(62,196,242,.35)">2027</div>
-  <div style="position:absolute;left:0;right:0;top:${B}px;height:2px;background:linear-gradient(90deg,transparent,${CY} 30%,${CY} 70%,transparent);opacity:.7"></div>
-  ${PH('huawei.png', 128, 317, B)}
-  ${PH('samsung-s24.png', 658, 304, B)}
-  ${PH('xiaomi.png', 336, 361, B)}
-  ${PH('iphone.png', 488, 387, B)}
-  <div style="position:absolute;left:0;right:0;bottom:46px;text-align:center">
-    <div style="font-family:Poppins;font-weight:600;font-size:36px">Válaszd ki a Duntel üzleteiben!</div>
-    <div style="font-family:Poppins;font-weight:300;font-size:30px;margin-top:6px;opacity:.9">Vyber si ho v predajniach Duntel!</div>
+  <div style="position:absolute;left:380px;right:0;top:${B}px;height:2px;background:linear-gradient(90deg,transparent,${CY} 30%,${CY} 75%,transparent);opacity:.7"></div>
+  ${PS('huawei.png', 470, 440, B)}
+  ${PS('iphone.png', 800, 420, B)}
+  ${PS('xiaomi.png', 700, 370, B)}
+  <img src="${uri('szilveszter/samsung.png')}" style="position:absolute;left:-30px;bottom:0;width:620px;filter:drop-shadow(18px 10px 26px rgba(0,0,0,.75)) drop-shadow(0 0 28px rgba(62,196,242,.25))">
+  <div style="position:absolute;left:560px;right:40px;bottom:44px;text-align:center">
+    <div style="font-family:Poppins;font-weight:600;font-size:30px;line-height:1.25">Válaszd ki a Duntel üzleteiben!</div>
+    <div style="font-family:Poppins;font-weight:300;font-size:25px;margin-top:6px;opacity:.9">Vyber si ho v predajniach Duntel!</div>
   </div>
 </div>`;
 (async () => {
